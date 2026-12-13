@@ -1,13 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, FileText } from "lucide-react";
+import { ArrowRight, FileText, User } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 interface Application {
   id: string;
   candidateName: string;
-  initials: string;
   avatarColor: string;
   role: string;
   matchScore: number;
@@ -22,7 +21,6 @@ export default function RecentApplications() {
     {
       id: "1",
       candidateName: "Sarah Johnson",
-      initials: "SJ",
       avatarColor: "bg-blue-500",
       role: "Senior Frontend Developer",
       matchScore: 94,
@@ -32,7 +30,6 @@ export default function RecentApplications() {
     {
       id: "2",
       candidateName: "Michael Chen",
-      initials: "MC",
       avatarColor: "bg-purple-500",
       role: "Data Scientist",
       matchScore: 88,
@@ -42,7 +39,6 @@ export default function RecentApplications() {
     {
       id: "3",
       candidateName: "Emily Rodriguez",
-      initials: "ER",
       avatarColor: "bg-green-500",
       role: "Product Marketing Manager",
       matchScore: 91,
@@ -52,7 +48,6 @@ export default function RecentApplications() {
     {
       id: "4",
       candidateName: "David Kim",
-      initials: "DK",
       avatarColor: "bg-orange-500",
       role: "UX/UI Designer",
       matchScore: 86,
@@ -62,7 +57,6 @@ export default function RecentApplications() {
     {
       id: "5",
       candidateName: "Lisa Anderson",
-      initials: "LA",
       avatarColor: "bg-pink-500",
       role: "Senior Frontend Developer",
       matchScore: 82,
@@ -72,7 +66,6 @@ export default function RecentApplications() {
     {
       id: "6",
       candidateName: "James Wilson",
-      initials: "JW",
       avatarColor: "bg-indigo-500",
       role: "Data Scientist",
       matchScore: 79,
@@ -132,7 +125,7 @@ export default function RecentApplications() {
               <div
                 className={`shrink-0 w-11 h-11 ${application.avatarColor} rounded-full flex items-center justify-center text-white font-semibold text-sm`}
               >
-                {application.initials}
+                <User className="w-5 h-5" />
               </div>
 
               <div className="min-w-0 flex-1">

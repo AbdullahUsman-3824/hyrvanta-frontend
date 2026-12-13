@@ -1,26 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { MapPin, Briefcase, Users, Zap } from "lucide-react";
+import Image from "next/image";
+import { MapPin, Briefcase, Users, Zap, Building2 } from "lucide-react";
 import { useGetPublicCompanyQuery } from "@/store/api/companyApi";
-import type { PublicCompanyDetails } from "@/types/company.types";
 
 type PublicCompanyDetailsSectionProps = {
   companySlug: string;
 };
-
-function getCompanyInitials(company: PublicCompanyDetails): string {
-  if (company.logo?.trim()) {
-    return company.logo.trim().slice(0, 2).toUpperCase();
-  }
-
-  return company.name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("");
-}
 
 export default function PublicCompanyDetailsSection({
   companySlug,
@@ -76,8 +63,18 @@ export default function PublicCompanyDetailsSection({
         <section className="overflow-hidden rounded-2xl border border-slate/20 bg-white shadow-sm">
           <div className="border-b border-slate/10 bg-surface p-6 sm:p-8">
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-xl font-semibold text-primary">
-                {getCompanyInitials(company)}
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary overflow-hidden">
+                {company.logo?.trim() ? (
+                  <Image
+                    src={company.logo}
+                    alt={`${company.name} logo`}
+                    width={64}
+                    height={64}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <Building2 className="h-8 w-8" />
+                )}
               </div>
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate">

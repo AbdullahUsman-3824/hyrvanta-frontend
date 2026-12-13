@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Medal, Star, Crown } from "lucide-react";
+import { Medal, Star, Crown, User } from "lucide-react";
 import type { CandidateRanking } from "./RankedCandidateRow";
 
 interface TopThreePodiumProps {
@@ -11,16 +11,11 @@ interface TopThreePodiumProps {
   onToggleShortlist: (id: string) => void;
 }
 
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-}
-
-export default function TopThreePodium({ topThree, shortlistedIds, onToggleShortlist }: TopThreePodiumProps) {
+export default function TopThreePodium({
+  topThree,
+  shortlistedIds,
+  onToggleShortlist,
+}: TopThreePodiumProps) {
   if (topThree.length < 3) return null;
 
   const first = topThree[0];
@@ -62,7 +57,9 @@ export default function TopThreePodium({ topThree, shortlistedIds, onToggleShort
 
   return (
     <section className="rounded-xl border border-slate/15 bg-white p-5">
-      <h2 className="font-syne text-lg font-semibold text-midnight">Top 3 Candidates</h2>
+      <h2 className="font-syne text-lg font-semibold text-midnight">
+        Top 3 Candidates
+      </h2>
       <div className="mt-6 flex flex-wrap items-end justify-center gap-4 lg:gap-6">
         {podiums.map((podium) => {
           const isFirst = podium.place === 1;
@@ -72,19 +69,32 @@ export default function TopThreePodium({ topThree, shortlistedIds, onToggleShort
               key={podium.candidate.id}
               initial={{ y: 80, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
-              transition={{ type: "spring", stiffness: 120, damping: 12, delay: podium.delay }}
+              transition={{
+                type: "spring",
+                stiffness: 120,
+                damping: 12,
+                delay: podium.delay,
+              }}
               className={`${podium.orderClass} flex w-[200px] flex-col items-center`}
             >
               <div className="mb-2 flex items-center gap-1.5">
                 {podium.icon}
-                <span className="text-xs font-semibold text-slate">#{podium.place}</span>
+                <span className="text-xs font-semibold text-slate">
+                  #{podium.place}
+                </span>
               </div>
 
-              <div className={`flex ${podium.avatar} items-center justify-center rounded-full bg-gradient-to-br from-primary to-cyan font-bold text-white`}>
-                {initials(podium.candidate.name)}
+              <div
+                className={`flex ${podium.avatar} items-center justify-center rounded-full bg-gradient-to-br from-primary to-cyan font-bold text-white`}
+              >
+                <User className={podium.place === 1 ? "h-8 w-8" : "h-6 w-6"} />
               </div>
-              <p className="mt-2 text-center font-syne text-sm font-semibold text-midnight">{podium.candidate.name}</p>
-              <p className={`mt-1 font-syne ${isFirst ? "text-2xl text-warning" : "text-lg text-midnight"} font-bold`}>
+              <p className="mt-2 text-center font-syne text-sm font-semibold text-midnight">
+                {podium.candidate.name}
+              </p>
+              <p
+                className={`mt-1 font-syne ${isFirst ? "text-2xl text-warning" : "text-lg text-midnight"} font-bold`}
+              >
                 {podium.candidate.matchScore}%
               </p>
               <span className="mt-1 rounded-full bg-success/10 px-3 py-1 text-xs font-semibold text-success">
@@ -103,16 +113,22 @@ export default function TopThreePodium({ topThree, shortlistedIds, onToggleShort
                     type="button"
                     onClick={() => onToggleShortlist(podium.candidate.id)}
                     className={`inline-flex items-center gap-1 rounded-lg border px-3 py-1.5 text-xs font-semibold ${
-                      shortlisted ? "border-warning/30 bg-warning/15 text-warning" : "border-warning/35 text-warning"
+                      shortlisted
+                        ? "border-warning/30 bg-warning/15 text-warning"
+                        : "border-warning/35 text-warning"
                     }`}
                   >
-                    <Star className={`h-3.5 w-3.5 ${shortlisted ? "fill-warning" : ""}`} />
+                    <Star
+                      className={`h-3.5 w-3.5 ${shortlisted ? "fill-warning" : ""}`}
+                    />
                     Shortlist
                   </button>
                 </div>
               )}
 
-              <div className={`mt-4 w-full rounded-t-lg bg-gradient-to-b ${podium.bg} ${podium.height}`} />
+              <div
+                className={`mt-4 w-full rounded-t-lg bg-gradient-to-b ${podium.bg} ${podium.height}`}
+              />
             </motion.div>
           );
         })}
@@ -120,4 +136,3 @@ export default function TopThreePodium({ topThree, shortlistedIds, onToggleShort
     </section>
   );
 }
-

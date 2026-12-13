@@ -21,7 +21,6 @@ const MOCK_PENDING: PendingInviteData[] = [
   {
     id: "1",
     company: "TechCorp Inc.",
-    companyInitials: "TC",
     companyColor: "#1E6FFF",
     jobTitle: "Senior Frontend Developer",
     interviewType: "Video Call",
@@ -33,7 +32,6 @@ const MOCK_PENDING: PendingInviteData[] = [
   {
     id: "2",
     company: "AI Innovations",
-    companyInitials: "AI",
     companyColor: "#00C2D1",
     jobTitle: "Full Stack Engineer",
     interviewType: "AI Interview",
@@ -48,7 +46,6 @@ const MOCK_UPCOMING: UpcomingInterviewData[] = [
   {
     id: "3",
     company: "Digital Solutions",
-    companyInitials: "DS",
     companyColor: "#00B37E",
     jobTitle: "UI/UX Designer",
     interviewType: "Video Call",
@@ -66,7 +63,6 @@ const MOCK_COMPLETED: CompletedInterviewData[] = [
   {
     id: "4",
     company: "CloudNine",
-    companyInitials: "CN",
     companyColor: "#6B7A99",
     jobTitle: "DevOps Engineer",
     completedDate: "March 25, 2026",
@@ -76,7 +72,6 @@ const MOCK_COMPLETED: CompletedInterviewData[] = [
   {
     id: "5",
     company: "StartupXYZ",
-    companyInitials: "SX",
     companyColor: "#FF9500",
     jobTitle: "Backend Developer",
     completedDate: "March 20, 2026",
@@ -86,7 +81,6 @@ const MOCK_COMPLETED: CompletedInterviewData[] = [
   {
     id: "6",
     company: "Enterprise Solutions",
-    companyInitials: "ES",
     companyColor: "#E63946",
     jobTitle: "Product Manager",
     completedDate: "March 15, 2026",
@@ -107,7 +101,6 @@ export default function InterviewsPage() {
       const newUpcoming: UpcomingInterviewData = {
         id: invite.id,
         company: invite.company,
-        companyInitials: invite.companyInitials,
         companyColor: invite.companyColor,
         jobTitle: invite.jobTitle,
         interviewType: invite.interviewType,

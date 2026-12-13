@@ -6,10 +6,10 @@ import { useState } from "react";
 import { Building2, MapPin, Users } from "lucide-react";
 import { useGetPublicCompaniesQuery } from "@/store/api/companyApi";
 import type {
-  PublicCompany,
   PublicCompaniesPagination,
   PublicCompaniesQuery,
 } from "@/types/company.types";
+import Image from "next/image";
 
 const DEFAULT_LIMIT = 12;
 
@@ -29,19 +29,6 @@ const sortOptions: Array<NonNullable<PublicCompaniesQuery["sort"]>> = [
   "jobs-high",
   "jobs-low",
 ];
-
-function getCompanyInitials(company: PublicCompany): string {
-  if (company.logo?.trim()) {
-    return company.logo.trim().slice(0, 2).toUpperCase();
-  }
-
-  return company.name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("");
-}
 
 function formatSortLabel(
   sort: NonNullable<PublicCompaniesQuery["sort"]>,
@@ -229,8 +216,18 @@ export default function PublicCompaniesSection() {
                   className="group flex h-full flex-col rounded-2xl border border-slate/20 bg-white p-5 shadow-sm transition hover:shadow-md"
                 >
                   <div className="mb-3 flex items-center gap-3">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-sm font-semibold text-primary">
-                      {getCompanyInitials(company)}
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary overflow-hidden">
+                      {company.logo?.trim() ? (
+                        <Image
+                          src={company.logo}
+                          alt={`${company.name} logo`}
+                          width={48}
+                          height={48}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <Building2 className="h-5 w-5" />
+                      )}
                     </div>
                     <div className="min-w-0 flex-1">
                       <h2 className="truncate text-sm font-semibold text-midnight">

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Bookmark, ArrowRight } from "lucide-react";
+import { MapPin, Bookmark, ArrowRight, Building2 } from "lucide-react";
 import Link from "next/link";
 
 interface Job {
@@ -13,7 +13,6 @@ interface Job {
   skills: string[];
   salary: string;
   postedTime: string;
-  companyInitials: string;
   companyColor: string;
 }
 
@@ -27,7 +26,6 @@ const jobs: Job[] = [
     skills: ["React", "TypeScript", "Next.js"],
     salary: "$80k - $120k",
     postedTime: "2 days ago",
-    companyInitials: "TC",
     companyColor: "#1E6FFF",
   },
   {
@@ -39,7 +37,6 @@ const jobs: Job[] = [
     skills: ["Node.js", "React", "MongoDB"],
     salary: "$90k - $130k",
     postedTime: "3 days ago",
-    companyInitials: "IL",
     companyColor: "#00C2D1",
   },
   {
@@ -51,7 +48,6 @@ const jobs: Job[] = [
     skills: ["Figma", "React", "Tailwind"],
     salary: "$75k - $110k",
     postedTime: "5 days ago",
-    companyInitials: "DH",
     companyColor: "#00B37E",
   },
 ];
@@ -66,10 +62,10 @@ function JobCard({ job, index }: { job: Job; index: number }) {
     >
       {/* Company logo */}
       <div
-        className="w-12 h-12 rounded-lg flex items-center justify-center text-white font-bold text-sm mb-4"
+        className="w-12 h-12 rounded-lg flex items-center justify-center text-white mb-4"
         style={{ backgroundColor: job.companyColor }}
       >
-        {job.companyInitials}
+        <Building2 className="h-5 w-5" />
       </div>
 
       {/* Job title */}

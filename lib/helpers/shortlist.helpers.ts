@@ -9,7 +9,7 @@ import type {
   ShortlistStatsApi,
   ShortlistJobInfo,
   JobContext,
-} from '@/lib/types/shortlist.types'
+} from "@/lib/types/shortlist.types";
 
 // ───────────────────────────────────────────────────────────────
 // Avatar color — the API returns no gradient, so derive one
@@ -17,22 +17,24 @@ import type {
 // ───────────────────────────────────────────────────────────────
 
 const AVATAR_GRADIENTS = [
-  'from-[#1E6FFF] to-[#00C2D1]',
-  'from-[#00C2D1] to-[#00B37E]',
-  'from-[#FF9500] to-[#E63946]',
-  'from-[#534AB7] to-[#1E6FFF]',
-  'from-[#6B7A99] to-[#4A5568]',
-  'from-[#00B37E] to-[#00C2D1]',
-  'from-[#FF9500] to-[#1E6FFF]',
-  'from-[#E63946] to-[#FF9500]',
-]
+  "from-[#1E6FFF] to-[#00C2D1]",
+  "from-[#00C2D1] to-[#00B37E]",
+  "from-[#FF9500] to-[#E63946]",
+  "from-[#534AB7] to-[#1E6FFF]",
+  "from-[#6B7A99] to-[#4A5568]",
+  "from-[#00B37E] to-[#00C2D1]",
+  "from-[#FF9500] to-[#1E6FFF]",
+  "from-[#E63946] to-[#FF9500]",
+];
 
 export function avatarColorFromName(name: string): string {
-  let hash = 0
+  let hash = 0;
   for (let i = 0; i < name.length; i += 1) {
-    hash = (hash * 31 + name.charCodeAt(i)) >>> 0
+    hash = (hash * 31 + name.charCodeAt(i)) >>> 0;
   }
-  return AVATAR_GRADIENTS[hash % AVATAR_GRADIENTS.length] ?? AVATAR_GRADIENTS[0]
+  return (
+    AVATAR_GRADIENTS[hash % AVATAR_GRADIENTS.length] ?? AVATAR_GRADIENTS[0]
+  );
 }
 
 // ───────────────────────────────────────────────────────────────
@@ -49,18 +51,20 @@ export function mapShortlistedCandidate(
     id: api.applicationId,
     candidateId: api.candidateId,
     name: api.name,
-    initials: api.initials,
     role: api.role ?? jobTitle,
     avatarColor: avatarColorFromName(api.name),
+    avatarUrl: api.avatarUrl,
     matchScore: api.matchScore ?? 0,
     skills: api.skills,
     experience:
       api.experience ??
-      (api.skills.length > 0 ? `${api.skills.length} skill${api.skills.length === 1 ? '' : 's'}` : '—'),
+      (api.skills.length > 0
+        ? `${api.skills.length} skill${api.skills.length === 1 ? "" : "s"}`
+        : "—"),
     source: api.source,
     shortlistedAt: api.shortlistedAt,
     overriddenAt: api.overriddenAt,
-  }
+  };
 }
 
 export function mapRejectedCandidate(
@@ -71,29 +75,29 @@ export function mapRejectedCandidate(
     id: api.applicationId,
     candidateId: api.candidateId,
     name: api.name,
-    initials: api.initials,
     role: api.role ?? jobTitle,
     avatarColor: avatarColorFromName(api.name),
+    avatarUrl: api.avatarUrl,
     matchScore: api.matchScore ?? 0,
     skills: api.skills,
     experience:
       api.experience ??
-      (api.skills.length > 0 ? `${api.skills.length} skill${api.skills.length === 1 ? '' : 's'}` : '—'),
+      (api.skills.length > 0
+        ? `${api.skills.length} skill${api.skills.length === 1 ? "" : "s"}`
+        : "—"),
     rejectedSource: api.rejectedSource,
     rejectedAt: api.rejectedAt,
-  }
+  };
 }
 
-export function jobInfoToContext(
-  job: ShortlistJobInfo,
-): JobContext {
+export function jobInfoToContext(job: ShortlistJobInfo): JobContext {
   return {
     id: job.id,
     title: job.title,
-    company: job.company ?? '',
-    department: job.department ?? '',
+    company: job.company ?? "",
+    department: job.department ?? "",
     applicantsCount: job.applicantsCount,
-  }
+  };
 }
 
 export function statsApiToStats(stats: ShortlistStatsApi): ShortlistStats {
@@ -104,7 +108,7 @@ export function statsApiToStats(stats: ShortlistStatsApi): ShortlistStats {
     totalRejected: stats.totalRejected,
     isFinalized: stats.isFinalized,
     finalizedAt: stats.finalizedAt,
-  }
+  };
 }
 
 /**
@@ -116,13 +120,14 @@ export function calculateStats(
 ): ShortlistStats {
   return {
     totalShortlisted: shortlisted.length,
-    aiSelected: shortlisted.filter((c) => c.source === 'ai_shortlisted').length,
-    manuallyAdded: shortlisted.filter((c) => c.source === 'manually_shortlisted')
-      .length,
+    aiSelected: shortlisted.filter((c) => c.source === "ai_shortlisted").length,
+    manuallyAdded: shortlisted.filter(
+      (c) => c.source === "manually_shortlisted",
+    ).length,
     totalRejected: rejected.length,
     isFinalized: false,
     finalizedAt: null,
-  }
+  };
 }
 
 /**
@@ -134,16 +139,16 @@ export function sortShortlisted(
 ): ShortlistedCandidate[] {
   return [...candidates].sort((a, b) => {
     switch (sortBy) {
-      case 'match_score':
-        return b.matchScore - a.matchScore
-      case 'name':
-        return a.name.localeCompare(b.name)
-      case 'source':
-        return a.source.localeCompare(b.source)
+      case "match_score":
+        return b.matchScore - a.matchScore;
+      case "name":
+        return a.name.localeCompare(b.name);
+      case "source":
+        return a.source.localeCompare(b.source);
       default:
-        return 0
+        return 0;
     }
-  })
+  });
 }
 
 /**
@@ -153,24 +158,22 @@ export function getTopNRejected(
   rejected: RejectedCandidate[],
   n: number,
 ): RejectedCandidate[] {
-  return [...rejected]
-    .sort((a, b) => b.matchScore - a.matchScore)
-    .slice(0, n)
+  return [...rejected].sort((a, b) => b.matchScore - a.matchScore).slice(0, n);
 }
 
 /**
  * Pick a sensible default sort order per sort key.
  */
-export function defaultOrderForSort(sortBy: SortOption): 'asc' | 'desc' {
+export function defaultOrderForSort(sortBy: SortOption): "asc" | "desc" {
   switch (sortBy) {
-    case 'match_score':
-      return 'desc'
-    case 'name':
-      return 'asc'
-    case 'source':
-      return 'asc'
+    case "match_score":
+      return "desc";
+    case "name":
+      return "asc";
+    case "source":
+      return "asc";
     default:
-      return 'asc'
+      return "asc";
   }
 }
 
@@ -184,54 +187,52 @@ export function toShortlisted(
     id: candidate.id,
     candidateId: candidate.candidateId,
     name: candidate.name,
-    initials: candidate.initials,
     role: candidate.role,
     avatarColor: candidate.avatarColor,
+    avatarUrl: candidate.avatarUrl,
     matchScore: candidate.matchScore,
     skills: candidate.skills,
     experience: candidate.experience,
-    source: 'manually_shortlisted' as CandidateSource,
+    source: "manually_shortlisted" as CandidateSource,
     shortlistedAt: new Date().toISOString(),
     overriddenAt: null,
-  }
+  };
 }
 
 /**
  * Convert shortlisted candidate back to the pool (client-side optimistic helper).
  */
-export function toRejected(
-  candidate: ShortlistedCandidate,
-): RejectedCandidate {
+export function toRejected(candidate: ShortlistedCandidate): RejectedCandidate {
   return {
     id: candidate.id,
     candidateId: candidate.candidateId,
     name: candidate.name,
-    initials: candidate.initials,
     role: candidate.role,
     avatarColor: candidate.avatarColor,
+    avatarUrl: candidate.avatarUrl,
     matchScore: candidate.matchScore,
     skills: candidate.skills,
     experience: candidate.experience,
-    rejectedSource: 'not_shortlisted',
+    rejectedSource: "not_shortlisted",
     rejectedAt: new Date().toISOString(),
-  }
+  };
 }
 
 /**
  * Get match score badge color classes based on score value
  */
 export function getScoreBadgeClasses(score: number): string {
-  if (score >= 90) return 'bg-[#E1F5EE] text-[#0F6E56]'
-  if (score >= 70) return 'bg-[#EEF4FF] text-[#185FA5]'
-  return 'bg-[#FFF3E0] text-[#854F0B]'
+  if (score >= 90) return "bg-[#E1F5EE] text-[#0F6E56]";
+  if (score >= 70) return "bg-[#EEF4FF] text-[#185FA5]";
+  return "bg-[#FFF3E0] text-[#854F0B]";
 }
 
 /**
  * Get score text color for rejected panel
  */
 export function getScoreTextColor(score: number): string {
-  if (score >= 70) return 'text-[#1E6FFF]'
-  return 'text-[#6B7A99]'
+  if (score >= 70) return "text-[#1E6FFF]";
+  return "text-[#6B7A99]";
 }
 
 /**
@@ -239,12 +240,12 @@ export function getScoreTextColor(score: number): string {
  */
 export function getSourceBadgeClasses(source: CandidateSource): string {
   switch (source) {
-    case 'ai_shortlisted':
-      return 'bg-[#E1F5FB] text-[#0A6E85]'
-    case 'manually_shortlisted':
-      return 'bg-[#FFF3E0] text-[#854F0B]'
+    case "ai_shortlisted":
+      return "bg-[#E1F5FB] text-[#0A6E85]";
+    case "manually_shortlisted":
+      return "bg-[#FFF3E0] text-[#854F0B]";
     default:
-      return 'bg-[#F4F7FF] text-[#6B7A99]'
+      return "bg-[#F4F7FF] text-[#6B7A99]";
   }
 }
 
@@ -253,12 +254,12 @@ export function getSourceBadgeClasses(source: CandidateSource): string {
  */
 export function getCardBorderClass(source: CandidateSource): string {
   switch (source) {
-    case 'ai_shortlisted':
-      return 'border-l-4 border-l-[#00C2D1]'
-    case 'manually_shortlisted':
-      return 'border-l-4 border-l-[#FF9500]'
+    case "ai_shortlisted":
+      return "border-l-4 border-l-[#00C2D1]";
+    case "manually_shortlisted":
+      return "border-l-4 border-l-[#FF9500]";
     default:
-      return ''
+      return "";
   }
 }
 
@@ -269,7 +270,7 @@ export function canFinalize(
   shortlisted: ShortlistedCandidate[],
   isFinalized: boolean,
 ): boolean {
-  return shortlisted.length > 0 && !isFinalized
+  return shortlisted.length > 0 && !isFinalized;
 }
 
 /**
@@ -279,8 +280,8 @@ export function getCandidateName(
   id: string | null,
   shortlisted: ShortlistedCandidate[],
 ): string {
-  if (!id) return ''
-  return shortlisted.find((c) => c.id === id)?.name ?? ''
+  if (!id) return "";
+  return shortlisted.find((c) => c.id === id)?.name ?? "";
 }
 
 /**
@@ -290,12 +291,12 @@ export function filterRejected(
   rejected: RejectedCandidate[],
   query: string,
 ): RejectedCandidate[] {
-  if (!query.trim()) return rejected
-  const q = query.toLowerCase()
+  if (!query.trim()) return rejected;
+  const q = query.toLowerCase();
   return rejected.filter(
     (c) =>
       c.name.toLowerCase().includes(q) ||
       c.role.toLowerCase().includes(q) ||
       c.skills.some((s) => s.toLowerCase().includes(q)),
-  )
+  );
 }

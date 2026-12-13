@@ -1,5 +1,5 @@
 import ScrollReveal from "./animations/ScrollReveal";
-import { Quote } from "lucide-react";
+import { Quote, User } from "lucide-react";
 
 export default function Testimonials() {
   const testimonials = [
@@ -9,7 +9,6 @@ export default function Testimonials() {
       name: "Sarah Johnson",
       role: "Head of Talent",
       company: "TechCorp",
-      initials: "SJ",
       gradient: "from-primary to-cyan",
     },
     {
@@ -18,7 +17,6 @@ export default function Testimonials() {
       name: "Ahmed Hassan",
       role: "CEO",
       company: "NovaBuild",
-      initials: "AH",
       gradient: "from-cyan to-success",
     },
     {
@@ -27,7 +25,6 @@ export default function Testimonials() {
       name: "Sara Malik",
       role: "Software Engineer",
       company: "HireIQ Solutions",
-      initials: "SM",
       gradient: "from-success to-primary",
     },
   ];
@@ -72,9 +69,9 @@ export default function Testimonials() {
               <div className="flex items-center space-x-4">
                 {/* Avatar with Gradient */}
                 <div
-                  className={`w-12 h-12 bg-gradient-to-br ${testimonial.gradient} rounded-full flex items-center justify-center text-white font-bold text-sm`}
+                  className={`w-12 h-12 bg-gradient-to-br ${testimonial.gradient} rounded-full flex items-center justify-center text-white`}
                 >
-                  {testimonial.initials}
+                  <User className="w-5 h-5" />
                 </div>
 
                 <div>

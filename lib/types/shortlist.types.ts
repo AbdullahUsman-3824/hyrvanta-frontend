@@ -25,9 +25,9 @@ export interface ShortlistedCandidate {
   id: string;
   candidateId: string;
   name: string;
-  initials: string;
   role: string;
   avatarColor: string;
+  avatarUrl: string | null;
   matchScore: number;
   skills: string[];
   experience: string;
@@ -40,9 +40,9 @@ export interface RejectedCandidate {
   id: string;
   candidateId: string;
   name: string;
-  initials: string;
   role: string;
   avatarColor: string;
+  avatarUrl: string | null;
   matchScore: number;
   skills: string[];
   experience: string;
@@ -110,7 +110,6 @@ export interface ShortlistedCandidateApi {
   applicationId: string;
   candidateId: string;
   name: string;
-  initials: string;
   role: string | null;
   matchScore: number | null;
   skills: string[];
@@ -126,7 +125,6 @@ export interface RejectedCandidateApi {
   applicationId: string;
   candidateId: string;
   name: string;
-  initials: string;
   role: string | null;
   matchScore: number | null;
   skills: string[];

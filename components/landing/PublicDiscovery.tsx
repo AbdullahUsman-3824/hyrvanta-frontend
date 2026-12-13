@@ -4,16 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Building2, MapPin } from "lucide-react";
 import { useGetPublicCompaniesQuery } from "@/store/api/companyApi";
-import type { PublicCompany } from "@/types/company.types";
-
-function getCompanyInitials(company: PublicCompany): string {
-  return company.name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? "")
-    .join("");
-}
 
 export default function PublicDiscovery() {
   const { data, isLoading } = useGetPublicCompaniesQuery({
@@ -74,11 +64,7 @@ export default function PublicDiscovery() {
                         className="h-full w-full object-cover"
                       />
                     ) : (
-                      <span className="text-xs sm:text-sm">
-                        {getCompanyInitials(company) || (
-                          <Building2 className="h-5 w-5" />
-                        )}
-                      </span>
+                      <Building2 className="h-5 w-5" />
                     )}
                   </div>
                   <div className="min-w-0 flex-1">

@@ -12,6 +12,7 @@ import {
   Settings,
   LogOut,
   Plus,
+  User,
 } from "lucide-react";
 import { authRepository } from "@/repositories/auth.repository";
 import { useAppSelector } from "@/store/hooks";
@@ -57,16 +58,6 @@ export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
       accountUser?.fullName ?? accountUser?.name ?? nameFromEmail ?? "User"
     );
   }, [accountUser]);
-
-  const accountInitials = useMemo(() => {
-    const words = accountName
-      .split(" ")
-      .map((v) => v.trim())
-      .filter(Boolean);
-    if (words.length === 0) return "U";
-    if (words.length === 1) return (words[0]?.slice(0, 2) ?? "U").toUpperCase();
-    return `${words[0]?.charAt(0) ?? ""}${words[1]?.charAt(0) ?? ""}`.toUpperCase();
-  }, [accountName]);
 
   const handleSignOut = async () => {
     await authRepository.logout();
@@ -147,20 +138,22 @@ export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
                         className="flex items-start gap-3 px-4 py-3 hover:bg-gray-50 cursor-pointer transition-colors"
                       >
                         <div
-                          className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${color === "primary"
+                          className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
+                            color === "primary"
                               ? "bg-primary/10"
                               : color === "cyan"
                                 ? "bg-cyan/10"
                                 : "bg-green-500/10"
-                            }`}
+                          }`}
                         >
                           <Bell
-                            className={`w-4 h-4 ${color === "primary"
+                            className={`w-4 h-4 ${
+                              color === "primary"
                                 ? "text-primary"
                                 : color === "cyan"
                                   ? "text-cyan"
                                   : "text-green-500"
-                              }`}
+                            }`}
                           />
                         </div>
                         <div className="flex-1 min-w-0">
@@ -191,7 +184,7 @@ export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
               onClick={() => setShowProfileDropdown(!showProfileDropdown)}
               className="flex items-center gap-2 p-1.5 hover:bg-gray-100 rounded-xl transition-colors"
             >
-              {/* Avatar: company logo or initials */}
+              {/* Avatar: company logo or user fallback */}
               <div className="w-8 h-8 rounded-full overflow-hidden shrink-0">
                 {showLogo ? (
                   <Image
@@ -204,12 +197,12 @@ export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
                     onError={() => setLogoErrorSrc(logoSrc)}
                   />
                 ) : (
-                  <div className="w-full h-full bg-linear-to-br from-primary to-cyan flex items-center justify-center">
-                    <span className="text-white font-semibold text-xs">
-                      {company
-                        ? company.name.slice(0, 2).toUpperCase()
-                        : accountInitials}
-                    </span>
+                  <div className="w-full h-full bg-linear-to-br from-primary to-cyan flex items-center justify-center text-white">
+                    {company ? (
+                      <Building2 className="w-4 h-4" />
+                    ) : (
+                      <User className="w-4 h-4" />
+                    )}
                   </div>
                 )}
               </div>
@@ -240,8 +233,9 @@ export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
               </div>
 
               <ChevronDown
-                className={`hidden md:block w-4 h-4 text-slate/60 transition-transform ${showProfileDropdown ? "rotate-180" : ""
-                  }`}
+                className={`hidden md:block w-4 h-4 text-slate/60 transition-transform ${
+                  showProfileDropdown ? "rotate-180" : ""
+                }`}
               />
             </button>
 
@@ -256,10 +250,8 @@ export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
                   {/* Company header */}
                   <div className="px-4 py-3 border-b border-gray-100">
                     <div className="flex items-center gap-3">
-                      <div className="w-9 h-9 rounded-lg bg-linear-to-br from-primary to-cyan flex items-center justify-center shrink-0">
-                        <span className="text-white font-semibold text-xs">
-                          {accountInitials}
-                        </span>
+                      <div className="w-9 h-9 rounded-lg bg-linear-to-br from-primary to-cyan flex items-center justify-center shrink-0 text-white">
+                        <User className="w-5 h-5" />
                       </div>
                       <div className="min-w-0">
                         <p className="text-sm font-medium text-midnight">

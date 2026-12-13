@@ -8,6 +8,7 @@ import {
   CheckCircle,
   ClipboardCheck,
   Star,
+  Building2,
 } from "lucide-react";
 import CountdownTimer from "@/components/candidate/interviews/details/CountdownTimer";
 import InterviewInfo from "@/components/candidate/interviews/details/InterviewInfo";
@@ -17,7 +18,6 @@ import PrepTips from "@/components/candidate/interviews/details/PrepTips";
 const INTERVIEW_DATA = {
   id: "3",
   company: "Digital Solutions",
-  companyInitials: "DS",
   companyColor: "#00B37E",
   jobTitle: "UI/UX Designer",
   status: "Confirmed",
@@ -98,10 +98,10 @@ export default function InterviewDetailsPage() {
         {/* Company & Job */}
         <div className="flex items-start gap-4 mb-6">
           <div
-            className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-lg font-bold text-white"
+            className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-white"
             style={{ backgroundColor: INTERVIEW_DATA.companyColor }}
           >
-            {INTERVIEW_DATA.companyInitials}
+            <Building2 className="h-8 w-8" />
           </div>
           <div>
             <h2 className="font-display text-2xl font-bold text-white">

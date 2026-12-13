@@ -221,21 +221,17 @@ export default function RecruiterSidebar({
               </div>
             </div>
           ))}
-
-          <div className="mt-4 pt-3 border-t border-white/10">
-            <button
-              onClick={handleSignOut}
-              className="w-full px-3 py-2.5 flex items-center gap-3 text-[#E63946] hover:bg-[#E63946]/10 transition-colors rounded-r-lg"
-            >
-              <LogOut className="w-5 h-5" />
-              <span className="text-sm font-medium">Sign Out</span>
-            </button>
-          </div>
         </nav>
 
-        {/* Bottom spacing */}
-        <div className="h-2 shrink-0">
-          <button className="hidden" aria-hidden="true" />
+        {/* Sign Out - pinned to bottom of sidebar */}
+        <div className="shrink-0 px-3 py-3 border-t border-white/10">
+          <button
+            onClick={handleSignOut}
+            className="w-full px-3 py-2.5 flex items-center gap-3 text-[#E63946] hover:bg-[#E63946]/10 transition-colors rounded-lg"
+          >
+            <LogOut className="w-5 h-5" />
+            <span className="text-sm font-medium">Sign Out</span>
+          </button>
         </div>
       </aside>
     </>

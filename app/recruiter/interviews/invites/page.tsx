@@ -11,6 +11,7 @@ import {
   RefreshCcw,
   Send,
   Sparkles,
+  User,
   Users,
 } from "lucide-react";
 import { interviewService } from "@/services/interview.service";
@@ -26,17 +27,6 @@ const inviteStatusLabels: Record<string, string> = {
   EXPIRED: "Expired",
   TERMINATED: "Terminated",
 };
-
-function getInitials(name: string) {
-  return (
-    name
-      .split(" ")
-      .filter(Boolean)
-      .slice(0, 2)
-      .map((part) => part[0]?.toUpperCase() ?? "")
-      .join("") || "NA"
-  );
-}
 
 export default function InterviewInvitesPage() {
   const router = useRouter();
@@ -473,8 +463,8 @@ export default function InterviewInvitesPage() {
                     className="flex flex-col gap-3 rounded-xl border border-slate/15 bg-slate-50 p-3 md:flex-row md:items-center md:justify-between"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-sm font-semibold text-primary">
-                        {getInitials(candidate.name)}
+                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
+                        <User className="h-5 w-5" />
                       </div>
 
                       <div>

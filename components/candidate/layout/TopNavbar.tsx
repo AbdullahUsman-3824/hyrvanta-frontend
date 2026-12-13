@@ -132,10 +132,10 @@ export default function TopNavbar({ onMenuClick, pageTitle }: TopNavbarProps) {
           <div className="relative">
             <button
               onClick={() => setShowUserMenu(!showUserMenu)}
-              className="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-cyan flex items-center justify-center text-white text-sm font-semibold hover:ring-2 hover:ring-primary/30 transition-all duration-200"
+              className="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-cyan flex items-center justify-center text-white hover:ring-2 hover:ring-primary/30 transition-all duration-200"
               aria-label="User menu"
             >
-              JD
+              <User className="w-5 h-5" />
             </button>
 
             {/* User dropdown */}

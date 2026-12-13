@@ -29,23 +29,6 @@ export default function RecruiterTab({ data, onChange }: RecruiterTabProps) {
   //   return fullName || nameFromEmail;
   // }, [data.firstName, data.lastName, data.email]);
 
-  // const recruiterInitials = useMemo(() => {
-  //   const words = recruiterName
-  //     .split(" ")
-  //     .map((value) => value.trim())
-  //     .filter(Boolean);
-
-  //   if (words.length === 0) {
-  //     return "U";
-  //   }
-
-  //   if (words.length === 1) {
-  //     return (words[0]?.slice(0, 2) ?? "U").toUpperCase();
-  //   }
-
-  //   return `${words[0]?.charAt(0) ?? ""}${words[1]?.charAt(0) ?? ""}`.toUpperCase();
-  // }, [recruiterName]);
-
   // const handlePhotoSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
   //   const file = event.target.files?.[0];
   //   if (!file) return;
@@ -84,9 +67,7 @@ export default function RecruiterTab({ data, onChange }: RecruiterTabProps) {
               />
             ) : (
               <div className="w-24 h-24 rounded-full bg-linear-to-br from-primary to-cyan flex items-center justify-center">
-                <span className="text-white font-syne font-bold text-2xl">
-                  {recruiterInitials}
-                </span>
+                <User className="w-8 h-8 text-white" />
               </div>
             )}
 

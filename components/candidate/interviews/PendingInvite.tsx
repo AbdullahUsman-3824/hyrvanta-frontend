@@ -10,12 +10,12 @@ import {
   AlertCircle,
   CheckCircle,
   X,
+  Building2,
 } from "lucide-react";
 
 export interface PendingInviteData {
   id: string;
   company: string;
-  companyInitials: string;
   companyColor: string;
   jobTitle: string;
   interviewType: "AI Interview" | "Video Call" | "In-Person";
@@ -94,10 +94,10 @@ export default function PendingInvite({
         {/* Header */}
         <div className="flex items-start gap-3">
           <div
-            className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
+            className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full text-white"
             style={{ backgroundColor: invite.companyColor }}
           >
-            {invite.companyInitials}
+            <Building2 className="h-5 w-5" />
           </div>
           <div className="flex-1">
             <h3 className="font-display text-lg font-semibold text-midnight">

@@ -1,9 +1,10 @@
-'use client'
+"use client";
 
-import { Plus } from 'lucide-react'
-import { getScoreTextColor } from '@/lib/helpers/shortlist.helpers'
-import { REJECTED_SOURCE_LABELS } from '@/lib/constants/shortlist.constants'
-import type { RejectedCandidateRowProps } from '@/lib/types/shortlist.types'
+import { Plus, User } from "lucide-react";
+import { getScoreTextColor } from "@/lib/helpers/shortlist.helpers";
+import { REJECTED_SOURCE_LABELS } from "@/lib/constants/shortlist.constants";
+import type { RejectedCandidateRowProps } from "@/lib/types/shortlist.types";
+import Image from "next/image";
 
 export default function RejectedCandidateRow({
   candidate,
@@ -11,14 +12,14 @@ export default function RejectedCandidateRow({
   onSelect,
   onShortlist,
 }: RejectedCandidateRowProps) {
-  const scoreColor = getScoreTextColor(candidate.matchScore)
+  const scoreColor = getScoreTextColor(candidate.matchScore);
 
   return (
     <div
       className={`rounded-xl border bg-white px-3 py-2.5 flex items-center gap-3 transition-all duration-150 ${
         isSelected
-          ? 'border-[#1E6FFF] bg-[#FAFCFF]'
-          : 'border-[#ECEEF2] hover:border-[#C5D5F0]'
+          ? "border-[#1E6FFF] bg-[#FAFCFF]"
+          : "border-[#ECEEF2] hover:border-[#C5D5F0]"
       }`}
     >
       {/* Checkbox */}
@@ -34,7 +35,18 @@ export default function RejectedCandidateRow({
       <div
         className={`bg-gradient-to-br ${candidate.avatarColor} w-8 h-8 rounded-full flex items-center justify-center shrink-0`}
       >
-        <span className="text-white text-[10px] font-bold">{candidate.initials}</span>
+        {candidate.avatarUrl ? (
+          <Image
+            src={candidate.avatarUrl}
+            alt={candidate.name}
+            width={32}
+            height={32}
+            unoptimized
+            className="w-full h-full rounded-full object-cover"
+          />
+        ) : (
+          <User className="w-4 h-4 text-white" />
+        )}
       </div>
 
       {/* Info */}
@@ -42,7 +54,9 @@ export default function RejectedCandidateRow({
         <p className="text-[13px] font-medium text-[#0D1B2A] truncate leading-tight">
           {candidate.name}
         </p>
-        <p className="text-[11px] text-[#6B7A99] truncate mt-0.5">{candidate.role}</p>
+        <p className="text-[11px] text-[#6B7A99] truncate mt-0.5">
+          {candidate.role}
+        </p>
         <span className="inline-block mt-1 px-1.5 py-px rounded text-[10px] font-medium bg-[#F4F7FF] text-[#6B7A99]">
           {REJECTED_SOURCE_LABELS[candidate.rejectedSource]}
         </span>
@@ -63,5 +77,5 @@ export default function RejectedCandidateRow({
         </button>
       </div>
     </div>
-  )
+  );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RotateCcw } from "lucide-react";
+import { RotateCcw, User } from "lucide-react";
 
 export type RejectionReason =
   | "Low match score"
@@ -27,15 +27,6 @@ interface RejectedRowProps {
   onViewProfile: (candidate: RejectedCandidate) => void;
 }
 
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
-}
-
 export default function RejectedRow({
   candidate,
   selected,
@@ -56,8 +47,8 @@ export default function RejectedRow({
             aria-label={`Select ${candidate.name}`}
             className="mt-1"
           />
-          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-slate/20 text-sm font-semibold text-slate grayscale">
-            {initials(candidate.name)}
+          <div className="flex h-11 w-11 items-center justify-center rounded-full bg-slate/20 text-slate grayscale">
+            <User className="h-5 w-5" />
           </div>
           <div>
             <h3 className="font-syne text-[16px] font-semibold text-midnight">
@@ -109,4 +100,3 @@ export default function RejectedRow({
     </article>
   );
 }
-

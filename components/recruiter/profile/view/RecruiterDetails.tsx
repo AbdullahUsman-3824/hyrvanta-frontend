@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo} from "react";
+import { useMemo } from "react";
 import { motion } from "framer-motion";
 import { Mail, Phone, User } from "lucide-react";
 import { useAppSelector } from "@/store/hooks";
@@ -18,30 +18,12 @@ export default function RecruiterDetails() {
     );
   }, [accountUser]);
 
-  const recruiterInitials = useMemo(() => {
-    const words = recruiterName
-      .split(" ")
-      .map((value) => value.trim())
-      .filter(Boolean);
-
-    if (words.length === 0) {
-      return "U";
-    }
-
-    if (words.length === 1) {
-      return (words[0]?.slice(0, 2) ?? "U").toUpperCase();
-    }
-
-    return `${words[0]?.charAt(0) ?? ""}${words[1]?.charAt(0) ?? ""}`.toUpperCase();
-  }, [recruiterName]);
-
   // avatarUrl is a placeholder for a future recruiter profile image field
   const recruiterData = {
     name: recruiterName,
     email: accountUser?.email ?? "No email available",
     phone: accountUser?.phone?.trim() || "No phone number",
     avatarUrl: null as string | null,
-    avatarInitials: recruiterInitials,
   };
 
   return (

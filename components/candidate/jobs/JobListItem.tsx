@@ -7,6 +7,7 @@ import {
   Bookmark,
   DollarSign,
   Briefcase,
+  Building2,
 } from "lucide-react";
 import { Job } from "./JobCard";
 
@@ -45,10 +46,10 @@ export default function JobListItem({
     >
       {/* Company Logo */}
       <div
-        className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
+        className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full text-white"
         style={{ backgroundColor: job.companyColor }}
       >
-        {job.companyInitials}
+        <Building2 className="h-5 w-5" />
       </div>
 
       {/* Main Info */}

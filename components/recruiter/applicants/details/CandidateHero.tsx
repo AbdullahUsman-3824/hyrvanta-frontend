@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Link, Mail, MapPin, Phone, Sparkles } from "lucide-react";
+import { Link, Mail, MapPin, Phone, Sparkles, User } from "lucide-react";
 
 interface CandidateHeroProps {
   name: string;
@@ -14,15 +14,6 @@ interface CandidateHeroProps {
   openToWork?: boolean;
   matchScore: number;
   resumeScore: number;
-}
-
-function initials(name: string) {
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
 }
 
 function ScoreRing({
@@ -40,11 +31,15 @@ function ScoreRing({
 }) {
   const radius = (size - stroke) / 2;
   const circumference = 2 * Math.PI * radius;
-  const targetOffset = circumference - (Math.max(0, Math.min(100, value)) / 100) * circumference;
+  const targetOffset =
+    circumference - (Math.max(0, Math.min(100, value)) / 100) * circumference;
 
   return (
     <div className="flex flex-col items-center gap-2">
-      <div className="relative grid place-items-center" style={{ width: size, height: size }}>
+      <div
+        className="relative grid place-items-center"
+        style={{ width: size, height: size }}
+      >
         <svg width={size} height={size} className="-rotate-90">
           <circle
             cx={size / 2}
@@ -95,7 +90,7 @@ export default function CandidateHero({
         <div>
           <div className="flex items-start gap-4">
             <div className="flex h-16 w-16 items-center justify-center rounded-full bg-linear-to-br from-primary to-cyan text-xl font-semibold">
-              {initials(name)}
+              <User className="h-8 w-8" />
             </div>
             <div>
               <h1 className="font-syne text-2xl font-bold">{name}</h1>
@@ -133,10 +128,22 @@ export default function CandidateHero({
         <div className="flex flex-col items-start gap-4 rounded-xl bg-white/5 p-4 lg:items-end">
           <div className="grid w-full grid-cols-2 gap-3">
             <div className="rounded-xl bg-white/5 p-3">
-              <ScoreRing value={matchScore} size={108} stroke={9} colorClass="stroke-cyan" label="AI Match" />
+              <ScoreRing
+                value={matchScore}
+                size={108}
+                stroke={9}
+                colorClass="stroke-cyan"
+                label="AI Match"
+              />
             </div>
             <div className="rounded-xl bg-white/5 p-3">
-              <ScoreRing value={resumeScore} size={108} stroke={9} colorClass="stroke-primary" label="Resume" />
+              <ScoreRing
+                value={resumeScore}
+                size={108}
+                stroke={9}
+                colorClass="stroke-primary"
+                label="Resume"
+              />
             </div>
           </div>
 
@@ -152,4 +159,3 @@ export default function CandidateHero({
     </section>
   );
 }
-

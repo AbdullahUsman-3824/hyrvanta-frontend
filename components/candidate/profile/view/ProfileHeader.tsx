@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { MapPin, Download, Share2, Edit } from "lucide-react";
+import { MapPin, Download, Share2, Edit, User } from "lucide-react";
 import Link from "next/link";
 
 export default function ProfileHeader() {
@@ -37,12 +37,12 @@ export default function ProfileHeader() {
         <div className="flex flex-col md:flex-row items-start md:items-center gap-6 mb-6">
           {/* Avatar */}
           <div
-            className="w-20 h-20 rounded-full flex items-center justify-center text-white text-2xl font-bold font-display flex-shrink-0"
+            className="w-20 h-20 rounded-full flex items-center justify-center text-white flex-shrink-0"
             style={{
               background: "linear-gradient(135deg, #1E6FFF, #00C2D1)",
             }}
           >
-            AK
+            <User className="w-8 h-8" />
           </div>
 
           {/* Info */}

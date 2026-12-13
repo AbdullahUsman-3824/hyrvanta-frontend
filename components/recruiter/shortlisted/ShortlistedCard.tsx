@@ -1,14 +1,14 @@
-'use client'
+"use client";
 
-import { Sparkles, User, X } from 'lucide-react'
-import { motion } from 'framer-motion'
+import { Sparkles, User, X } from "lucide-react";
+import { motion } from "framer-motion";
 import {
   getCardBorderClass,
   getScoreBadgeClasses,
   getSourceBadgeClasses,
-} from '@/lib/helpers/shortlist.helpers'
-import { SOURCE_LABELS } from '@/lib/constants/shortlist.constants'
-import type { ShortlistedCardProps } from '@/lib/types/shortlist.types'
+} from "@/lib/helpers/shortlist.helpers";
+import { SOURCE_LABELS } from "@/lib/constants/shortlist.constants";
+import type { ShortlistedCardProps } from "@/lib/types/shortlist.types";
 
 export default function ShortlistedCard({
   candidate,
@@ -16,9 +16,9 @@ export default function ShortlistedCard({
   isFinalized,
   index = 0,
 }: ShortlistedCardProps & { index?: number }) {
-  const borderClass = getCardBorderClass(candidate.source)
-  const scoreBadge = getScoreBadgeClasses(candidate.matchScore)
-  const sourceBadge = getSourceBadgeClasses(candidate.source)
+  const borderClass = getCardBorderClass(candidate.source);
+  const scoreBadge = getScoreBadgeClasses(candidate.matchScore);
+  const sourceBadge = getSourceBadgeClasses(candidate.source);
 
   return (
     <motion.div
@@ -29,11 +29,18 @@ export default function ShortlistedCard({
     >
       {/* Avatar */}
       <div
-        className={`bg-gradient-to-br ${candidate.avatarColor} w-10 h-10 rounded-full flex items-center justify-center shrink-0`}
+        className={`bg-gradient-to-br ${candidate.avatarColor} w-10 h-10 rounded-full flex items-center justify-center shrink-0 overflow-hidden text-white`}
       >
-        <span className="font-syne text-[12px] font-bold text-white">
-          {candidate.initials}
-        </span>
+        {candidate.avatarUrl ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={candidate.avatarUrl}
+            alt={candidate.name}
+            className="h-full w-full object-cover"
+          />
+        ) : (
+          <User className="h-5 w-5" />
+        )}
       </div>
 
       {/* Main info */}
@@ -45,7 +52,7 @@ export default function ShortlistedCard({
           <span
             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium ${sourceBadge}`}
           >
-            {candidate.source === 'ai_shortlisted' ? (
+            {candidate.source === "ai_shortlisted" ? (
               <Sparkles size={9} />
             ) : (
               <User size={9} />
@@ -59,7 +66,7 @@ export default function ShortlistedCard({
         </p>
 
         <div className="flex flex-wrap gap-1 mt-2">
-          {candidate.skills.slice(0, 4).map(skill => (
+          {candidate.skills.slice(0, 4).map((skill) => (
             <span
               key={skill}
               className="bg-[#F4F7FF] text-[#6B7A99] text-[11px] px-2 py-0.5 rounded-md"
@@ -77,7 +84,9 @@ export default function ShortlistedCard({
 
       {/* Score + remove */}
       <div className="flex flex-col items-end gap-2 shrink-0">
-        <span className={`inline-flex items-center px-2.5 py-1 rounded-lg font-syne text-[13px] font-bold ${scoreBadge}`}>
+        <span
+          className={`inline-flex items-center px-2.5 py-1 rounded-lg font-syne text-[13px] font-bold ${scoreBadge}`}
+        >
           {candidate.matchScore}%
         </span>
 
@@ -93,5 +102,5 @@ export default function ShortlistedCard({
         )}
       </div>
     </motion.div>
-  )
+  );
 }

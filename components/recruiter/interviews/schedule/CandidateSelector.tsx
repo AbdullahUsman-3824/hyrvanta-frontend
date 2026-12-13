@@ -1,6 +1,6 @@
 "use client";
 
-import { Search, UserRound, X } from "lucide-react";
+import { Search, User, X } from "lucide-react";
 import { useMemo, useState } from "react";
 
 export interface CandidateOption {
@@ -16,15 +16,6 @@ interface CandidateSelectorProps {
   selectedCandidate: CandidateOption | null;
   onSelect: (candidate: CandidateOption) => void;
   onClear: () => void;
-}
-
-function getInitials(name: string) {
-  return name
-    .split(" ")
-    .map((part) => part[0] || "")
-    .join("")
-    .slice(0, 2)
-    .toUpperCase();
 }
 
 export default function CandidateSelector({
@@ -101,14 +92,25 @@ export default function CandidateSelector({
         <div className="rounded-xl border border-[#6B7A99]/25 bg-white p-3">
           <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br from-[#1E6FFF] to-[#00C2D1] text-sm font-semibold text-white">
-                {selectedCandidate.avatar || getInitials(selectedCandidate.name)}
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-linear-to-br from-[#1E6FFF] to-[#00C2D1] text-white overflow-hidden">
+                {selectedCandidate.avatar ? (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={selectedCandidate.avatar}
+                    alt={selectedCandidate.name}
+                    className="h-full w-full object-cover"
+                  />
+                ) : (
+                  <User className="h-5 w-5" />
+                )}
               </div>
               <div>
                 <p className="text-sm font-semibold text-[#0D1B2A]">
                   {selectedCandidate.name}
                 </p>
-                <p className="text-xs text-[#6B7A99]">{selectedCandidate.jobTitle}</p>
+                <p className="text-xs text-[#6B7A99]">
+                  {selectedCandidate.jobTitle}
+                </p>
               </div>
             </div>
 
@@ -134,11 +136,10 @@ export default function CandidateSelector({
 
       {!selectedCandidate && (
         <div className="flex items-center gap-2 rounded-lg border border-dashed border-[#6B7A99]/30 bg-[#F4F7FF] px-3 py-2 text-xs text-[#6B7A99]">
-          <UserRound className="h-4 w-4" />
+          <User className="h-4 w-4" />
           Start by selecting a candidate.
         </div>
       )}
     </div>
   );
 }
-

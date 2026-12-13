@@ -9,10 +9,30 @@ import ScheduleForm, {
 import Toast from "@/components/ui/Toast";
 
 const candidateOptions = [
-  { id: "cand-1", name: "Sarah Johnson", jobTitle: "Senior Product Designer", matchScore: 94, avatar: "SJ" },
-  { id: "cand-2", name: "Aiman Hakim", jobTitle: "Frontend Engineer", matchScore: 91, avatar: "AH" },
-  { id: "cand-3", name: "Rachel Tan", jobTitle: "Data Analyst", matchScore: 88, avatar: "RT" },
-  { id: "cand-4", name: "John Lim", jobTitle: "Backend Engineer", matchScore: 86, avatar: "JL" },
+  {
+    id: "cand-1",
+    name: "Sarah Johnson",
+    jobTitle: "Senior Product Designer",
+    matchScore: 94,
+  },
+  {
+    id: "cand-2",
+    name: "Aiman Hakim",
+    jobTitle: "Frontend Engineer",
+    matchScore: 91,
+  },
+  {
+    id: "cand-3",
+    name: "Rachel Tan",
+    jobTitle: "Data Analyst",
+    matchScore: 88,
+  },
+  {
+    id: "cand-4",
+    name: "John Lim",
+    jobTitle: "Backend Engineer",
+    matchScore: 86,
+  },
 ];
 
 const initialForm: ScheduleFormState = {
@@ -37,7 +57,9 @@ export default function ScheduleInterviewPage() {
   const [loading, setLoading] = useState(false);
   const [toastVisible, setToastVisible] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
-  const [toastType, setToastType] = useState<"success" | "error" | "info">("success");
+  const [toastType, setToastType] = useState<"success" | "error" | "info">(
+    "success",
+  );
 
   function showToast(message: string, type: "success" | "error" | "info") {
     setToastMessage(message);
@@ -67,8 +89,12 @@ export default function ScheduleInterviewPage() {
     <div className="min-h-screen bg-[#F4F7FF] p-6">
       <div className="mx-auto max-w-400 space-y-6">
         <header>
-          <h1 className="font-syne text-2xl font-bold text-[#0D1B2A]">Schedule Interview</h1>
-          <p className="mt-1 text-sm text-[#6B7A99]">Set up an interview and notify the candidate</p>
+          <h1 className="font-syne text-2xl font-bold text-[#0D1B2A]">
+            Schedule Interview
+          </h1>
+          <p className="mt-1 text-sm text-[#6B7A99]">
+            Set up an interview and notify the candidate
+          </p>
         </header>
 
         <div className="grid grid-cols-1 gap-6 xl:grid-cols-5">
@@ -98,4 +124,3 @@ export default function ScheduleInterviewPage() {
     </div>
   );
 }
-

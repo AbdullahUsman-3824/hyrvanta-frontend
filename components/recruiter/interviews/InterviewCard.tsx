@@ -1,6 +1,12 @@
 "use client";
 
-import { CheckCircle2, Clock3, ExternalLink, MoreVertical } from "lucide-react";
+import {
+  CheckCircle2,
+  Clock3,
+  ExternalLink,
+  MoreVertical,
+  User,
+} from "lucide-react";
 import { useMemo, useState } from "react";
 import type { InviteStatus } from "@/types/interview.types";
 
@@ -27,7 +33,6 @@ export type InterviewOutcome = "Passed" | "Failed" | "On Hold" | "Hired" | null;
 export interface InterviewItem {
   id: string;
   candidateName: string;
-  candidateAvatar: string;
   jobTitle: string;
   date: string;
   time: string;
@@ -129,7 +134,7 @@ export default function InterviewCard({
         <div className="lg:col-span-6">
           <div className="flex items-center gap-2">
             <div className="flex h-9 w-9 items-center justify-center rounded-full bg-linear-to-br from-[#1E6FFF] to-[#00C2D1] text-xs font-semibold text-white">
-              {interview.candidateAvatar}
+              <User className="h-4 w-4" />
             </div>
             <div>
               <p

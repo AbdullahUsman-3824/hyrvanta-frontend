@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Briefcase, Plus } from "lucide-react";
+import { Briefcase, Plus, Building2 } from "lucide-react";
 import Link from "next/link";
 
 interface Experience {
@@ -13,7 +13,6 @@ interface Experience {
   endDate: string | null;
   location: string;
   description: string[];
-  companyInitials: string;
   companyColor: string;
 }
 
@@ -31,7 +30,6 @@ const experiences: Experience[] = [
       "Improved application performance by 40% through code optimization",
       "Mentored 3 junior developers and conducted code reviews",
     ],
-    companyInitials: "TC",
     companyColor: "#1E6FFF",
   },
   {
@@ -47,7 +45,6 @@ const experiences: Experience[] = [
       "Collaborated with design team to implement pixel-perfect UIs",
       "Integrated RESTful APIs and managed state with Redux",
     ],
-    companyInitials: "SH",
     companyColor: "#00C2D1",
   },
 ];
@@ -73,10 +70,10 @@ function ExperienceItem({
 
       {/* Icon circle */}
       <div
-        className="absolute left-0 top-0 w-8 h-8 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0"
+        className="absolute left-0 top-0 w-8 h-8 rounded-full flex items-center justify-center text-white flex-shrink-0"
         style={{ backgroundColor: experience.companyColor }}
       >
-        {experience.companyInitials}
+        <Building2 className="h-3.5 w-3.5" />
       </div>
 
       {/* Content */}

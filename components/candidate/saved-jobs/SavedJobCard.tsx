@@ -9,6 +9,7 @@ import {
   DollarSign,
   Briefcase,
   AlertCircle,
+  Building2,
 } from "lucide-react";
 import { Job } from "@/components/candidate/jobs/JobCard";
 
@@ -106,10 +107,10 @@ export default function SavedJobCard({
       {/* Header: Logo + Title + Remove */}
       <div className="flex items-start gap-3">
         <div
-          className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-sm font-bold text-white"
+          className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full text-white"
           style={{ backgroundColor: job.companyColor }}
         >
-          {job.companyInitials}
+          <Building2 className="h-5 w-5" />
         </div>
         <div className="flex-1 min-w-0">
           <h3 className="font-display text-base font-semibold text-midnight line-clamp-1">
