@@ -1,9 +1,15 @@
 import axios, { AxiosError, AxiosRequestConfig } from "axios";
 
-export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL ||
-  process.env.NEXT_PUBLIC_API_URL ||
-  "https://hyrvanta-backend.vercel.app";
+const apiBaseUrl =
+  process.env.NEXT_PUBLIC_API_BASE_URL || process.env.NEXT_PUBLIC_API_URL;
+
+if (!apiBaseUrl) {
+  throw new Error(
+    "NEXT_PUBLIC_API_BASE_URL is not set. Add it to .env.local locally or to the Vercel project's environment variables.",
+  );
+}
+
+export const API_BASE_URL = apiBaseUrl.replace(/\/+$/, "");
 
 type ApiErrorShape = {
   message?: string | string[];
