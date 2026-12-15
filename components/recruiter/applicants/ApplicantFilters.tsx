@@ -49,16 +49,16 @@ const educationOptions = ["Any", "Diploma", "Bachelor's", "Master's", "PhD"];
 // Status color mappings using your palette
 const statusColors: Record<string, string> = {
   All: "bg-surface text-slate hover:bg-[#E2E8F0]",
-  New: "bg-primary/10 text-primary hover:bg-primary/20",
-  "AI Screened": "bg-cyan/10 text-cyan hover:bg-cyan/20",
-  Shortlisted: "bg-warning/15 text-warning hover:bg-warning/25",
-  Interview: "bg-success/10 text-success hover:bg-success/20",
-  Rejected: "bg-danger/10 text-danger hover:bg-danger/20",
+  New: "bg-primary/10 text-primary-dark hover:bg-primary/20",
+  "AI Screened": "bg-cyan/10 text-cyan-800 hover:bg-cyan/20",
+  Shortlisted: "bg-warning/15 text-amber-800 hover:bg-warning/25",
+  Interview: "bg-success/10 text-green-800 hover:bg-success/20",
+  Rejected: "bg-danger/10 text-red-700 hover:bg-danger/20",
 };
 
 const statusActiveColors: Record<string, string> = {
   All: "bg-midnight text-white hover:bg-navy",
-  New: "bg-primary text-white hover:bg-primary-dark",
+  New: "bg-primary text-midnight hover:bg-primary-dark",
   "AI Screened": "bg-cyan text-white hover:bg-cyan/80",
   Shortlisted: "bg-warning text-white hover:bg-warning/80",
   Interview: "bg-success text-white hover:bg-success/80",
@@ -124,12 +124,13 @@ export default function ApplicantFilters({
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate transition-colors" />
           <input
             ref={searchInputRef}
+            aria-label="Search applicants"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             onFocus={() => setSearchFocused(true)}
             onBlur={() => setSearchFocused(false)}
             placeholder="Search candidates by name or skill... (CTRL+K)"
-            className={`h-10 w-full rounded-lg border bg-white pl-10 pr-3 text-sm text-midnight outline-none transition-all duration-200 placeholder:text-slate/60 ${searchFocused
+            className={`h-10 w-full rounded-lg border bg-white pl-10 pr-3 text-sm text-midnight outline-none transition duration-200 placeholder:text-slate/60 ${searchFocused
                 ? "border-primary ring-2 ring-primary/20"
                 : "border-secondary/30 hover:border-primary/40"
               }`}
@@ -151,8 +152,8 @@ export default function ApplicantFilters({
             <button
               type="button"
               onClick={() => onViewModeChange("cards")}
-              className={`rounded-md p-1.5 transition-all ${viewMode === "cards"
-                  ? "bg-primary text-white shadow-sm"
+              className={`rounded-md p-1.5 transition ${viewMode === "cards"
+                  ? "bg-primary text-midnight shadow-sm"
                   : "text-slate hover:bg-white/50 hover:text-midnight"
                 }`}
               aria-label="Card view"
@@ -163,8 +164,8 @@ export default function ApplicantFilters({
             <button
               type="button"
               onClick={() => onViewModeChange("table")}
-              className={`rounded-md p-1.5 transition-all ${viewMode === "table"
-                  ? "bg-primary text-white shadow-sm"
+              className={`rounded-md p-1.5 transition ${viewMode === "table"
+                  ? "bg-primary text-midnight shadow-sm"
                   : "text-slate hover:bg-white/50 hover:text-midnight"
                 }`}
               aria-label="Table view"
@@ -181,7 +182,7 @@ export default function ApplicantFilters({
               onChange={(e) =>
                 onSortChange(e.target.value as ApplicantSortOption)
               }
-              className="h-10 appearance-none rounded-lg border border-secondary/30 bg-white pl-3 pr-8 text-sm text-midnight outline-none transition-all hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
+              className="h-10 appearance-none rounded-lg border border-secondary/30 bg-white pl-3 pr-8 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
             >
               <option value="AI Match (High→Low)">Sort: AI Match</option>
               <option value="Newest">Sort: Newest</option>
@@ -195,7 +196,7 @@ export default function ApplicantFilters({
           <button
             type="button"
             onClick={onToggleAdvanced}
-            className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium transition-all ${showAdvanced || hasActiveFilters
+            className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium transition ${showAdvanced || hasActiveFilters
                 ? "border-primary/40 bg-primary/10 text-primary-dark hover:bg-primary/20"
                 : "border-secondary/30 bg-white text-slate hover:bg-surface hover:text-midnight"
               }`}
@@ -225,10 +226,10 @@ export default function ApplicantFilters({
             <button
               key={status}
               onClick={() => onStatusChange(status)}
-              className={`group relative rounded-full px-3 py-1 text-xs font-medium transition-all duration-200 ${active
+              className={`group relative rounded-full px-3 py-1 text-xs font-medium transition duration-200 ${active
                   ? statusActiveColors[statusKey] || statusActiveColors.All
                   : statusColors[statusKey] || statusColors.All
-                } ${!active && "hover:scale-105"} focus:outline-none focus:ring-2 focus:ring-primary/20`}
+                }  focus:outline-none focus:ring-2 focus:ring-primary/20`}
             >
               {status}
               {/* We don't have counts for applicants, but keeping the structure consistent */}
@@ -246,7 +247,7 @@ export default function ApplicantFilters({
             {onClearAllFilters && (
               <button
                 onClick={onClearAllFilters}
-                className="text-xs text-primary hover:text-primary-dark hover:underline transition-colors"
+                className="text-xs text-primary-dark hover:text-primary-dark hover:underline transition-colors"
               >
                 Clear all
               </button>
@@ -257,7 +258,7 @@ export default function ApplicantFilters({
 
       {/* Advanced Filters Panel */}
       {showAdvanced && (
-        <div className="animate-in slide-in-from-top-2 fade-in duration-200">
+        <div className="motion-safe:animate-in motion-safe:slide-in-from-top-2 motion-safe:fade-in motion-safe:duration-200">
           <div className="rounded-xl border border-secondary/20 bg-surface/80 p-4 backdrop-blur-sm">
             <div className="space-y-4">
               {/* Match Score Slider */}
@@ -266,7 +267,7 @@ export default function ApplicantFilters({
                   <span className="font-medium text-midnight">
                     Minimum Match Score
                   </span>
-                  <span className="text-primary font-semibold">
+                  <span className="text-primary-dark font-semibold">
                     {minMatchScore}%
                   </span>
                 </div>
@@ -301,7 +302,7 @@ export default function ApplicantFilters({
                         key={skill}
                         type="button"
                         onClick={() => onToggleSkill(skill)}
-                        className={`rounded-full px-3 py-1 text-xs font-medium transition-all ${selected
+                        className={`rounded-full px-3 py-1 text-xs font-medium transition ${selected
                             ? "bg-cyan text-white shadow-sm hover:bg-cyan/80"
                             : "bg-white text-slate border border-secondary/30 hover:border-primary/40 hover:text-midnight"
                           }`}
@@ -332,7 +333,7 @@ export default function ApplicantFilters({
                             expRange[1],
                           ])
                         }
-                        className="h-9 w-full rounded-lg border border-secondary/30 bg-white px-3 pr-8 text-sm text-midnight outline-none transition-all hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                        className="h-9 w-full rounded-lg border border-secondary/30 bg-white px-3 pr-8 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
                       />
                       <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-slate">
                         yrs
@@ -351,7 +352,7 @@ export default function ApplicantFilters({
                             Number(e.target.value),
                           ])
                         }
-                        className="h-9 w-full rounded-lg border border-secondary/30 bg-white px-3 pr-8 text-sm text-midnight outline-none transition-all hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                        className="h-9 w-full rounded-lg border border-secondary/30 bg-white px-3 pr-8 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
                       />
                       <span className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-slate">
                         yrs
@@ -370,7 +371,7 @@ export default function ApplicantFilters({
                     <select
                       value={education}
                       onChange={(e) => onEducationChange(e.target.value)}
-                      className="h-9 w-full rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition-all hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="h-9 w-full rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
                     >
                       {educationOptions.map((option) => (
                         <option key={option} value={option}>
@@ -387,10 +388,11 @@ export default function ApplicantFilters({
                     </p>
                     <input
                       type="text"
+                      aria-label="Location"
                       value={location}
                       onChange={(e) => onLocationChange(e.target.value)}
                       placeholder="City or remote..."
-                      className="h-9 w-full rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition-all placeholder:text-slate/60 hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                      className="h-9 w-full rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition placeholder:text-slate/60 hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
                     />
                   </div>
                 </div>

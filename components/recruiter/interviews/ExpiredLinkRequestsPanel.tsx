@@ -13,8 +13,8 @@ interface ExpiredLinkRequestsPanelProps {
 
 const statusTone: Record<string, string> = {
   PENDING: "bg-amber-100 text-amber-700",
-  APPROVED: "bg-success/10 text-success",
-  REJECTED: "bg-danger/10 text-danger",
+  APPROVED: "bg-success/10 text-green-800",
+  REJECTED: "bg-danger/10 text-red-700",
 };
 
 const MAX_NOTE_LENGTH = 2000;
@@ -62,7 +62,7 @@ export default function ExpiredLinkRequestsPanel({
         <h2 className="font-syne text-lg font-semibold text-midnight">
           Expired link requests
         </h2>
-        <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
+        <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary-dark">
           {requests.length} {requests.length === 1 ? "request" : "requests"}
         </span>
       </div>
@@ -121,13 +121,13 @@ function RequestCard({
       </div>
 
       <div className="mt-3 rounded-lg border border-slate/15 bg-white p-3">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+        <p className="text-xs font-semibold tracking-[0.18em] text-slate-500">
           Candidate reason
         </p>
         <p className="mt-2 text-sm text-slate-700">{request.reason}</p>
         {request.status === "REJECTED" && request.reviewerNote ? (
           <>
-            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+            <p className="mt-3 text-xs font-semibold tracking-[0.18em] text-slate-500">
               Recruiter note
             </p>
             <p className="mt-2 text-sm text-slate-700">
@@ -137,7 +137,7 @@ function RequestCard({
         ) : null}
         {request.status === "APPROVED" && request.reviewerNote ? (
           <>
-            <p className="mt-3 text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+            <p className="mt-3 text-xs font-semibold tracking-[0.18em] text-slate-500">
               Recruiter note
             </p>
             <p className="mt-2 text-sm text-slate-700">
@@ -150,10 +150,11 @@ function RequestCard({
       {canApprove && (
         <>
           <div className="mt-3">
-            <label className="text-xs font-semibold uppercase tracking-[0.18em] text-slate-500">
+            <label className="text-xs font-semibold tracking-[0.18em] text-slate-500">
               Decision note (optional)
             </label>
             <textarea
+            aria-label="Decision note (optional)"
               value={note}
               onChange={(e) =>
                 setNote(e.target.value.slice(0, MAX_NOTE_LENGTH))
@@ -164,7 +165,7 @@ function RequestCard({
               className="mt-1.5 w-full rounded-lg border border-slate/15 bg-white p-2.5 text-sm text-slate-700 outline-none focus:border-primary resize-none"
             />
             <div className="mt-0.5 flex justify-end">
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-slate-600">
                 {note.length} / {MAX_NOTE_LENGTH}
               </span>
             </div>
@@ -183,7 +184,7 @@ function RequestCard({
             <button
               type="button"
               onClick={() => onReject(request, note.trim() || undefined)}
-              className="inline-flex items-center gap-2 rounded-lg border border-danger/30 bg-white px-3 py-2 text-sm font-semibold text-danger hover:bg-danger/5"
+              className="inline-flex items-center gap-2 rounded-lg border border-danger/30 bg-white px-3 py-2 text-sm font-semibold text-red-700 hover:bg-danger/5"
             >
               <X className="h-4 w-4" />
               Reject

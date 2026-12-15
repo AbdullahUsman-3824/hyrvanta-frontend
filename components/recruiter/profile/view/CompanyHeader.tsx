@@ -7,15 +7,11 @@ import {
   Edit,
   Eye,
   CheckCircle,
-  Briefcase,
-  Users,
-  Clock,
-  Star,
 } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import type { Company, CompanyStats } from "@/types/company.types";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function CompanyHeader({
   isLoading,
@@ -27,10 +23,9 @@ export default function CompanyHeader({
   stats?: CompanyStats;
 }) {
   const router = useRouter();
-  const [isHoveringLogo, setIsHoveringLogo] = useState(false);
 
   if (isLoading) {
-    return <div className="h-64 rounded-2xl bg-midnight/5 animate-pulse"></div>;
+    return <div className="h-64 rounded-2xl bg-midnight/5 motion-safe:animate-pulse"></div>;
   }
 
   if (!company) {
@@ -44,7 +39,7 @@ export default function CompanyHeader({
         </p>
         <button
           onClick={() => router.push("/company-setup")}
-          className="px-5 py-2.5 bg-primary text-white rounded-lg font-medium"
+          className="px-5 py-2.5 bg-primary text-midnight rounded-lg font-medium"
         >
           Set Up Company Profile
         </button>
@@ -74,13 +69,10 @@ export default function CompanyHeader({
           {/* Left - Company Info */}
           <div className="flex w-full min-w-0 items-start gap-4 sm:gap-6 lg:w-auto">
             {/* Company Logo */}
-            <div
-              className="relative shrink-0 cursor-pointer"
-              onClick={() =>
-                router.push("/recruiter/profile/edit?tab=branding")
-              }
-              onMouseEnter={() => setIsHoveringLogo(true)}
-              onMouseLeave={() => setIsHoveringLogo(false)}
+            <Link
+              href="/recruiter/profile/edit?tab=branding"
+              aria-label="Change company logo"
+              className="group relative shrink-0 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan"
             >
               {company.logo ? (
                 <Image
@@ -91,24 +83,20 @@ export default function CompanyHeader({
                   className="w-16 h-16 sm:w-20 sm:h-20 rounded-full object-cover"
                 />
               ) : (
-                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-linear-to-br from-primary to-cyan flex items-center justify-center">
-                  <span className="text-white font-syne font-bold text-2xl uppercase">
+                <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#1E3A5F] flex items-center justify-center">
+                  <span className="text-white font-syne font-bold text-2xl">
                     {company.name.substring(0, 2)}
                   </span>
                 </div>
               )}
 
-              {/* Upload Overlay */}
-              {isHoveringLogo && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="absolute inset-0 rounded-full bg-black/60 flex items-center justify-center"
-                >
-                  <Edit className="w-5 h-5 text-white" />
-                </motion.div>
-              )}
-            </div>
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 flex items-center justify-center rounded-full bg-black/60 opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100"
+              >
+                <Edit className="w-5 h-5 text-white" />
+              </span>
+            </Link>
 
             {/* Company Details */}
             <div className="min-w-0 flex-1">
@@ -188,54 +176,29 @@ export default function CompanyHeader({
         </div>
 
         {/* Stats Row */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10">
-          <div className="text-center">
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <Briefcase className="w-5 h-5 text-primary" />
+        <dl className="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-white/10">
+          {[
+            { label: "Active jobs", value: stats?.activeJobs },
+            { label: "Applicants", value: stats?.totalApplicants },
+            { label: "Hires", value: stats?.totalHires },
+            {
+              label: "Avg days to hire",
+              value:
+                stats?.avgTimeToHireDays === null
+                  ? "No hires yet"
+                  : stats?.avgTimeToHireDays,
+            },
+          ].map((item) => (
+            <div key={item.label} className="flex flex-col-reverse text-center">
+              <dt className="text-slate-300 text-xs">{item.label}</dt>
+              <dd className="text-white text-2xl font-bold mb-1 tabular-nums">
+                {item.value ?? "–"}
+              </dd>
             </div>
-            <p className="text-white text-2xl font-bold mb-1">
-              {stats?.activeJobs}
-            </p>
-            <p className="text-slate text-xs">Active Jobs</p>
-          </div>
-
-          <div className="text-center">
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <Users className="w-5 h-5 text-success" />
-            </div>
-            <p className="text-white text-2xl font-bold mb-1">
-              {stats?.totalHires}
-            </p>
-            <p className="text-slate text-xs">Total Hires</p>
-          </div>
-
-          <div className="text-center">
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <Clock className="w-5 h-5 text-cyan" />
-            </div>
-            <p className="text-white text-2xl font-bold mb-1">
-              {stats?.avgResponseTimeHours}
-            </p>
-            <p className="text-slate text-xs">Avg Response Time</p>
-          </div>
-
-          <div className="text-center">
-            <div className="flex items-center justify-center gap-2 mb-2">
-              <Star className="w-5 h-5 text-yellow-500 fill-yellow-500" />
-            </div>
-            <p className="text-white text-2xl font-bold mb-1">
-              {stats?.candidateRating}
-            </p>
-            <p className="text-slate text-xs">Candidate Rating</p>
-          </div>
-        </div>
+          ))}
+        </dl>
       </div>
 
-      {/* Background Pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-primary rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-64 h-64 bg-cyan rounded-full blur-3xl" />
-      </div>
     </motion.div>
   );
 }

@@ -36,6 +36,7 @@ export default function HireConfirmModal({
 
   return (
     <div
+      role="presentation"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
       onClick={() => {
         if (!isSubmitting) onCancel();
@@ -65,13 +66,13 @@ export default function HireConfirmModal({
             onClick={onCancel}
             disabled={isSubmitting}
             aria-label="Close"
-            className="rounded-lg p-1 text-[#6B7A99] hover:bg-[#F4F7FF] disabled:cursor-not-allowed disabled:opacity-50"
+            className="rounded-lg p-1 text-[#4A5568] hover:bg-[#F4F7FF] disabled:cursor-not-allowed disabled:opacity-50"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <p className="text-sm text-[#6B7A99]">
+        <p className="text-sm text-[#4A5568]">
           Are you sure you want to mark{" "}
           <span className="font-semibold text-[#0D1B2A]">{candidateName}</span>{" "}
           as hired for{" "}
@@ -90,7 +91,7 @@ export default function HireConfirmModal({
             <span className="block text-sm font-semibold text-[#0D1B2A]">
               Send an email notification to the candidate
             </span>
-            <span className="mt-1 block text-xs text-[#6B7A99]">
+            <span className="mt-1 block text-xs text-[#4A5568]">
               The candidate will receive a notification that they have been
               selected and that the recruitment team will contact them
               regarding the next steps.
@@ -103,7 +104,7 @@ export default function HireConfirmModal({
             type="button"
             onClick={onCancel}
             disabled={isSubmitting}
-            className="h-10 rounded-lg border border-[#6B7A99]/30 bg-white px-4 text-sm font-semibold text-[#6B7A99] hover:bg-[#F4F7FF] disabled:cursor-not-allowed disabled:opacity-50"
+            className="h-10 rounded-lg border border-[#6B7A99]/30 bg-white px-4 text-sm font-semibold text-[#4A5568] hover:bg-[#F4F7FF] disabled:cursor-not-allowed disabled:opacity-50"
           >
             Cancel
           </button>

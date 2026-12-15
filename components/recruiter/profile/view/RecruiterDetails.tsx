@@ -39,7 +39,7 @@ export default function RecruiterDetails() {
         </h2>
         <button
           onClick={() => router.push("/recruiter/profile/edit?tab=recruiter")}
-          className="text-primary hover:text-blue-600 text-sm font-medium transition-colors"
+          className="text-primary-dark hover:text-blue-600 text-sm font-medium transition-colors"
         >
           Edit
         </button>
@@ -52,7 +52,7 @@ export default function RecruiterDetails() {
         <div className="space-y-3">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-surface flex items-center justify-center">
-              <User className="w-4 h-4 text-primary" />
+              <User className="w-4 h-4 text-primary-dark" />
             </div>
             <div>
               <p className="text-xs text-slate mb-0.5">Name</p>
@@ -63,7 +63,7 @@ export default function RecruiterDetails() {
           </div>
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-surface flex items-center justify-center">
-              <Mail className="w-4 h-4 text-primary" />
+              <Mail className="w-4 h-4 text-primary-dark" />
             </div>
             <div>
               <p className="text-xs text-slate mb-0.5">Email</p>
@@ -78,7 +78,7 @@ export default function RecruiterDetails() {
 
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-lg bg-surface flex items-center justify-center">
-              <Phone className="w-4 h-4 text-success" />
+              <Phone className="w-4 h-4 text-green-800" />
             </div>
             <div>
               <p className="text-xs text-slate mb-0.5">Phone</p>

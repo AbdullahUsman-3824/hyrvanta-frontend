@@ -2,7 +2,11 @@
 
 import Link from "next/link";
 import { Edit, Eye } from "lucide-react";
-import { formatJobDate, formatJobStatus } from "@/repositories/job.repository";
+import {
+  formatJobDate,
+  formatJobStatus,
+  isDeadlinePassed,
+} from "@/repositories/job.repository";
 import { JobListRecord } from "@/types/job.types";
 
 interface JobsTableProps {
@@ -12,11 +16,11 @@ interface JobsTableProps {
 function statusClass(status: ReturnType<typeof formatJobStatus>) {
   switch (status) {
     case "Published":
-      return "bg-success/10 text-success";
+      return "bg-green-50 text-green-800";
     case "Closed":
-      return "bg-danger/10 text-danger";
+      return "bg-red-50 text-red-800";
     default:
-      return "bg-slate/15 text-slate";
+      return "bg-slate-100 text-slate-700";
   }
 }
 
@@ -57,7 +61,7 @@ export default function JobsTable({ jobs }: JobsTableProps) {
                     {job.title}
                   </td>
 
-                  <td className="px-6 py-4 text-slate text-center whitespace-nowrap">
+                  <td className="px-6 py-4 text-slate-700 text-center whitespace-nowrap">
                     {formatJobDate(job.applicationDeadline)}
                   </td>
 
@@ -69,6 +73,12 @@ export default function JobsTable({ jobs }: JobsTableProps) {
                     >
                       {status}
                     </span>
+                    {job.status === "OPEN" &&
+                      isDeadlinePassed(job.applicationDeadline) && (
+                        <span className="mt-1 block text-xs font-medium text-amber-800">
+                          Deadline passed
+                        </span>
+                      )}
                   </td>
 
                   <td className="px-6 py-4 text-center font-semibold text-midnight whitespace-nowrap">
@@ -80,7 +90,8 @@ export default function JobsTable({ jobs }: JobsTableProps) {
                       <Link
                         href={`/recruiter/jobs/${job.id}`}
                         className="rounded-lg p-2 text-slate transition hover:bg-surface hover:text-primary"
-                        title="View Job Details"
+                        aria-label={`View ${job.title}`}
+                        title="View job"
                       >
                         <Eye className="h-5 w-5" />
                       </Link>
@@ -88,7 +99,8 @@ export default function JobsTable({ jobs }: JobsTableProps) {
                       <Link
                         href={`/recruiter/jobs/${job.id}/edit`}
                         className="rounded-lg p-2 text-slate transition hover:bg-surface hover:text-primary"
-                        title="Edit Job Post"
+                        aria-label={`Edit ${job.title}`}
+                        title="Edit job"
                       >
                         <Edit className="h-5 w-5" />
                       </Link>

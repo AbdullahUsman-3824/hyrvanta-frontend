@@ -77,17 +77,17 @@ export function mapInviteStatusToInterviewStatus(
 
 function typeTone(type: InterviewType) {
   if (type === "AI Interview") return "bg-[#00C2D1]/15 text-[#00C2D1]";
-  if (type === "Video Call") return "bg-[#1E6FFF]/15 text-[#1E6FFF]";
+  if (type === "Video Call") return "bg-[#1E6FFF]/15 text-[#1557D8]";
   if (type === "Phone Call") return "bg-[#00B37E]/15 text-[#00B37E]";
   return "bg-[#FF9500]/15 text-[#FF9500]";
 }
 
 function statusTone(status: InterviewStatus) {
-  if (status === "in_progress") return "bg-[#00B37E] animate-pulse";
+  if (status === "in_progress") return "bg-[#00B37E] motion-safe:animate-pulse";
   if (status === "completed") return "bg-[#6B7A99]";
   if (status === "terminated") return "bg-[#E63946]";
   if (status === "expired") return "bg-[#FF9500]";
-  return "bg-[#1E6FFF]";
+  return "bg-[#1557D8]";
 }
 
 function outcomeTone(outcome: InterviewOutcome) {
@@ -95,7 +95,7 @@ function outcomeTone(outcome: InterviewOutcome) {
   if (outcome === "Failed") return "bg-[#E63946]/15 text-[#E63946]";
   if (outcome === "On Hold") return "bg-[#FF9500]/15 text-[#FF9500]";
   if (outcome === "Hired") return "bg-amber-100 text-amber-700";
-  return "bg-[#6B7A99]/15 text-[#6B7A99]";
+  return "bg-[#6B7A99]/15 text-[#4A5568]";
 }
 
 export default function InterviewCard({
@@ -124,11 +124,11 @@ export default function InterviewCard({
     >
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="lg:col-span-3">
-          <p className="font-syne text-[20px] font-semibold text-[#1E6FFF]">
+          <p className="font-syne text-[20px] font-semibold text-[#1557D8]">
             {interview.time}
           </p>
-          <p className="text-xs text-[#6B7A99]">{interview.duration}</p>
-          <p className="mt-1 text-xs text-[#6B7A99]">{interview.date}</p>
+          <p className="text-xs text-[#4A5568]">{interview.duration}</p>
+          <p className="mt-1 text-xs text-[#4A5568]">{interview.date}</p>
         </div>
 
         <div className="lg:col-span-6">
@@ -147,12 +147,12 @@ export default function InterviewCard({
               >
                 {interview.candidateName}
               </p>
-              <p className="text-xs text-[#6B7A99]">{interview.jobTitle}</p>
+              <p className="text-xs text-[#4A5568]">{interview.jobTitle}</p>
             </div>
           </div>
 
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            <span className="rounded-full bg-[#1E6FFF]/10 px-2 py-1 text-xs font-semibold text-[#1E6FFF]">
+            <span className="rounded-full bg-[#1E6FFF]/10 px-2 py-1 text-xs font-semibold text-[#1557D8]">
               {interview.jobTitle}
             </span>
             <span
@@ -160,7 +160,7 @@ export default function InterviewCard({
             >
               {interview.type}
             </span>
-            <span className="inline-flex items-center gap-1 text-xs text-[#6B7A99]">
+            <span className="inline-flex items-center gap-1 text-xs text-[#4A5568]">
               <span
                 className={`h-2 w-2 rounded-full ${statusTone(interview.status)}`}
               />
@@ -194,7 +194,7 @@ export default function InterviewCard({
                 {interview.outcome || "Outcome not set"}
               </span>
               {!interview.outcome && (
-                <button className="rounded-lg border border-[#6B7A99]/30 px-2 py-1 font-semibold text-[#6B7A99] hover:bg-[#F4F7FF]">
+                <button className="rounded-lg border border-[#6B7A99]/30 px-2 py-1 font-semibold text-[#4A5568] hover:bg-[#F4F7FF]">
                   Add Outcome
                 </button>
               )}
@@ -227,7 +227,7 @@ export default function InterviewCard({
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}
-            <button className="rounded-lg border border-[#6B7A99]/30 px-3 py-2 text-xs font-semibold text-[#6B7A99] hover:bg-[#F4F7FF]">
+            <button className="rounded-lg border border-[#6B7A99]/30 px-3 py-2 text-xs font-semibold text-[#4A5568] hover:bg-[#F4F7FF]">
               View Details
             </button>
 
@@ -235,7 +235,7 @@ export default function InterviewCard({
               <button
                 type="button"
                 onClick={() => setMenuOpen((prev) => !prev)}
-                className="rounded-lg border border-[#6B7A99]/30 p-2 text-[#6B7A99] hover:bg-[#F4F7FF]"
+                className="rounded-lg border border-[#6B7A99]/30 p-2 text-[#4A5568] hover:bg-[#F4F7FF]"
               >
                 <MoreVertical className="h-4 w-4" />
               </button>
@@ -292,7 +292,7 @@ export default function InterviewCard({
           </div>
           {(interview.status === "invited" ||
             interview.status === "in_progress") && (
-            <div className="mt-3 flex items-center justify-end gap-1 text-xs text-[#6B7A99]">
+            <div className="mt-3 flex items-center justify-end gap-1 text-xs text-[#4A5568]">
               <Clock3 className="h-3.5 w-3.5" />
               Reminder enabled
             </div>

@@ -30,12 +30,12 @@ export default function StepIndicator({ currentStep }: StepIndicatorProps) {
             <div className="flex shrink-0 items-center gap-2">
               <div
                 className={`
-                  flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-medium transition-all
+                  flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-medium transition
                   ${
                     isComplete
-                      ? "bg-success/15 text-success"
+                      ? "bg-success/15 text-green-800"
                       : isActive
-                        ? "bg-primary text-white"
+                        ? "bg-primary text-midnight"
                         : "bg-muted border border-border text-muted-foreground"
                   }
                 `}
@@ -50,9 +50,9 @@ export default function StepIndicator({ currentStep }: StepIndicatorProps) {
                   ${isActive ? "inline" : "hidden sm:inline"}
                   ${
                     isActive
-                      ? "text-primary font-medium"
+                      ? "text-primary-dark font-medium"
                       : isComplete
-                        ? "text-success"
+                        ? "text-green-800"
                         : "text-muted-foreground"
                   }
                 `}

@@ -25,9 +25,19 @@ export default function InterviewReportPage() {
     : undefined;
   const applicationId = Array.isArray(rawId) ? rawId[0] : rawId;
 
-  const [report, setReport] = useState<InterviewReport | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
+  // The result is stored with the id it belongs to, so a new id shows the
+  // loading state straight away without resetting state inside the effect.
+  const [result, setResult] = useState<{
+    id: string;
+    report: InterviewReport | null;
+    error: string | null;
+  } | null>(null);
+  const current = result && result.id === applicationId ? result : null;
+  const report = current?.report ?? null;
+  const error = !applicationId
+    ? "Missing application id in the URL."
+    : (current?.error ?? null);
+  const isLoading = Boolean(applicationId) && !current;
   const [isHired, setIsHired] = useState(false);
   const [showHireModal, setShowHireModal] = useState(false);
   const [isHiring, setIsHiring] = useState(false);
@@ -46,29 +56,27 @@ export default function InterviewReportPage() {
   }, []);
 
   useEffect(() => {
-    if (!applicationId) {
-      setError("Missing application id in the URL.");
-      setIsLoading(false);
-      return;
-    }
+    if (!applicationId) return;
 
     let cancelled = false;
-    setIsLoading(true);
-    setError(null);
+    const finish = (next: {
+      report: InterviewReport | null;
+      error: string | null;
+    }) => {
+      if (!cancelled) setResult({ id: applicationId, ...next });
+    };
 
     // Safety net: never spin forever, even if a request hangs.
     const timer = window.setTimeout(() => {
-      if (cancelled) return;
-      setError("Loading the report timed out. Please try again.");
-      setIsLoading(false);
+      finish({
+        report: null,
+        error: "Loading the report timed out. Please try again.",
+      });
     }, 20_000);
 
     getInterviewReport(applicationId)
       .then((data) => {
-        if (cancelled) return;
-        setError(null);
-        setReport(data);
-        setIsLoading(false);
+        finish({ report: data, error: null });
 
         // Background check: must never block or break the report.
         getAllHiredApplicationIds()
@@ -78,16 +86,16 @@ export default function InterviewReportPage() {
           .catch(() => undefined);
       })
       .catch((err) => {
-        if (cancelled) return;
         console.error("Failed to load interview report", err);
-        setError(
-          err instanceof InterviewApiError && err.status === 404
-            ? "No completed interview was found for this application yet."
-            : err instanceof Error
-              ? err.message
-              : "Unable to load the report.",
-        );
-        setIsLoading(false);
+        finish({
+          report: null,
+          error:
+            err instanceof InterviewApiError && err.status === 404
+              ? "No completed interview was found for this application yet."
+              : err instanceof Error
+                ? err.message
+                : "Unable to load the report.",
+        });
       })
       .finally(() => window.clearTimeout(timer));
 

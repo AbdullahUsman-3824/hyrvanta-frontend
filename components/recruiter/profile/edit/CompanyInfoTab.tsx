@@ -58,7 +58,7 @@ const INDUSTRIES = [
 const CURRENT_YEAR = new Date().getFullYear();
 
 const inputClass =
-  "w-full px-4 py-2.5 bg-white text-midnight border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all";
+  "w-full px-4 py-2.5 bg-white text-midnight border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition";
 
 export default function CompanyInfoTab({
   data,
@@ -96,9 +96,10 @@ export default function CompanyInfoTab({
       {/* Company Name */}
       <div>
         <label className="block text-sm font-medium text-midnight mb-2">
-          Company Name <span className="text-danger">*</span>
+          Company Name <span className="text-red-700">*</span>
         </label>
         <input
+            aria-label="Company Name"
           type="text"
           value={data.name}
           onChange={(e) => onChange({ name: e.target.value })}
@@ -110,9 +111,10 @@ export default function CompanyInfoTab({
       {/* Industry */}
       <div>
         <label className="block text-sm font-medium text-midnight mb-2">
-          Industry <span className="text-danger">*</span>
+          Industry <span className="text-red-700">*</span>
         </label>
         <select
+            aria-label="Industry"
           value={data.industry}
           onChange={(e) => onChange({ industry: e.target.value })}
           className={inputClass}
@@ -133,6 +135,7 @@ export default function CompanyInfoTab({
             Company Size
           </label>
           <select
+            aria-label="Company Size"
             value={data.size ?? ""}
             onChange={(e) =>
               onChange({ size: (e.target.value as CompanySize) || null })
@@ -153,6 +156,7 @@ export default function CompanyInfoTab({
             Founded Year
           </label>
           <input
+            aria-label="Founded Year"
             type="number"
             value={data.foundedYear ?? ""}
             min={1800}
@@ -182,8 +186,8 @@ export default function CompanyInfoTab({
                 key={value}
                 type="button"
                 onClick={() => onChange({ type: selected ? null : value })}
-                className={`relative flex items-center justify-center p-3 border-2 rounded-lg transition-all text-sm font-medium ${selected
-                    ? "border-primary bg-primary/5 text-primary"
+                className={`relative flex items-center justify-center p-3 border-2 rounded-lg transition text-sm font-medium ${selected
+                    ? "border-primary bg-primary/5 text-primary-dark"
                     : "border-gray-300 text-slate hover:border-primary/50 hover:text-midnight"
                   }`}
               >
@@ -197,9 +201,10 @@ export default function CompanyInfoTab({
       {/* Location */}
       <div>
         <label className="block text-sm font-medium text-midnight mb-2">
-          Headquarters Location <span className="text-danger">*</span>
+          Headquarters Location <span className="text-red-700">*</span>
         </label>
         <input
+            aria-label="Headquarters Location"
           type="text"
           value={data.location}
           onChange={(e) => onChange({ location: e.target.value })}
@@ -215,6 +220,7 @@ export default function CompanyInfoTab({
             Website URL
           </label>
           <input
+            aria-label="Website URL"
             type="url"
             value={data.website ?? ""}
             onChange={(e) => onChange({ website: e.target.value || null })}
@@ -227,6 +233,7 @@ export default function CompanyInfoTab({
             Company Email
           </label>
           <input
+            aria-label="Company Email"
             type="email"
             value={data.email ?? ""}
             onChange={(e) => onChange({ email: e.target.value || null })}
@@ -242,6 +249,7 @@ export default function CompanyInfoTab({
           Company Description
         </label>
         <textarea
+            aria-label="Company Description"
           value={data.description ?? ""}
           onChange={(e) => onChange({ description: e.target.value || null })}
           rows={5}
@@ -266,7 +274,7 @@ export default function CompanyInfoTab({
         </label>
         <p className="text-xs text-slate mb-3">
           Business license, incorporation certificate, or tax docs. PDF, PNG, or
-          JPG — max 5 MB each, up to 5 files.
+          JPG, up to 5 MB each and 5 files.
         </p>
 
         {/* Uploaded list */}
@@ -296,16 +304,16 @@ export default function CompanyInfoTab({
         )}
 
         {verificationDocuments.length < 5 && (
-          <div
+          <label
             onClick={() => docsInputRef.current?.click()}
-            className="border-2 border-dashed border-gray-300 hover:border-primary rounded-xl p-6 bg-surface transition-colors cursor-pointer group"
+            className="border-2 border-dashed border-gray-300 hover:border-primary focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30 rounded-xl p-6 bg-surface transition-colors cursor-pointer group"
           >
             <input
               ref={docsInputRef}
               type="file"
               multiple
               accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-              className="hidden"
+              className="sr-only"
               onChange={handleDocsChange}
             />
             <div className="flex items-center gap-4">
@@ -322,7 +330,7 @@ export default function CompanyInfoTab({
                 </p>
               </div>
             </div>
-          </div>
+          </label>
         )}
       </div>
     </motion.div>

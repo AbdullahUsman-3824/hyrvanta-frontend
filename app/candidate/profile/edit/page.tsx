@@ -4,6 +4,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Check } from "lucide-react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import BasicInfoTab from "@/components/candidate/profile/edit/BasicInfoTab";
 import ExperienceTab from "@/components/candidate/profile/edit/ExperienceTab";
 import EducationTab from "@/components/candidate/profile/edit/EducationTab";
@@ -19,6 +20,7 @@ const tabs = [
 ];
 
 export default function EditProfilePage() {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState("basic");
   const [hasChanges, setHasChanges] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -40,7 +42,7 @@ export default function EditProfilePage() {
       confirm("Are you sure you want to discard all changes?")
     ) {
       setHasChanges(false);
-      window.location.href = "/candidate/profile";
+      router.push("/candidate/profile");
     }
   };
 

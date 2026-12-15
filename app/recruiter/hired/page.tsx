@@ -81,7 +81,7 @@ async function copyText(text: string): Promise<boolean> {
 }
 
 function ScoreCell({ score }: { score: number | null }) {
-  if (score == null) return <span className="text-slate-400">—</span>;
+  if (score == null) return <span className="text-slate-600">—</span>;
 
   const percentage = Math.max(0, Math.min(100, Math.round(score)));
   const tone = scoreTone(percentage);
@@ -151,20 +151,19 @@ export default function HiredCandidatesPage() {
   }, [showToast]);
 
   // ── Hired candidates ───────────────────────────────────────────────
-  const load = useCallback(
-    async (mode: "initial" | "manual") => {
-      const requestId = ++requestIdRef.current;
-      if (mode === "manual") setIsRefreshing(true);
-      else setIsLoading(true);
+  // Callers set isLoading / isRefreshing before calling; state is only
+  // updated once the request settles.
+  const load = useCallback((): Promise<void> => {
+    const requestId = ++requestIdRef.current;
+    const isLatest = () => requestId === requestIdRef.current;
 
-      try {
-        const response = await getHiredCandidates({
-          jobId: jobId || undefined,
-          page,
-          limit: PAGE_LIMIT,
-        });
-        if (requestId !== requestIdRef.current) return;
-
+    return getHiredCandidates({
+      jobId: jobId || undefined,
+      page,
+      limit: PAGE_LIMIT,
+    })
+      .then((response) => {
+        if (!isLatest()) return;
         const data = Array.isArray(response?.data) ? response.data : [];
         setItems(data);
         setPagination(
@@ -175,26 +174,25 @@ export default function HiredCandidatesPage() {
             totalPages: 1,
           },
         );
-      } catch (error) {
-        if (requestId !== requestIdRef.current) return;
+      })
+      .catch((error: unknown) => {
+        if (!isLatest()) return;
         showToast(
           error instanceof Error
             ? error.message
             : "Unable to load hired candidates.",
           "error",
         );
-      } finally {
-        if (requestId === requestIdRef.current) {
-          setIsLoading(false);
-          setIsRefreshing(false);
-        }
-      }
-    },
-    [jobId, page, showToast],
-  );
+      })
+      .finally(() => {
+        if (!isLatest()) return;
+        setIsLoading(false);
+        setIsRefreshing(false);
+      });
+  }, [jobId, page, showToast]);
 
   useEffect(() => {
-    void load("initial");
+    void load();
   }, [load]);
 
   useEffect(() => {
@@ -204,8 +202,15 @@ export default function HiredCandidatesPage() {
   }, []);
 
   const handleJobChange = (value: string) => {
+    setIsLoading(true);
     setJobId(value);
     setPage(1);
+  };
+
+  const goToPage = (next: number) => {
+    if (next === page) return;
+    setIsLoading(true);
+    setPage(next);
   };
 
   const handleCopyEmail = async (applicationId: string, email: string) => {
@@ -235,14 +240,14 @@ export default function HiredCandidatesPage() {
           <h1 className="font-syne text-2xl font-bold text-[#0D1B2A]">
             Hired Candidates
           </h1>
-          <p className="mt-1 text-sm text-[#6B7A99]">
+          <p className="mt-1 text-sm text-[#4A5568]">
             Candidates selected by your team
           </p>
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative w-full sm:w-64">
-            <Briefcase className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <Briefcase className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
             <select
               value={jobId}
               onChange={(event) => handleJobChange(event.target.value)}
@@ -256,12 +261,15 @@ export default function HiredCandidatesPage() {
                 </option>
               ))}
             </select>
-            <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
           </div>
 
           <button
             type="button"
-            onClick={() => void load("manual")}
+            onClick={() => {
+              setIsRefreshing(true);
+              void load();
+            }}
             disabled={isRefreshing || isLoading}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate/20 bg-white px-3.5 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
           >
@@ -338,7 +346,7 @@ export default function HiredCandidatesPage() {
                           href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(item.candidate.email)}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#1E6FFF]/40 bg-[#EEF4FF] px-3 text-xs font-semibold text-[#1E6FFF] hover:bg-[#E0EBFF]"
+                          className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#1E6FFF]/40 bg-[#EEF4FF] px-3 text-xs font-semibold text-[#1557D8] hover:bg-[#E0EBFF]"
                         >
                           <Mail className="h-3.5 w-3.5" />
                           Contact
@@ -359,21 +367,19 @@ export default function HiredCandidatesPage() {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setPage((prev) => Math.max(1, prev - 1))}
+                  onClick={() => goToPage(Math.max(1, page - 1))}
                   disabled={currentPage <= 1}
                   aria-label="Previous page"
                   className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate/20 bg-white text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
-                <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-[#1E6FFF] px-2 text-xs font-semibold text-white">
+                <span className="inline-flex h-8 min-w-8 items-center justify-center rounded-lg bg-[#1557D8] px-2 text-xs font-semibold text-white">
                   {currentPage}
                 </span>
                 <button
                   type="button"
-                  onClick={() =>
-                    setPage((prev) => Math.min(totalPages, prev + 1))
-                  }
+                  onClick={() => goToPage(Math.min(totalPages, page + 1))}
                   disabled={currentPage >= totalPages}
                   aria-label="Next page"
                   className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate/20 bg-white text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"

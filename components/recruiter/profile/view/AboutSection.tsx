@@ -16,7 +16,7 @@ export default function AboutSection({
 
   if (isLoading) {
     return (
-      <div className="h-48 rounded-xl bg-white border border-gray-200 animate-pulse"></div>
+      <div className="h-48 rounded-xl bg-white border border-gray-200 motion-safe:animate-pulse"></div>
     );
   }
   const getCompanyType = (type?: string) =>
@@ -62,7 +62,7 @@ export default function AboutSection({
         </h2>
         <button
           onClick={() => router.push("/recruiter/profile/edit")}
-          className="text-primary hover:text-blue-600 text-sm font-medium transition-colors"
+          className="text-primary-dark hover:text-blue-600 text-sm font-medium transition-colors"
         >
           Edit
         </button>
@@ -71,7 +71,7 @@ export default function AboutSection({
       {isFullyEmpty ? (
         <button
           onClick={() => router.push("/recruiter/profile/edit")}
-          className="w-full border-2 border-dashed border-gray-300 rounded-lg p-8 hover:border-primary hover:bg-surface/50 transition-all group"
+          className="w-full border-2 border-dashed border-gray-300 rounded-lg p-8 hover:border-primary hover:bg-surface/50 transition group"
         >
           <div className="flex flex-col items-center justify-center gap-3">
             <div className="w-12 h-12 rounded-full bg-surface group-hover:bg-primary/10 flex items-center justify-center transition-colors">
@@ -100,7 +100,7 @@ export default function AboutSection({
           ) : (
             <button
               onClick={() => router.push("/recruiter/profile/edit")}
-              className="w-full flex items-center gap-3 border border-dashed border-gray-300 rounded-lg p-4 hover:border-primary hover:bg-surface/50 transition-all group text-left"
+              className="w-full flex items-center gap-3 border border-dashed border-gray-300 rounded-lg p-4 hover:border-primary hover:bg-surface/50 transition group text-left"
             >
               <div className="w-8 h-8 rounded-full bg-surface group-hover:bg-primary/10 flex items-center justify-center shrink-0 transition-colors">
                 <Plus className="w-4 h-4 text-slate group-hover:text-primary transition-colors" />

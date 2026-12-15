@@ -3,7 +3,6 @@
 import { useRef, useState, type FormEvent, useEffect } from "react";
 import {
   CheckCircle,
-  ChevronDown,
   Info,
   Loader2,
   Plus,
@@ -217,7 +216,6 @@ export default function JobApplicationForm({
   const [errors, setErrors] = useState<Errors>({});
   const [submitting, setSubmitting] = useState(false);
   const [toastMessage, setToastMessage] = useState("");
-  const [isImportMenuOpen, setIsImportMenuOpen] = useState(false);
 
   const parseRequestIdRef = useRef(0);
   const hasAppliedInitial = useRef(false);
@@ -275,21 +273,6 @@ export default function JobApplicationForm({
 
   const clearDetailsSection = () => {
     setCoverLetter("");
-  };
-
-  // --- Import menu ---
-  const handleImportSourceSelect = (
-    source: "device" | "google-drive" | "dropbox" | "linkedin",
-  ) => {
-    setIsImportMenuOpen(false);
-    if (source === "device") {
-      autofillInputRef.current?.click();
-      return;
-    }
-    setToastMessage(
-      "This import source is coming soon. Please use This device for now.",
-    );
-    window.setTimeout(() => setToastMessage(""), 2500);
   };
 
   // --- Helper functions ---

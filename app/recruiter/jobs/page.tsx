@@ -201,7 +201,7 @@ export default function JobPostsPage() {
 
           <Link
             href="/recruiter/jobs/post"
-            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary/90"
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-midnight transition-colors hover:bg-primary/90"
           >
             <PlusCircle className="h-4 w-4" />
             Post New Job
@@ -209,7 +209,7 @@ export default function JobPostsPage() {
         </header>
 
         {error && (
-          <section className="rounded-xl border border-danger/20 bg-danger/5 p-4 text-sm text-danger">
+          <section className="rounded-xl border border-danger/20 bg-danger/5 p-4 text-sm text-red-700">
             <div className="flex items-center gap-2">
               <TriangleAlert className="h-4 w-4" />
               <span>{error}</span>
@@ -242,7 +242,7 @@ export default function JobPostsPage() {
 
         {isLoading && (
           <section className="rounded-xl border border-slate/15 bg-white p-10 text-center text-slate">
-            <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary" />
+            <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary-dark" />
             <p className="mt-3">Loading jobs...</p>
           </section>
         )}
@@ -265,7 +265,7 @@ export default function JobPostsPage() {
 
             <Link
               href="/recruiter/jobs/post"
-              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white"
+              className="mt-5 inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-midnight"
             >
               <PlusCircle className="h-4 w-4" />
               Post Your First Job
@@ -290,7 +290,7 @@ export default function JobPostsPage() {
                 setWorkModel("All");
                 setDeadlineFilter("All");
               }}
-              className="mt-2 text-sm font-medium text-primary"
+              className="mt-2 text-sm font-medium text-primary-dark"
             >
               Clear filter
             </button>

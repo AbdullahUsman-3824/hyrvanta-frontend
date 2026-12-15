@@ -35,7 +35,8 @@ export default function ScoreRing({ percentage, score, maxScore }: ScoreRingProp
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center">
         <span className={`font-syne text-3xl font-bold ${tone.text}`}>{value}%</span>
-        {score != null && maxScore != null && (
+        {/* Points only add information when the scale is not already out of 100. */}
+        {score != null && maxScore != null && maxScore !== 100 && (
           <span className="text-xs text-slate-500">
             {score}/{maxScore} pts
           </span>

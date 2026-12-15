@@ -48,7 +48,7 @@
 //         </h2>
 //         <Link
 //           href="/recruiter/jobs"
-//           className="inline-flex items-center gap-2 text-sm font-medium text-primary transition-all duration-200 hover:gap-3"
+//           className="inline-flex items-center gap-2 text-sm font-medium text-primary-dark transition duration-200 hover:gap-3"
 //         >
 //           View All
 //           <ArrowRight className="h-4 w-4" />
@@ -57,7 +57,7 @@
 
 //       {isLoading ? (
 //         <div className="flex items-center gap-2 rounded-xl border border-slate/10 bg-white p-5 text-sm text-slate">
-//           <Loader2 className="h-4 w-4 animate-spin text-primary" />
+//           <Loader2 className="h-4 w-4 animate-spin text-primary-dark" />
 //           Loading jobs...
 //         </div>
 //       ) : (
@@ -65,9 +65,9 @@
 //           {activeJobs.map((job) => (
 //             <article
 //               key={job.id}
-//               className="min-w-70 rounded-xl border border-slate/10 bg-white p-5 shadow-sm transition-all duration-300 hover:shadow-lg lg:min-w-0"
+//               className="min-w-70 rounded-xl border border-slate/10 bg-white p-5 shadow-sm transition duration-300 hover:shadow-lg lg:min-w-0"
 //             >
-//               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-sm font-bold text-primary">
+//               <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 text-sm font-bold text-primary-dark">
 //                 {job.company.name
 //                   .split(/\s+/)
 //                   .filter(Boolean)
@@ -88,7 +88,7 @@
 //                 </div>
 //               </div>
 
-//               <div className="mb-3 inline-flex rounded-full bg-success/10 px-2.5 py-1 text-xs font-semibold text-success">
+//               <div className="mb-3 inline-flex rounded-full bg-success/10 px-2.5 py-1 text-xs font-semibold text-green-800">
 //                 {formatJobStatus(job.status)}
 //               </div>
 
@@ -96,7 +96,7 @@
 //                 {job.jobSkills.slice(0, 3).map((relation) => (
 //                   <span
 //                     key={relation.skillId}
-//                     className="rounded bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary"
+//                     className="rounded bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary-dark"
 //                   >
 //                     {relation.skill.name}
 //                   </span>

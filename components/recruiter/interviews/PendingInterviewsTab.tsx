@@ -75,10 +75,10 @@ function InviteButton({
   const isResend = state === "EXPIRED" || state === "FAILED";
   const tone =
     state === "EXPIRED"
-      ? "bg-[#FF9500] hover:bg-[#E68600]"
+      ? "bg-[#B45309] hover:bg-[#92400E]"
       : state === "FAILED"
-        ? "bg-[#E63946] hover:bg-[#CC2F3B]"
-        : "bg-[#1E6FFF] hover:bg-[#1557D8]";
+        ? "bg-[#B91C1C] hover:bg-[#991B1B]"
+        : "bg-[#1557D8] hover:bg-[#1146B0]";
 
   return (
     <div className="flex items-center gap-2">
@@ -94,7 +94,7 @@ function InviteButton({
         ) : (
           <Send className="h-4 w-4" />
         )}
-        {isSending ? "Sending…" : isResend ? "Re-Send" : "Send"}
+        {isSending ? "Sending…" : isResend ? "Resend" : "Send"}
       </button>
 
       {isResend && (

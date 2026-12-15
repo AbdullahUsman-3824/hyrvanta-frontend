@@ -1,4 +1,4 @@
-import { Sparkles, CheckCircle2, XCircle } from "lucide-react";
+import { ScanSearch, CheckCircle2, XCircle } from "lucide-react";
 
 interface AIFitAnalysisProps {
   scores: {
@@ -16,7 +16,7 @@ function recommendation(overall: number) {
   if (overall >= 85)
     return { label: "Highly Recommended", className: "bg-success text-white" };
   if (overall >= 75)
-    return { label: "Recommended", className: "bg-primary text-white" };
+    return { label: "Recommended", className: "bg-primary text-midnight" };
   if (overall >= 60)
     return { label: "Consider", className: "bg-warning text-white" };
   return { label: "Not Recommended", className: "bg-danger text-white" };
@@ -58,7 +58,7 @@ export default function AIFitAnalysis({
     <section className="rounded-xl border border-cyan/40 bg-white p-5 shadow-sm">
       <div className="mb-4 flex items-center justify-between">
         <h2 className="inline-flex items-center gap-2 font-syne text-xl font-bold text-midnight">
-          <Sparkles className="h-5 w-5 text-cyan" />
+          <ScanSearch className="h-5 w-5 text-cyan-800" />
           AI Fit Analysis
         </h2>
         <span
@@ -96,7 +96,7 @@ export default function AIFitAnalysis({
             {matchedSkills.map((skill) => (
               <span
                 key={skill.name}
-                className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2.5 py-1 text-xs font-medium text-success"
+                className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2.5 py-1 text-xs font-medium text-green-800"
               >
                 <CheckCircle2 className="h-3.5 w-3.5" />
                 {skill.name}
@@ -112,7 +112,7 @@ export default function AIFitAnalysis({
             {missingSkills.map((skill) => (
               <span
                 key={skill.name}
-                className="inline-flex items-center gap-1 rounded-full bg-danger/10 px-2.5 py-1 text-xs font-medium text-danger"
+                className="inline-flex items-center gap-1 rounded-full bg-danger/10 px-2.5 py-1 text-xs font-medium text-red-700"
               >
                 <XCircle className="h-3.5 w-3.5" />
                 {skill.name}

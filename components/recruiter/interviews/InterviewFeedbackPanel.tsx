@@ -196,7 +196,7 @@ export default function InterviewFeedbackPanel({
       <div className="max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-slate/15 bg-white shadow-2xl">
         <div className="flex items-center justify-between border-b border-slate/15 px-5 py-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+            <p className="text-xs font-semibold tracking-[0.2em] text-primary-dark">
               Interview review
             </p>
             <h3 className="mt-1 font-syne text-xl font-semibold text-midnight">
@@ -223,11 +223,11 @@ export default function InterviewFeedbackPanel({
           <div className="space-y-6 p-5">
             <div className="grid gap-4 md:grid-cols-3">
               <div className="rounded-2xl bg-primary/5 p-4">
-                <p className="text-xs uppercase tracking-[0.18em] text-slate-500">
+                <p className="text-xs tracking-[0.18em] text-slate-500">
                   Overall score
                 </p>
                 <div className="mt-2 flex items-center gap-3">
-                  <Gauge className="h-5 w-5 text-primary" />
+                  <Gauge className="h-5 w-5 text-primary-dark" />
                   <span className="font-syne text-3xl font-bold text-midnight">
                     {panel.overallScore ?? "—"}
                   </span>
@@ -238,17 +238,17 @@ export default function InterviewFeedbackPanel({
               </div>
 
               <div className="rounded-2xl bg-success/5 p-4">
-                <p className="text-xs uppercase tracking-[0.18em] text-slate-500">
+                <p className="text-xs tracking-[0.18em] text-slate-500">
                   Recommendation
                 </p>
-                <p className="mt-2 font-syne text-lg font-semibold text-success">
+                <p className="mt-2 font-syne text-lg font-semibold text-green-800">
                   {panel.recommendation ??
                     (isAnalyzing ? "Analyzing…" : "Pending")}
                 </p>
               </div>
 
               <div className="rounded-2xl bg-slate-100 p-4">
-                <p className="text-xs uppercase tracking-[0.18em] text-slate-500">
+                <p className="text-xs tracking-[0.18em] text-slate-500">
                   Job
                 </p>
                 <p className="mt-2 font-medium text-midnight">
@@ -258,7 +258,7 @@ export default function InterviewFeedbackPanel({
             </div>
 
             {isAnalyzing && (
-              <div className="rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 text-sm text-primary">
+              <div className="rounded-xl border border-primary/25 bg-primary/5 px-4 py-3 text-sm text-primary-dark">
                 <div className="flex items-center gap-2">
                   <BrainCircuit className="h-4 w-4" />
                   Analyzing candidate response…
@@ -289,18 +289,18 @@ export default function InterviewFeedbackPanel({
                           {question.prompt}
                         </p>
                         {question.skipped && (
-                          <span className="rounded-full bg-warning/10 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-warning">
+                          <span className="rounded-full bg-warning/10 px-2 py-1 text-xs font-semibold tracking-[0.12em] text-amber-800">
                             Skipped
                           </span>
                         )}
                       </div>
 
                       <div className="mt-2 flex items-center gap-3 text-sm text-slate-600">
-                        <span className="rounded-full bg-primary/10 px-2 py-1 font-semibold text-primary">
+                        <span className="rounded-full bg-primary/10 px-2 py-1 font-semibold text-primary-dark">
                           {question.skipped ? "—" : `${question.score}/100`}
                         </span>
                         {question.skipped && (
-                          <span className="text-warning">
+                          <span className="text-amber-800">
                             Timed out or omitted.
                           </span>
                         )}
@@ -335,13 +335,13 @@ export default function InterviewFeedbackPanel({
 
                       <div className="mt-2 flex items-center gap-2">
                         {event.severity === "danger" && (
-                          <AlertTriangle className="h-3.5 w-3.5 text-danger" />
+                          <AlertTriangle className="h-3.5 w-3.5 text-red-700" />
                         )}
                         {event.severity === "warning" && (
-                          <ShieldAlert className="h-3.5 w-3.5 text-warning" />
+                          <ShieldAlert className="h-3.5 w-3.5 text-amber-800" />
                         )}
                         {event.severity === "info" && (
-                          <BrainCircuit className="h-3.5 w-3.5 text-primary" />
+                          <BrainCircuit className="h-3.5 w-3.5 text-primary-dark" />
                         )}
                         <p className="text-sm text-slate-700">{event.detail}</p>
                       </div>

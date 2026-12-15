@@ -115,7 +115,7 @@ function ResultCell({ row }: { row: InterviewResult }) {
             {overallScore}/{overallMaxScore}
           </span>
           {row.processingStatus === "partial" && (
-            <span className="rounded-full bg-[#FFF3E0] px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#854F0B]">
+            <span className="rounded-full bg-[#FFF3E0] px-2 py-0.5 text-xs font-semibold text-[#854F0B]">
               Partial
             </span>
           )}
@@ -149,10 +149,10 @@ function ResultCell({ row }: { row: InterviewResult }) {
   }
 
   return (
-    <span className="inline-flex items-center gap-2 rounded-full bg-[#EEF4FF] px-3 py-1 text-xs font-semibold text-[#1E6FFF]">
+    <span className="inline-flex items-center gap-2 rounded-full bg-[#EEF4FF] px-3 py-1 text-xs font-semibold text-[#1557D8]">
       <span className="relative flex h-2 w-2">
-        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#1E6FFF] opacity-60" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#1E6FFF]" />
+        <span className="absolute inline-flex h-full w-full motion-safe:animate-ping rounded-full bg-[#1557D8] opacity-60" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#1557D8]" />
       </span>
       {row.processingLabel || "In progress"}
     </span>
@@ -160,7 +160,7 @@ function ResultCell({ row }: { row: InterviewResult }) {
 }
 
 // function RecommendationBadge({ value }: { value: string | null }) {
-//   if (!value) return <span className="text-slate-400">—</span>;
+//   if (!value) return <span className="text-slate-600">—</span>;
 
 //   const upper = value.toUpperCase();
 //   let tone = "bg-slate-100 text-slate-600";
@@ -201,43 +201,43 @@ export default function ActiveCompletedTab({ onToast }: ActiveCompletedTabProps)
   const [filter, setFilter] = useState<StageFilter>("ALL");
   const [hiredIds, setHiredIds] = useState<Set<string>>(() => new Set());
 
+  // Manual refresh sets isRefreshing in its click handler; state is only
+  // updated once the requests settle.
   const load = useCallback(
-    async (mode: "initial" | "manual" | "poll") => {
-      if (mode === "manual") setIsRefreshing(true);
-
-      try {
+    (mode: "initial" | "manual" | "poll"): Promise<void> =>
+      Promise.all([
+        listInterviewResults(),
         // Polling only refreshes the results; the hired list is re-checked on
         // initial load / manual refresh. A failure there must never block the table.
-        const [items, hired] = await Promise.all([
-          listInterviewResults(),
-          mode === "poll"
-            ? Promise.resolve<Set<string> | null>(null)
-            : getAllHiredApplicationIds().catch(() => null),
-        ]);
-
-        setRows(items);
-        if (hired) {
-          setHiredIds((prev) => {
-            const next = new Set(prev);
-            hired.forEach((id) => next.add(id));
-            return next;
-          });
-        }
-      } catch (error) {
-        // Silent polling should not spam the recruiter with toasts.
-        if (mode !== "poll") {
-          onToast(
-            error instanceof Error
-              ? error.message
-              : "Unable to load interview results.",
-            "error",
-          );
-        }
-      } finally {
-        if (mode === "initial") setIsLoading(false);
-        if (mode === "manual") setIsRefreshing(false);
-      }
-    },
+        mode === "poll"
+          ? Promise.resolve<Set<string> | null>(null)
+          : getAllHiredApplicationIds().catch(() => null),
+      ])
+        .then(([items, hired]) => {
+          setRows(items);
+          if (hired) {
+            setHiredIds((prev) => {
+              const next = new Set(prev);
+              hired.forEach((id) => next.add(id));
+              return next;
+            });
+          }
+        })
+        .catch((error: unknown) => {
+          // Silent polling should not spam the recruiter with toasts.
+          if (mode !== "poll") {
+            onToast(
+              error instanceof Error
+                ? error.message
+                : "Unable to load interview results.",
+              "error",
+            );
+          }
+        })
+        .finally(() => {
+          if (mode === "initial") setIsLoading(false);
+          if (mode === "manual") setIsRefreshing(false);
+        }),
     [onToast],
   );
 
@@ -280,7 +280,10 @@ export default function ActiveCompletedTab({ onToast }: ActiveCompletedTabProps)
 
         <button
           type="button"
-          onClick={() => void load("manual")}
+          onClick={() => {
+            setIsRefreshing(true);
+            void load("manual");
+          }}
           disabled={isRefreshing || isLoading}
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate/20 bg-white px-3.5 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
         >
@@ -336,7 +339,7 @@ export default function ActiveCompletedTab({ onToast }: ActiveCompletedTabProps)
                       {formatDuration(row.timeTakenSeconds)}
                     </td>
                     <td className={tdClass}>
-                      <p className="text-[11px] uppercase tracking-wide text-slate-400">
+                      <p className="text-xs text-slate-600">
                         {dateInfo.label}
                       </p>
                       <p className="text-sm text-slate-600">
@@ -350,13 +353,13 @@ export default function ActiveCompletedTab({ onToast }: ActiveCompletedTabProps)
                       {getStage(row) === "completed" ? (
                         <Link
                           href={`/recruiter/interviews/${row.applicationId}/report`}
-                          className="group inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[#1E6FFF]/25 bg-[#EEF4FF] px-2.5 py-1 text-[13px] font-medium text-[#1E6FFF] transition-colors hover:border-[#1E6FFF] hover:bg-[#1E6FFF] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E6FFF]/40"
+                          className="group inline-flex items-center gap-1 whitespace-nowrap rounded-md border border-[#1E6FFF]/25 bg-[#EEF4FF] px-2.5 py-1 text-[13px] font-medium text-[#1557D8] transition-colors hover:border-[#1557D8] hover:bg-[#1557D8] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1E6FFF]/40"
                         >
                           View report
                           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
                         </Link>
                       ) : (
-                        <span className="text-slate-400">—</span>
+                        <span className="text-slate-600">—</span>
                       )}
                     </td>
                   </tr>

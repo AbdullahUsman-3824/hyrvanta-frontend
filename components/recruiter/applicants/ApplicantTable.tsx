@@ -38,10 +38,18 @@ interface ApplicantTableProps {
 function sortIcon(active: boolean, direction: ApplicationListSortOrder) {
   if (!active) return <ArrowUpDown className="h-3.5 w-3.5 text-slate" />;
   return direction === "asc" ? (
-    <ArrowUp className="h-3.5 w-3.5 text-primary" />
+    <ArrowUp className="h-3.5 w-3.5 text-primary-dark" />
   ) : (
-    <ArrowDown className="h-3.5 w-3.5 text-primary" />
+    <ArrowDown className="h-3.5 w-3.5 text-primary-dark" />
   );
+}
+
+function ariaSort(
+  active: boolean,
+  direction: ApplicationListSortOrder,
+): "ascending" | "descending" | undefined {
+  if (!active) return undefined;
+  return direction === "asc" ? "ascending" : "descending";
 }
 
 export default function ApplicantTable({
@@ -63,39 +71,36 @@ export default function ApplicantTable({
     total === 0 ? 0 : Math.min(start + applications.length, total);
 
   return (
-    <section className="overflow-hidden rounded-xl border border-secondary/20 bg-white shadow-sm transition-shadow hover:shadow-md">
+    <section className="overflow-hidden rounded-xl border border-secondary/20 bg-white shadow-sm">
       <div className="max-h-140 overflow-auto">
         <table className="min-w-full text-sm">
           <thead className="sticky top-0 z-10 bg-white border-b border-secondary/20">
             <tr className="text-left">
-              <th className="px-4 py-3 font-medium text-midnight text-xs uppercase tracking-wider">
-                <button
-                  type="button"
-                  className="inline-flex items-center gap-1.5 hover:text-primary transition-colors group"
-                  onClick={() => onSortChange("rankPosition")}
-                >
-                  Candidate
-                  <span className="text-slate group-hover:text-primary transition-colors">
-                    {sortIcon(sortKey === "rankPosition", sortDirection)}
-                  </span>
-                </button>
+              <th className="px-4 py-3 font-medium text-midnight text-xs">
+                Candidate
               </th>
-              <th className="px-4 py-3 font-medium text-midnight text-xs uppercase tracking-wider">
+              <th
+                className="px-4 py-3 font-medium text-midnight text-xs"
+                aria-sort={ariaSort(sortKey === "appliedAt", sortDirection)}
+              >
                 <button
                   type="button"
                   className="inline-flex items-center gap-1.5 hover:text-primary transition-colors group"
                   onClick={() => onSortChange("appliedAt")}
                 >
-                  Experience
+                  Applied
                   <span className="text-slate group-hover:text-primary transition-colors">
                     {sortIcon(sortKey === "appliedAt", sortDirection)}
                   </span>
                 </button>
               </th>
-              <th className="px-4 py-3 font-medium text-midnight text-xs uppercase tracking-wider">
-                AI Status
+              <th className="px-4 py-3 font-medium text-midnight text-xs">
+                AI status
               </th>
-              <th className="px-4 py-3 font-medium text-midnight text-xs uppercase tracking-wider">
+              <th
+                className="px-4 py-3 font-medium text-midnight text-xs"
+                aria-sort={ariaSort(sortKey === "matchScore", sortDirection)}
+              >
                 <button
                   type="button"
                   className="inline-flex items-center gap-1.5 hover:text-primary transition-colors group"
@@ -107,10 +112,22 @@ export default function ApplicantTable({
                   </span>
                 </button>
               </th>
-              <th className="px-4 py-3 font-medium text-midnight text-xs uppercase tracking-wider">
-                Match
+              <th
+                className="px-4 py-3 font-medium text-midnight text-xs"
+                aria-sort={ariaSort(sortKey === "rankPosition", sortDirection)}
+              >
+                <button
+                  type="button"
+                  className="inline-flex items-center gap-1.5 hover:text-primary transition-colors group"
+                  onClick={() => onSortChange("rankPosition")}
+                >
+                  Match and rank
+                  <span className="text-slate group-hover:text-primary transition-colors">
+                    {sortIcon(sortKey === "rankPosition", sortDirection)}
+                  </span>
+                </button>
               </th>
-              <th className="px-4 py-3 font-medium text-midnight text-xs uppercase tracking-wider text-right">
+              <th className="px-4 py-3 font-medium text-midnight text-xs text-right">
                 Actions
               </th>
             </tr>
@@ -159,8 +176,8 @@ export default function ApplicantTable({
                     <div className="flex items-center justify-end gap-1.5">
                       <Link
                         href={`/recruiter/applicants/${application.id}`}
-                        className="rounded-lg p-1.5 text-slate transition-all hover:bg-primary/10 hover:text-primary"
-                        aria-label="View profile"
+                        className="rounded-lg p-1.5 text-slate transition hover:bg-primary/10 hover:text-primary"
+                        aria-label={`View ${application.candidate.fullName}'s application`}
                       >
                         <Eye className="h-4 w-4" />
                       </Link>
@@ -201,7 +218,7 @@ export default function ApplicantTable({
               type="button"
               disabled={currentPage <= 1}
               onClick={() => onPageChange(currentPage - 1)}
-              className="inline-flex items-center gap-1 rounded-lg border border-secondary/30 px-3 py-1.5 text-midnight transition-all hover:bg-surface hover:border-primary/40 disabled:cursor-not-allowed disabled:opacity-40 text-sm"
+              className="inline-flex items-center gap-1 rounded-lg border border-secondary/30 px-3 py-1.5 text-midnight transition hover:bg-surface hover:border-primary/40 disabled:cursor-not-allowed disabled:opacity-40 text-sm"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
               Previous
@@ -226,7 +243,9 @@ export default function ApplicantTable({
                     key={pageNumber}
                     type="button"
                     onClick={() => onPageChange(pageNumber)}
-                    className={`h-8 w-8 rounded-lg text-sm font-medium transition-all ${pageNumber === currentPage ? "bg-primary text-white shadow-sm" : "text-midnight hover:bg-surface hover:text-primary"}`}
+                    aria-label={`Page ${pageNumber}`}
+                    aria-current={pageNumber === currentPage ? "page" : undefined}
+                    className={`h-8 w-8 rounded-lg text-sm font-medium transition ${pageNumber === currentPage ? "bg-primary text-midnight shadow-sm" : "text-midnight hover:bg-surface hover:text-primary"}`}
                   >
                     {pageNumber}
                   </button>
@@ -237,7 +256,7 @@ export default function ApplicantTable({
               type="button"
               disabled={currentPage >= totalPages}
               onClick={() => onPageChange(currentPage + 1)}
-              className="inline-flex items-center gap-1 rounded-lg border border-secondary/30 px-3 py-1.5 text-midnight transition-all hover:bg-surface hover:border-primary/40 disabled:cursor-not-allowed disabled:opacity-40 text-sm"
+              className="inline-flex items-center gap-1 rounded-lg border border-secondary/30 px-3 py-1.5 text-midnight transition hover:bg-surface hover:border-primary/40 disabled:cursor-not-allowed disabled:opacity-40 text-sm"
             >
               Next
               <ChevronRight className="h-3.5 w-3.5" />

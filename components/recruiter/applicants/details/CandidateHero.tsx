@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Link, Mail, MapPin, Phone, Sparkles, User } from "lucide-react";
+import { Link, Mail, MapPin, Phone, ScanSearch, User } from "lucide-react";
 
 interface CandidateHeroProps {
   name: string;
@@ -94,7 +94,7 @@ export default function CandidateHero({
             </div>
             <div>
               <h1 className="font-syne text-2xl font-bold">{name}</h1>
-              <p className="text-sm text-cyan">
+              <p className="text-sm text-cyan-800">
                 {role} at {company}
               </p>
               <p className="mt-1 inline-flex items-center gap-1 text-xs text-slate-300">
@@ -111,15 +111,15 @@ export default function CandidateHero({
 
           <div className="mt-5 grid gap-2 text-sm sm:grid-cols-2">
             <p className="inline-flex items-center gap-2 text-slate-200">
-              <Mail className="h-4 w-4 text-cyan" />
+              <Mail className="h-4 w-4 text-cyan-800" />
               {email}
             </p>
             <p className="inline-flex items-center gap-2 text-slate-200">
-              <Phone className="h-4 w-4 text-cyan" />
+              <Phone className="h-4 w-4 text-cyan-800" />
               {phone}
             </p>
             <p className="inline-flex items-center gap-2 text-slate-200 sm:col-span-2">
-              <Link className="h-4 w-4 text-cyan" />
+              <Link className="h-4 w-4 text-cyan-800" />
               {linkedIn}
             </p>
           </div>
@@ -151,7 +151,7 @@ export default function CandidateHero({
             type="button"
             className="inline-flex items-center gap-2 rounded-lg bg-cyan px-3 py-2 text-sm font-semibold text-midnight hover:bg-cyan/90"
           >
-            <Sparkles className="h-4 w-4" />
+            <ScanSearch className="h-4 w-4" />
             View AI Analysis
           </button>
         </div>

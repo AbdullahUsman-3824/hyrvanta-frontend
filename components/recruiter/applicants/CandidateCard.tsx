@@ -54,27 +54,27 @@ function statusConfig(status: ApplicantStatus) {
   const configs = {
     New: {
       bg: "bg-primary/10",
-      text: "text-primary",
+      text: "text-primary-dark",
       border: "border-primary/20",
     },
     "AI Screened": {
       bg: "bg-cyan/10",
-      text: "text-cyan",
+      text: "text-cyan-800",
       border: "border-cyan/20",
     },
     Shortlisted: {
       bg: "bg-warning/15",
-      text: "text-warning",
+      text: "text-amber-800",
       border: "border-warning/20",
     },
     Interview: {
       bg: "bg-success/10",
-      text: "text-success",
+      text: "text-green-800",
       border: "border-success/20",
     },
     Rejected: {
       bg: "bg-danger/10",
-      text: "text-danger",
+      text: "text-red-700",
       border: "border-danger/20",
     },
   };
@@ -95,7 +95,7 @@ export default function CandidateCard({
 
   return (
     <article
-      className={`relative rounded-xl border bg-white p-5 shadow-sm transition-all hover:shadow-md ${candidate.shortlisted
+      className={`relative rounded-xl border bg-white p-5 shadow-sm transition hover:shadow-md ${candidate.shortlisted
           ? "border-warning/40 border-l-4"
           : "border-secondary/30"
         } ${isRejected ? "opacity-60" : ""}`}
@@ -121,7 +121,7 @@ export default function CandidateCard({
             aria-label="Bookmark candidate"
           >
             {candidate.bookmarked ? (
-              <BookmarkCheck className="h-4 w-4 text-primary fill-primary/20" />
+              <BookmarkCheck className="h-4 w-4 text-primary-dark fill-primary/20" />
             ) : (
               <Bookmark className="h-4 w-4" />
             )}
@@ -150,7 +150,7 @@ export default function CandidateCard({
             {candidate.matchedSkills.slice(0, 3).map((skill) => (
               <span
                 key={skill}
-                className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-xs font-medium text-success"
+                className="inline-flex items-center gap-1 rounded-full bg-success/10 px-2 py-0.5 text-xs font-medium text-green-800"
               >
                 <CheckCircle2 className="h-3 w-3" />
                 {skill}
@@ -159,7 +159,7 @@ export default function CandidateCard({
             {candidate.missingSkills.slice(0, 2).map((skill) => (
               <span
                 key={skill}
-                className="inline-flex items-center gap-1 rounded-full bg-danger/10 px-2 py-0.5 text-xs font-medium text-danger"
+                className="inline-flex items-center gap-1 rounded-full bg-danger/10 px-2 py-0.5 text-xs font-medium text-red-700"
               >
                 <XCircle className="h-3 w-3" />
                 {skill}
@@ -172,10 +172,10 @@ export default function CandidateCard({
       <div className="mt-4 flex items-center gap-2 border-t border-secondary/15 pt-3">
         <Link
           href={`/recruiter/applicants/${candidate.candidateId}`}
-          className="group flex shrink-0 items-center overflow-hidden rounded-lg bg-primary-dark px-2.5 py-2 text-white transition-all duration-300 ease-out hover:px-4"
+          className="group flex shrink-0 items-center overflow-hidden rounded-lg bg-primary-dark px-2.5 py-2 text-white transition duration-300 ease-out hover:px-4"
         >
           <Eye className="h-4 w-4 shrink-0" />
-          <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-medium opacity-0 transition-all duration-300 ease-out group-hover:ml-2 group-hover:max-w-30 group-hover:opacity-100">
+          <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-medium opacity-0 transition duration-300 ease-out group-hover:ml-2 group-hover:max-w-30 group-hover:opacity-100">
             View Profile
           </span>
         </Link>
@@ -183,15 +183,15 @@ export default function CandidateCard({
         <button
           type="button"
           onClick={() => onToggleShortlist(candidate.id)}
-          className={`group flex shrink-0 items-center overflow-hidden rounded-lg border px-2.5 py-2 transition-all duration-300 ease-out hover:px-4 ${candidate.shortlisted
-              ? "border-warning/40 bg-warning/15 text-warning"
+          className={`group flex shrink-0 items-center overflow-hidden rounded-lg border px-2.5 py-2 transition duration-300 ease-out hover:px-4 ${candidate.shortlisted
+              ? "border-warning/40 bg-warning/15 text-amber-800"
               : "border-secondary/30 text-midnight hover:bg-surface"
             }`}
         >
           <Star
             className={`h-4 w-4 shrink-0 ${candidate.shortlisted ? "fill-warning" : ""}`}
           />
-          <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-medium opacity-0 transition-all duration-300 ease-out group-hover:ml-2 group-hover:max-w-25 group-hover:opacity-100">
+          <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-medium opacity-0 transition duration-300 ease-out group-hover:ml-2 group-hover:max-w-25 group-hover:opacity-100">
             Shortlist
           </span>
         </button>
@@ -200,7 +200,7 @@ export default function CandidateCard({
           <button
             type="button"
             onClick={() => onUndoReject(candidate.id)}
-            className="shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-primary hover:underline"
+            className="shrink-0 whitespace-nowrap rounded-lg px-3 py-2 text-sm font-medium text-primary-dark hover:underline"
           >
             Undo Reject
           </button>
@@ -208,10 +208,10 @@ export default function CandidateCard({
           <button
             type="button"
             onClick={() => onReject(candidate.id)}
-            className="group flex shrink-0 items-center overflow-hidden rounded-lg border border-danger/25 px-2.5 py-2 text-danger transition-all duration-300 ease-out hover:px-4 hover:bg-danger/5"
+            className="group flex shrink-0 items-center overflow-hidden rounded-lg border border-danger/25 px-2.5 py-2 text-red-700 transition duration-300 ease-out hover:px-4 hover:bg-danger/5"
           >
             <X className="h-4 w-4 shrink-0" />
-            <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-medium opacity-0 transition-all duration-300 ease-out group-hover:ml-2 group-hover:max-w-25 group-hover:opacity-100">
+            <span className="max-w-0 overflow-hidden whitespace-nowrap text-sm font-medium opacity-0 transition duration-300 ease-out group-hover:ml-2 group-hover:max-w-25 group-hover:opacity-100">
               Reject
             </span>
           </button>

@@ -39,7 +39,7 @@ export default function RemoveConfirmModal({
           <h2 className="font-syne text-[18px] font-bold text-[#0D1B2A] text-center">
             Remove candidate?
           </h2>
-          <p className="text-[#6B7A99] text-[13px] text-center mt-2 leading-relaxed">
+          <p className="text-[#4A5568] text-[13px] text-center mt-2 leading-relaxed">
             <span className="font-semibold text-[#0D1B2A]">{candidateName}</span> will
             be moved back to the rejected list.
           </p>
@@ -47,7 +47,7 @@ export default function RemoveConfirmModal({
           <div className="mt-5 flex gap-2.5">
             <button
               onClick={onCancel}
-              className="flex-1 h-10 bg-white border border-[#E2E8F0] rounded-xl text-[#6B7A99] text-[13px] hover:border-[#CBD5E1] hover:text-[#0D1B2A] transition-colors"
+              className="flex-1 h-10 bg-white border border-[#E2E8F0] rounded-xl text-[#4A5568] text-[13px] hover:border-[#CBD5E1] hover:text-[#0D1B2A] transition-colors"
             >
               Cancel
             </button>

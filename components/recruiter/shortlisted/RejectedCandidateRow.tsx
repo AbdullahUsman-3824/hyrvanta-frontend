@@ -16,7 +16,7 @@ export default function RejectedCandidateRow({
 
   return (
     <div
-      className={`rounded-xl border bg-white px-3 py-2.5 flex items-center gap-3 transition-all duration-150 ${
+      className={`rounded-xl border bg-white px-3 py-2.5 flex items-center gap-3 transition duration-150 ${
         isSelected
           ? "border-[#1E6FFF] bg-[#FAFCFF]"
           : "border-[#ECEEF2] hover:border-[#C5D5F0]"
@@ -54,10 +54,10 @@ export default function RejectedCandidateRow({
         <p className="text-[13px] font-medium text-[#0D1B2A] truncate leading-tight">
           {candidate.name}
         </p>
-        <p className="text-[11px] text-[#6B7A99] truncate mt-0.5">
+        <p className="text-[11px] text-[#4A5568] truncate mt-0.5">
           {candidate.role}
         </p>
-        <span className="inline-block mt-1 px-1.5 py-px rounded text-[10px] font-medium bg-[#F4F7FF] text-[#6B7A99]">
+        <span className="inline-block mt-1 px-1.5 py-px rounded text-[10px] font-medium bg-[#F4F7FF] text-[#4A5568]">
           {REJECTED_SOURCE_LABELS[candidate.rejectedSource]}
         </span>
       </div>
@@ -69,7 +69,7 @@ export default function RejectedCandidateRow({
         </span>
         <button
           onClick={() => onShortlist(candidate.id)}
-          className="inline-flex items-center gap-1 bg-white text-[#1E6FFF] text-[11px] px-2.5 py-1 rounded-lg font-medium border border-[#D0E1FF] hover:bg-[#1E6FFF] hover:text-white hover:border-[#1E6FFF] transition-all duration-150"
+          className="inline-flex items-center gap-1 bg-white text-[#1557D8] text-[11px] px-2.5 py-1 rounded-lg font-medium border border-[#D0E1FF] hover:bg-[#1E6FFF] hover:text-white hover:border-[#1E6FFF] transition duration-150"
           aria-label={`Shortlist ${candidate.name}`}
         >
           <Plus size={11} />

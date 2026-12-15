@@ -2,7 +2,7 @@
 
 import { FormEvent, Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
 import { Loader2, MailCheck } from "lucide-react";
 import LeftPanel from "@/components/auth/LeftPanel";
@@ -13,22 +13,31 @@ import { authService } from "@/services/auth.service";
 const PENDING_SIGNUP_KEY = "pending_signup";
 const OTP_REGEX = /^\d{6}$/;
 
-const { login, resendVerificationOtp, verifyEmailOtp } = authService;
+function readPendingEmail(): string {
+  if (typeof window === "undefined") return "";
+  const stored = sessionStorage.getItem(PENDING_SIGNUP_KEY) ?? "";
+  // Sign-ups from before this change stored a JSON object with the password.
+  if (stored.startsWith("{")) {
+    sessionStorage.removeItem(PENDING_SIGNUP_KEY);
+    return "";
+  }
+  return stored.trim().toLowerCase();
+}
 
-type PendingSignup = {
-  email: string;
-  password: string;
-};
+const { resendVerificationOtp, verifyEmailOtp } = authService;
 
 function VerifyEmailContent() {
-  const router = useRouter();
   const searchParams = useSearchParams();
+  // Older links carried the email in the URL; new sign-ups keep it in
+  // sessionStorage so it does not end up in history or server logs.
   const emailFromQuery = useMemo(
     () => (searchParams.get("email") ?? "").trim().toLowerCase(),
     [searchParams],
   );
 
-  const [email, setEmail] = useState(emailFromQuery);
+  // This page renders only in the browser (useSearchParams under Suspense),
+  // so sessionStorage is available on the first render.
+  const [email] = useState(() => emailFromQuery || readPendingEmail());
   const [otp, setOtp] = useState("");
   const [isVerifying, setIsVerifying] = useState(false);
   const [isResending, setIsResending] = useState(false);
@@ -43,31 +52,6 @@ function VerifyEmailContent() {
     type: "success",
     isVisible: false,
   });
-
-  useEffect(() => {
-    if (emailFromQuery) {
-      setEmail(emailFromQuery);
-      return;
-    }
-
-    if (typeof window === "undefined") {
-      return;
-    }
-
-    const raw = sessionStorage.getItem(PENDING_SIGNUP_KEY);
-    if (!raw) {
-      return;
-    }
-
-    try {
-      const pending = JSON.parse(raw) as PendingSignup;
-      if (pending.email) {
-        setEmail(pending.email.trim().toLowerCase());
-      }
-    } catch {
-      sessionStorage.removeItem(PENDING_SIGNUP_KEY);
-    }
-  }, [emailFromQuery]);
 
   useEffect(() => {
     if (countdown <= 0) {
@@ -89,48 +73,17 @@ function VerifyEmailContent() {
     setToast((prev) => ({ ...prev, isVisible: false }));
   };
 
-  const navigateByRole = async (verifiedEmail: string) => {
-    if (typeof window === "undefined") {
-      router.push("/login");
-      return;
+  const navigateByRole = (user: { role: string; companyId: string | null }) => {
+    sessionStorage.removeItem(PENDING_SIGNUP_KEY);
+
+    let dashboardPath = "/candidate/dashboard";
+    if (user.role === "recruiter") {
+      dashboardPath =
+        user.companyId === null ? "/company-setup" : "/recruiter/dashboard";
     }
 
-    const raw = sessionStorage.getItem(PENDING_SIGNUP_KEY);
-    if (!raw) {
-      router.push("/login");
-      return;
-    }
-
-    try {
-      const pending = JSON.parse(raw) as PendingSignup;
-      const sameEmail =
-        pending.email.trim().toLowerCase() ===
-        verifiedEmail.trim().toLowerCase();
-
-      if (!sameEmail || !pending.password) {
-        sessionStorage.removeItem(PENDING_SIGNUP_KEY);
-        router.push("/login");
-        return;
-      }
-
-      const { user } = await login({
-        email: pending.email,
-        password: pending.password,
-      });
-
-      sessionStorage.removeItem(PENDING_SIGNUP_KEY);
-
-      let dashboardPath = "/candidate/dashboard";
-      if (user.role === "recruiter") {
-        dashboardPath =
-          user.companyId === null ? "/company-setup" : "/recruiter/dashboard";
-      }
-
-      router.push(dashboardPath);
-    } catch {
-      sessionStorage.removeItem(PENDING_SIGNUP_KEY);
-      router.push("/login");
-    }
+    // Full navigation so the auth provider reads the new session cookie.
+    window.location.assign(dashboardPath);
   };
 
   const handleVerify = async (e: FormEvent) => {
@@ -151,13 +104,13 @@ function VerifyEmailContent() {
     setIsVerifying(true);
 
     try {
-      await verifyEmailOtp({
+      const { user } = await verifyEmailOtp({
         email,
         otp: normalizedOtp,
       });
 
       showToast("Email verified successfully!", "success");
-      await navigateByRole(email);
+      navigateByRole(user);
     } catch (verifyError) {
       const message =
         verifyError instanceof Error

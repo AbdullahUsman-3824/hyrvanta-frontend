@@ -33,6 +33,7 @@ export default function LoginForm() {
   });
 
   const [isLoading, setIsLoading] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
   const [toast, setToast] = useState<{
     message: string;
     type: "success" | "error" | "info";
@@ -79,6 +80,7 @@ export default function LoginForm() {
     }
 
     setErrors(nextErrors);
+    setFormError(null);
     setIsLoading(true);
 
     try {
@@ -103,7 +105,7 @@ export default function LoginForm() {
           ? error.message
           : "Login failed. Please try again.";
       setErrors(getInitialErrors());
-      showToast(message, "error");
+      setFormError(message);
     } finally {
       setIsLoading(false);
     }
@@ -132,6 +134,7 @@ export default function LoginForm() {
             value={formData.email}
             onChange={(value) => setFormData({ ...formData, email: value })}
             error={errors.email}
+            autoComplete="email"
             required
           />
         </motion.div>
@@ -151,6 +154,7 @@ export default function LoginForm() {
             value={formData.password}
             onChange={(value) => setFormData({ ...formData, password: value })}
             error={errors.password}
+            autoComplete="current-password"
             showToggle
             required
           />
@@ -188,11 +192,20 @@ export default function LoginForm() {
           </label>
         </motion.div>
 
+        {/* Sign-in error */}
+        {formError && (
+          <p
+            role="alert"
+            className="rounded-lg border border-danger/30 bg-danger/10 px-3 py-2 text-sm text-danger"
+          >
+            {formError}
+          </p>
+        )}
+
         {/* Submit Button */}
         <motion.button
           type="submit"
           disabled={isLoading}
-          whileHover={{ scale: isLoading ? 1 : 1.02 }}
           whileTap={{ scale: isLoading ? 1 : 0.98 }}
           className="w-full h-11 bg-primary text-white font-semibold rounded-lg
             hover:bg-primary/90 transition-colors duration-200

@@ -64,17 +64,12 @@ const companyId = user?.companyId ? String(user.companyId) : null;
       transition={{ duration: 0.45, ease: "easeOut" }}
       className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#F8FAFC] to-[#F0F0F0] p-10 md:p-14 m-5"
     >
-      {/* Background blobs — same pattern as WelcomeBanner */}
-      <div className="absolute inset-0 opacity-10 pointer-events-none">
-        <div className="absolute -top-10 -right-10 w-72 h-72 bg-primary rounded-full blur-3xl" />
-        <div className="absolute -bottom-10 -left-10 w-72 h-72 bg-cyan rounded-full blur-3xl" />
-      </div>
 
       <div className="relative z-10 flex flex-col items-center text-center gap-6 max-w-md mx-auto">
         {/* Icon */}
         <div className="relative">
           <div className="w-20 h-20 rounded-2xl bg-primary/20 border border-primary/30 flex items-center justify-center">
-            <Building2 className="w-9 h-9 text-primary" />
+            <Building2 className="w-9 h-9 text-primary-dark" />
           </div>
         </div>
 
@@ -89,21 +84,21 @@ const companyId = user?.companyId ? String(user.companyId) : null;
         {/* Steps — visual reassurance it's quick */}
         <div className="flex items-center gap-2 text-xs text-midnight/60">
           <span className="flex items-center gap-1.5">
-            <span className="w-5 h-5 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-medium">
+            <span className="w-5 h-5 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-primary-dark font-medium">
               1
             </span>
             Company details
           </span>
           <ArrowRight className="w-3 h-3 text-white/20" />
           <span className="flex items-center gap-1.5">
-            <span className="w-5 h-5 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-medium">
+            <span className="w-5 h-5 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-primary-dark font-medium">
               2
             </span>
             Post jobs
           </span>
           <ArrowRight className="w-3 h-3 text-white/20" />
           <span className="flex items-center gap-1.5">
-            <span className="w-5 h-5 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-primary font-medium">
+            <span className="w-5 h-5 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-primary-dark font-medium">
               3
             </span>
             Hire faster
@@ -113,13 +108,14 @@ const companyId = user?.companyId ? String(user.companyId) : null;
         {/* CTA */}
         <button
           onClick={() => router.push(setupHref)}
-          className="group flex items-center gap-2 px-7 py-3 bg-primary hover:bg-primary/80 text-midnight rounded-xl font-semibold text-sm shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 hover:-translate-y-0.5 transition-all"
+          type="button"
+          className="group flex items-center gap-2 px-7 py-3 bg-primary hover:bg-primary/90 text-midnight rounded-xl font-semibold text-sm transition-colors"
         >
           Set up your company
           <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
         </button>
 
-        <p className="text-white/25 text-xs">Takes less than 2 minutes</p>
+        <p className="text-slate-700 text-xs">Takes less than 2 minutes</p>
       </div>
     </motion.div>
   );

@@ -33,7 +33,7 @@ export default function RescheduleModal({ isOpen, onClose, onConfirm }: Reschedu
       <div className="w-full max-w-md rounded-xl bg-white p-5 shadow-2xl">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-syne text-lg font-semibold text-[#0D1B2A]">Reschedule Interview</h2>
-          <button type="button" onClick={onClose} className="rounded-lg p-1 text-[#6B7A99] hover:bg-[#F4F7FF]">
+          <button type="button" onClick={onClose} className="rounded-lg p-1 text-[#4A5568] hover:bg-[#F4F7FF]">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -42,6 +42,7 @@ export default function RescheduleModal({ isOpen, onClose, onConfirm }: Reschedu
           <div>
             <label className="mb-1 block text-sm font-semibold text-[#0D1B2A]">Reason *</label>
             <select
+            aria-label="Reason *"
               value={reason}
               onChange={(event) => setReason(event.target.value)}
               className="h-11 w-full rounded-lg border border-[#6B7A99]/30 px-3 text-sm text-[#0D1B2A] focus:border-[#1E6FFF] focus:outline-none"
@@ -59,6 +60,7 @@ export default function RescheduleModal({ isOpen, onClose, onConfirm }: Reschedu
             <div>
               <label className="mb-1 block text-sm font-semibold text-[#0D1B2A]">New Date</label>
               <input
+            aria-label="New Date"
                 type="date"
                 value={date}
                 onChange={(event) => setDate(event.target.value)}
@@ -101,7 +103,7 @@ export default function RescheduleModal({ isOpen, onClose, onConfirm }: Reschedu
             <button
               type="button"
               onClick={() => setNotifyCandidate((prev) => !prev)}
-              className={`relative h-6 w-11 rounded-full transition ${notifyCandidate ? "bg-[#1E6FFF]" : "bg-[#6B7A99]/40"}`}
+              className={`relative h-6 w-11 rounded-full transition ${notifyCandidate ? "bg-[#1557D8]" : "bg-[#6B7A99]/40"}`}
             >
               <span
                 className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition ${
@@ -123,7 +125,7 @@ export default function RescheduleModal({ isOpen, onClose, onConfirm }: Reschedu
                 notifyCandidate,
               })
             }
-            className="h-11 w-full rounded-lg bg-[#1E6FFF] text-sm font-semibold text-white hover:bg-[#1557D8] disabled:cursor-not-allowed disabled:opacity-60"
+            className="h-11 w-full rounded-lg bg-[#1557D8] text-sm font-semibold text-white hover:bg-[#1557D8] disabled:cursor-not-allowed disabled:opacity-60"
           >
             Confirm Reschedule
           </button>

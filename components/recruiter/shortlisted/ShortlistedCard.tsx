@@ -1,6 +1,6 @@
 "use client";
 
-import { Sparkles, User, X } from "lucide-react";
+import { ScanSearch, User, X } from "lucide-react";
 import { motion } from "framer-motion";
 import {
   getCardBorderClass,
@@ -25,7 +25,7 @@ export default function ShortlistedCard({
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.04, duration: 0.2 }}
-      className={`bg-white rounded-xl border border-[#E2E8F0] px-4 py-3.5 flex items-center gap-4 hover:shadow-sm transition-all duration-200 ${borderClass}`}
+      className={`bg-white rounded-xl border border-[#E2E8F0] px-4 py-3.5 flex items-center gap-4 hover:shadow-sm transition duration-200 ${borderClass}`}
     >
       {/* Avatar */}
       <div
@@ -53,7 +53,7 @@ export default function ShortlistedCard({
             className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium ${sourceBadge}`}
           >
             {candidate.source === "ai_shortlisted" ? (
-              <Sparkles size={9} />
+              <ScanSearch size={9} />
             ) : (
               <User size={9} />
             )}
@@ -61,7 +61,7 @@ export default function ShortlistedCard({
           </span>
         </div>
 
-        <p className="text-[12px] text-[#6B7A99] mt-0.5 truncate">
+        <p className="text-[12px] text-[#4A5568] mt-0.5 truncate">
           {candidate.role} · {candidate.experience}
         </p>
 
@@ -69,13 +69,13 @@ export default function ShortlistedCard({
           {candidate.skills.slice(0, 4).map((skill) => (
             <span
               key={skill}
-              className="bg-[#F4F7FF] text-[#6B7A99] text-[11px] px-2 py-0.5 rounded-md"
+              className="bg-[#F4F7FF] text-[#4A5568] text-[11px] px-2 py-0.5 rounded-md"
             >
               {skill}
             </span>
           ))}
           {candidate.skills.length > 4 && (
-            <span className="text-[#6B7A99] text-[11px] px-1 py-0.5">
+            <span className="text-[#4A5568] text-[11px] px-1 py-0.5">
               +{candidate.skills.length - 4}
             </span>
           )}
@@ -93,7 +93,7 @@ export default function ShortlistedCard({
         {!isFinalized && (
           <button
             onClick={() => onRemove(candidate.id)}
-            className="flex items-center gap-1 text-[#6B7A99] text-[11px] px-2 py-1 rounded-lg hover:bg-[#FFF0F0] hover:text-[#E63946] transition-all duration-150"
+            className="flex items-center gap-1 text-[#4A5568] text-[11px] px-2 py-1 rounded-lg hover:bg-[#FFF0F0] hover:text-[#E63946] transition duration-150"
             aria-label={`Remove ${candidate.name}`}
           >
             <X size={11} />

@@ -1,4 +1,8 @@
-import type { UserProfile, UpdateUserPayload } from "@/types/user.types";
+import type {
+  ChangePasswordPayload,
+  UserProfile,
+  UpdateUserPayload,
+} from "@/types/user.types";
 import { apiRequest } from "@/lib/api-client";
 import { API } from "@/constants/api";
 
@@ -16,6 +20,14 @@ export const userService = {
   /** Partially update a user — requires JWT auth. */
   updateUser(id: string, payload: UpdateUserPayload): Promise<UserProfile> {
     return apiRequest<UserProfile>(API.users.update(id), {
+      method: "PATCH",
+      data: payload,
+    });
+  },
+
+  /** Change the signed-in user's password; the current password is checked. */
+  changePassword(id: string, payload: ChangePasswordPayload): Promise<void> {
+    return apiRequest<void>(API.users.changePassword(id), {
       method: "PATCH",
       data: payload,
     });

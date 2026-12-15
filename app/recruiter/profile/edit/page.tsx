@@ -116,34 +116,32 @@ export default function EditProfileContent() {
     void fetchProfile();
   }, []);
 
+  // Fill the form once from the first company. Done during render so later
+  // refetches never overwrite unsaved edits.
+  if (companies && companies.length > 0 && !isInitialized) {
+    const primary = companies[0] as Company;
+    setIsInitialized(true);
+    setCompanyId(primary.id);
+    setCurrentLogoUrl(primary.logo);
+    setCurrentBannerUrl(primary.banner);
+    setCompanyData({
+      name: primary.name ?? "",
+      industry: primary.industry ?? "",
+      size: primary.size ?? null,
+      foundedYear: primary.foundedYear ?? null,
+      type: primary.type ?? null,
+      location: primary.location ?? "",
+      website: primary.website ?? null,
+      email: primary.email ?? null,
+      description: primary.description ?? null,
+    });
+  }
+
   useEffect(() => {
-    if (!companies) return;
-
-    if (companies.length === 0) {
+    if (companies && companies.length === 0) {
       router.push("/recruiter/company/setup");
-      return;
     }
-
-    // Prevent overwriting unsaved changes if companies data refetches
-    if (!isInitialized) {
-      const primary = companies[0] as Company;
-      setCompanyId(primary.id);
-      setCurrentLogoUrl(primary.logo);
-      setCurrentBannerUrl(primary.banner);
-      setCompanyData({
-        name: primary.name ?? "",
-        industry: primary.industry ?? "",
-        size: primary.size ?? null,
-        foundedYear: primary.foundedYear ?? null,
-        type: primary.type ?? null,
-        location: primary.location ?? "",
-        website: primary.website ?? null,
-        email: primary.email ?? null,
-        description: primary.description ?? null,
-      });
-      setIsInitialized(true);
-    }
-  }, [companies, router, isInitialized]);
+  }, [companies, router]);
 
   const handleSave = async () => {
     if (!companyId) {
@@ -330,7 +328,7 @@ export default function EditProfileContent() {
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
                   className={`relative px-6 py-4 text-sm font-medium whitespace-nowrap transition-colors ${activeTab === tab.id
-                      ? "text-primary"
+                      ? "text-primary-dark"
                       : "text-slate hover:text-midnight"
                     }`}
                 >

@@ -26,7 +26,7 @@ export default function LivePreviewCard({ data }: LivePreviewCardProps) {
         <p className="mt-1 text-sm text-slate">Hyrvanta • Recruitment Team</p>
 
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs">
-          <span className="rounded-full bg-primary/10 px-3 py-1 font-semibold text-primary">
+          <span className="rounded-full bg-primary/10 px-3 py-1 font-semibold text-primary-dark">
             {data.jobType}
           </span>
           <span className="rounded-full bg-slate/10 px-3 py-1 font-semibold text-slate">
@@ -36,11 +36,11 @@ export default function LivePreviewCard({ data }: LivePreviewCardProps) {
 
         <div className="mt-4 space-y-2 text-sm text-slate">
           <div className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 text-primary" />
+            <MapPin className="h-4 w-4 text-primary-dark" />
             <span>{location}</span>
           </div>
           <div className="flex items-center gap-2">
-            <CalendarDays className="h-4 w-4 text-primary" />
+            <CalendarDays className="h-4 w-4 text-primary-dark" />
             <span>
               Deadline:{" "}
               {data.applicationDeadline

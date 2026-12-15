@@ -201,6 +201,9 @@ export function useDeviceCheck(options?: { autoStart?: boolean }) {
 
   useEffect(() => {
     if (!autoStart) return;
+    // Asking for the camera is an external system: the "checking" status has
+    // to be set when the request starts, which is here.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void checkDevices();
 
     return () => {

@@ -42,25 +42,25 @@ const statuses: JobFilterStatus[] = ["All", "Published", "Draft", "Closed"];
 
 // Status color mappings using your palette
 const statusColors: Record<JobFilterStatus, string> = {
-  All: "bg-surface text-slate hover:bg-[#E2E8F0]",
-  Published: "bg-[#DCFCE7] text-success hover:bg-[#BBF7D0]",
-  Draft: "bg-[#FEF3C7] text-warning hover:bg-[#FDE68A]",
-  Closed: "bg-[#FEE2E2] text-danger hover:bg-[#FECACA]",
+  All: "bg-surface text-slate-700 hover:bg-[#E2E8F0]",
+  Published: "bg-[#DCFCE7] text-green-800 hover:bg-[#BBF7D0]",
+  Draft: "bg-[#FEF3C7] text-amber-800 hover:bg-[#FDE68A]",
+  Closed: "bg-[#FEE2E2] text-red-700 hover:bg-[#FECACA]",
 };
 
 const statusActiveColors: Record<JobFilterStatus, string> = {
   All: "bg-midnight text-white hover:bg-navy",
-  Published: "bg-success text-white hover:bg-[#15803D]",
-  Draft: "bg-warning text-white hover:bg-[#D97706]",
-  Closed: "bg-danger text-white hover:bg-[#B91C1C]",
+  Published: "bg-[#15803D] text-white hover:bg-[#166534]",
+  Draft: "bg-[#B45309] text-white hover:bg-[#92400E]",
+  Closed: "bg-[#B91C1C] text-white hover:bg-[#991B1B]",
 };
 
 // Badge count colors for status pills
 const statusBadgeColors: Record<JobFilterStatus, string> = {
   All: "bg-navy/10 text-navy",
-  Published: "bg-success/20 text-success",
-  Draft: "bg-warning/20 text-warning",
-  Closed: "bg-danger/20 text-danger",
+  Published: "bg-success/20 text-green-800",
+  Draft: "bg-warning/20 text-amber-800",
+  Closed: "bg-danger/20 text-red-700",
 };
 
 const statusActiveBadgeColors: Record<JobFilterStatus, string> = {
@@ -121,12 +121,13 @@ export default function JobFilters({
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate transition-colors" />
           <input
             ref={searchInputRef}
+            aria-label="Search jobs"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             onFocus={() => setSearchFocused(true)}
             onBlur={() => setSearchFocused(false)}
             placeholder="Search jobs... (CTRL+K)"
-            className={`h-10 w-full rounded-lg border bg-white pl-10 pr-3 text-sm text-midnight outline-none transition-all duration-200 placeholder:text-slate/60 ${searchFocused
+            className={`h-10 w-full rounded-lg border bg-white pl-10 pr-3 text-sm text-midnight outline-none transition duration-200 placeholder:text-slate/60 ${searchFocused
                 ? "border-primary ring-2 ring-primary/20"
                 : "border-secondary/30 hover:border-primary/40"
               }`}
@@ -148,8 +149,8 @@ export default function JobFilters({
             <button
               type="button"
               onClick={() => onViewModeChange("cards")}
-              className={`rounded-md p-1.5 transition-all ${viewMode === "cards"
-                  ? "bg-primary text-white shadow-sm"
+              className={`rounded-md p-1.5 transition ${viewMode === "cards"
+                  ? "bg-primary text-midnight shadow-sm"
                   : "text-slate hover:bg-white/50 hover:text-midnight"
                 }`}
               aria-label="Card view"
@@ -160,8 +161,8 @@ export default function JobFilters({
             <button
               type="button"
               onClick={() => onViewModeChange("table")}
-              className={`rounded-md p-1.5 transition-all ${viewMode === "table"
-                  ? "bg-primary text-white shadow-sm"
+              className={`rounded-md p-1.5 transition ${viewMode === "table"
+                  ? "bg-primary text-midnight shadow-sm"
                   : "text-slate hover:bg-white/50 hover:text-midnight"
                 }`}
               aria-label="Table view"
@@ -176,7 +177,7 @@ export default function JobFilters({
             <select
               value={sortBy}
               onChange={(e) => onSortChange(e.target.value as JobSortOption)}
-              className="h-10 appearance-none rounded-lg border border-secondary/30 bg-white pl-3 pr-8 text-sm text-midnight outline-none transition-all hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
+              className="h-10 appearance-none rounded-lg border border-secondary/30 bg-white pl-3 pr-8 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
             >
               <option value="Newest">Sort: Newest</option>
               <option value="Deadline">Sort: Deadline</option>
@@ -188,7 +189,7 @@ export default function JobFilters({
           <button
             type="button"
             onClick={onToggleAdvanced}
-            className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium transition-all ${showAdvanced || hasActiveFilters
+            className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-sm font-medium transition ${showAdvanced || hasActiveFilters
                 ? "border-primary/40 bg-primary/10 text-primary-dark hover:bg-primary/20"
                 : "border-secondary/30 bg-white text-slate hover:bg-surface hover:text-midnight"
               }`}
@@ -218,12 +219,12 @@ export default function JobFilters({
             <button
               key={status}
               onClick={() => onStatusChange(status)}
-              className={`group relative rounded-full px-3 py-1 text-xs font-medium transition-all duration-200 ${active ? statusActiveColors[status] : statusColors[status]
-                } ${!active && "hover:scale-105"} focus:outline-none focus:ring-2 focus:ring-primary/20`}
+              className={`group relative rounded-full px-3 py-1 text-xs font-medium transition duration-200 ${active ? statusActiveColors[status] : statusColors[status]
+                }  focus:outline-none focus:ring-2 focus:ring-primary/20`}
             >
               {status}
               <span
-                className={`ml-1.5 rounded-full px-1.5 py-0.5 text-[10px] font-semibold ${active
+                className={`ml-1.5 rounded-full px-1.5 py-0.5 text-xs font-semibold ${active
                     ? statusActiveBadgeColors[status]
                     : statusBadgeColors[status]
                   }`}
@@ -244,7 +245,7 @@ export default function JobFilters({
             {onClearAllFilters && (
               <button
                 onClick={onClearAllFilters}
-                className="text-xs text-primary hover:text-primary-dark hover:underline transition-colors"
+                className="text-xs text-primary-dark hover:text-primary-dark hover:underline transition-colors"
               >
                 Clear all
               </button>
@@ -255,7 +256,7 @@ export default function JobFilters({
 
       {/* Advanced Filters Panel */}
       {showAdvanced && (
-        <div className="animate-in slide-in-from-top-2 fade-in duration-200">
+        <div className="motion-safe:animate-in motion-safe:slide-in-from-top-2 motion-safe:fade-in motion-safe:duration-200">
           <div className="rounded-xl border border-secondary/20 bg-surface/80 p-4 backdrop-blur-sm">
             <div className="grid gap-4 md:grid-cols-3">
               {/* Job Type */}
@@ -264,11 +265,12 @@ export default function JobFilters({
                   Job Type
                 </label>
                 <select
+            aria-label="Job Type"
                   value={jobType}
                   onChange={(e) =>
                     onJobTypeChange(e.target.value as JobTypeFilter)
                   }
-                  className="h-10 w-full rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition-all hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="h-10 w-full rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
                 >
                   <option value="All">All Types</option>
                   <option value="Full Time">Full Time</option>
@@ -283,11 +285,12 @@ export default function JobFilters({
                   Work Model
                 </label>
                 <select
+            aria-label="Work Model"
                   value={workModel}
                   onChange={(e) =>
                     onWorkModelChange(e.target.value as WorkModelFilter)
                   }
-                  className="h-10 w-full rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition-all hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="h-10 w-full rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
                 >
                   <option value="All">All Models</option>
                   <option value="On-site">On-site</option>
@@ -302,11 +305,12 @@ export default function JobFilters({
                   Deadline Status
                 </label>
                 <select
+            aria-label="Deadline Status"
                   value={deadline}
                   onChange={(e) =>
                     onDeadlineChange(e.target.value as DeadlineFilter)
                   }
-                  className="h-10 w-full rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition-all hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                  className="h-10 w-full rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
                 >
                   <option value="All">All Deadlines</option>
                   <option value="Open">Open</option>

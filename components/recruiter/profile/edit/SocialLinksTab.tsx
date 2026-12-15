@@ -134,7 +134,7 @@ export default function SocialLinksTab() {
             className="flex items-center gap-4"
           >
             {/* Platform Icon */}
-            <div className="shrink-0 w-12 h-12 rounded-lg bg-surface flex items-center justify-center text-primary">
+            <div className="shrink-0 w-12 h-12 rounded-lg bg-surface flex items-center justify-center text-primary-dark">
               {link.icon}
             </div>
 
@@ -153,7 +153,7 @@ export default function SocialLinksTab() {
                     ),
                   )
                 }
-                className="w-full px-4 bg-white text-midnight py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                className="w-full px-4 bg-white text-midnight py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition"
                 placeholder={`https://${link.platform.toLowerCase().replace(" / ", "")}.com/yourcompany`}
               />
             </div>
@@ -162,14 +162,14 @@ export default function SocialLinksTab() {
             <div className="shrink-0 w-32">
               {link.url ? (
                 link.verified ? (
-                  <div className="flex items-center gap-2 text-success text-sm font-medium">
+                  <div className="flex items-center gap-2 text-green-800 text-sm font-medium">
                     <CheckCircle className="w-4 h-4" />
                     Verified
                   </div>
                 ) : (
                   <button
                     onClick={() => handleVerify(link.id)}
-                    className="w-full px-3 py-1.5 border border-primary text-primary hover:bg-primary hover:text-white rounded-lg text-sm font-medium transition-colors"
+                    className="w-full px-3 py-1.5 border border-primary text-primary-dark hover:bg-primary hover:text-white rounded-lg text-sm font-medium transition-colors"
                   >
                     Verify
                   </button>
@@ -216,7 +216,7 @@ export default function SocialLinksTab() {
                 </div>
                 <button
                   onClick={() => handleDeleteCustomLink(link.id)}
-                  className="shrink-0 p-2 text-danger hover:bg-danger/10 rounded-lg transition-colors"
+                  className="shrink-0 p-2 text-red-700 hover:bg-danger/10 rounded-lg transition-colors"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -228,9 +228,9 @@ export default function SocialLinksTab() {
         {/* Add Custom Link Form */}
         {showAddCustom && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
             className="p-4 border border-gray-300 rounded-lg bg-surface"
           >
             <div className="space-y-3">
@@ -239,10 +239,11 @@ export default function SocialLinksTab() {
                   Link Label
                 </label>
                 <input
+            aria-label="Link Label"
                   type="text"
                   value={newCustomLabel}
                   onChange={(e) => setNewCustomLabel(e.target.value)}
-                  className="w-full px-4 bg-white text-midnight py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                  className="w-full px-4 bg-white text-midnight py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition"
                   placeholder="e.g., Company Blog, Careers Page"
                 />
               </div>
@@ -252,10 +253,11 @@ export default function SocialLinksTab() {
                   URL
                 </label>
                 <input
+            aria-label="URL"
                   type="url"
                   value={newCustomUrl}
                   onChange={(e) => setNewCustomUrl(e.target.value)}
-                  className="w-full px-4 bg-white text-midnight py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                  className="w-full px-4 bg-white text-midnight py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition"
                   placeholder="https://www.example.com"
                 />
               </div>
@@ -264,7 +266,7 @@ export default function SocialLinksTab() {
                 <button
                   onClick={handleAddCustomLink}
                   disabled={!newCustomLabel.trim() || !newCustomUrl.trim()}
-                  className="flex-1 px-4 py-2 bg-primary hover:bg-blue-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-white rounded-lg text-sm font-medium transition-colors"
+                  className="flex-1 px-4 py-2 bg-primary hover:bg-blue-600 disabled:bg-gray-300 disabled:cursor-not-allowed text-midnight rounded-lg text-sm font-medium transition-colors"
                 >
                   Add Link
                 </button>
@@ -290,7 +292,7 @@ export default function SocialLinksTab() {
           <div className="shrink-0">
             <div className="w-8 h-8 rounded-full bg-cyan/20 flex items-center justify-center">
               <svg
-                className="w-4 h-4 text-cyan"
+                className="w-4 h-4 text-cyan-800"
                 fill="none"
                 viewBox="0 0 24 24"
                 stroke="currentColor"

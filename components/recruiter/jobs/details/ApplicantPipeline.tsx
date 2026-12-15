@@ -27,7 +27,7 @@ export default function ApplicantPipeline({
           <button
             type="button"
             onClick={() => onStageChange("All")}
-            className="text-sm font-medium text-primary"
+            className="text-sm font-medium text-primary-dark"
           >
             Clear Stage Filter
           </button>
@@ -42,7 +42,7 @@ export default function ApplicantPipeline({
               <button
                 type="button"
                 onClick={() => onStageChange(item.stage)}
-                className={`w-full rounded-xl border p-3 text-left transition-all ${
+                className={`w-full rounded-xl border p-3 text-left transition ${
                   isActive
                     ? "border-primary bg-primary/5 shadow-sm"
                     : "border-slate/15 bg-white hover:border-primary/35"

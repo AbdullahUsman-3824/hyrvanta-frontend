@@ -138,13 +138,30 @@ export function useShortlist() {
     };
   }, []);
 
+  // Show the loading state as soon as the job or sort changes.
+  const shortlistKey = `${selectedJobId}|${sortBy}`;
+  const [loadingForKey, setLoadingForKey] = useState("");
+  if (selectedJobId && loadingForKey !== shortlistKey) {
+    setLoadingForKey(shortlistKey);
+    setIsLoadingShortlisted(true);
+  }
+
   // ── Reset UI state when the selected job changes ───────────────────
-  useEffect(() => {
+  // Done during render so the old job's selections never show for a frame.
+  const [stateForJobId, setStateForJobId] = useState(selectedJobId);
+  if (stateForJobId !== selectedJobId) {
+    setStateForJobId(selectedJobId);
     setLocallyFinalized(false);
     setSelectedRejected([]);
     setRemoveConfirmId(null);
     setShowRejectedPanel(false);
-  }, [selectedJobId]);
+    if (!selectedJobId) {
+      setShortlisted([]);
+      setStats(EMPTY_STATS);
+      setJob(MOCK_JOB);
+      setRejected([]);
+    }
+  }
 
   // Keep the title ref in sync with the jobs list / API job block.
   useEffect(() => {
@@ -154,33 +171,37 @@ export function useShortlist() {
   }, [jobs, selectedJobId, job]);
 
   // ── Fetch shortlisted list ────────────────────────────────────────
+  // Callers set isLoadingShortlisted first; state only changes once the
+  // request settles.
   const fetchShortlisted = useCallback(
-    async (jobId: string, sortByValue: SortOption) => {
-      setIsLoadingShortlisted(true);
-      setShortlistedError(null);
-      try {
-        const { sortBy: sb, order } = shortlistSortParams(sortByValue);
-        const res = await getShortlistedForJob(jobId, {
-          page: 1,
-          limit: SHORTLIST_PAGE_LIMIT,
-          sortBy: sb,
-          order,
+    (jobId: string, sortByValue: SortOption): Promise<void> => {
+      const { sortBy: sb, order } = shortlistSortParams(sortByValue);
+      return getShortlistedForJob(jobId, {
+        page: 1,
+        limit: SHORTLIST_PAGE_LIMIT,
+        sortBy: sb,
+        order,
+      })
+        .then((res) => {
+          const jobTitle = res.data.job.title;
+          setJob(jobInfoToContext(res.data.job));
+          setShortlisted(
+            res.data.candidates.map((c) =>
+              mapShortlistedCandidate(c, jobTitle),
+            ),
+          );
+          setStats(statsApiToStats(res.data.stats));
+          setShortlistedError(null);
+          setShortlistedPagination(res.data.pagination);
+        })
+        .catch((error: unknown) => {
+          setShortlistedError(errMsg(error));
+          setShortlisted([]);
+          setStats(EMPTY_STATS);
+        })
+        .finally(() => {
+          setIsLoadingShortlisted(false);
         });
-
-        const jobTitle = res.data.job.title;
-        setJob(jobInfoToContext(res.data.job));
-        setShortlisted(
-          res.data.candidates.map((c) => mapShortlistedCandidate(c, jobTitle)),
-        );
-        setStats(statsApiToStats(res.data.stats));
-        setShortlistedPagination(res.data.pagination);
-      } catch (error) {
-        setShortlistedError(errMsg(error));
-        setShortlisted([]);
-        setStats(EMPTY_STATS);
-      } finally {
-        setIsLoadingShortlisted(false);
-      }
     },
     [],
   );
@@ -213,21 +234,13 @@ export function useShortlist() {
 
   // Refetch shortlisted when the job or sort changes.
   useEffect(() => {
-    if (!selectedJobId) {
-      setShortlisted([]);
-      setStats(EMPTY_STATS);
-      setJob(MOCK_JOB);
-      return;
-    }
+    if (!selectedJobId) return;
     void fetchShortlisted(selectedJobId, sortBy);
   }, [selectedJobId, sortBy, fetchShortlisted]);
 
   // Refetch rejected (debounced) when the job or search changes.
   useEffect(() => {
-    if (!selectedJobId) {
-      setRejected([]);
-      return;
-    }
+    if (!selectedJobId) return;
 
     const handle = setTimeout(() => {
       void fetchRejected(selectedJobId, rejectedSearch);
@@ -239,6 +252,7 @@ export function useShortlist() {
   // ── Refresh both lists after a mutation ───────────────────────────
   const refresh = useCallback(() => {
     if (!selectedJobId) return;
+    setIsLoadingShortlisted(true);
     void fetchShortlisted(selectedJobId, sortBy);
     void fetchRejected(selectedJobId, rejectedSearch);
   }, [fetchRejected, fetchShortlisted, rejectedSearch, selectedJobId, sortBy]);

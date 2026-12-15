@@ -60,20 +60,20 @@ export default function BrandingTab({
           Company Logo
         </label>
         <p className="text-xs text-slate mb-4">
-          Recommended: square image, 512×512px. PNG, SVG, or JPG — max 5 MB.
+          Recommended: square image, 512×512px. PNG, SVG, or JPG, up to 5 MB.
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Upload zone */}
-          <div
+          <label
             onClick={() => logoInputRef.current?.click()}
-            className="border-2 border-dashed border-gray-300 hover:border-primary rounded-xl p-8 bg-surface transition-colors cursor-pointer group"
+            className="border-2 border-dashed border-gray-300 hover:border-primary focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30 rounded-xl p-8 bg-surface transition-colors cursor-pointer group"
           >
             <input
               ref={logoInputRef}
               type="file"
               accept="image/*"
-              className="hidden"
+              className="sr-only"
               onChange={handleLogoChange}
             />
             <div className="text-center">
@@ -102,11 +102,11 @@ export default function BrandingTab({
                 </button>
               )}
             </div>
-          </div>
+          </label>
 
           {/* Preview */}
           <div className="flex flex-col items-center justify-center p-8 bg-surface rounded-xl border border-gray-200">
-            <p className="text-xs font-medium text-slate mb-4 tracking-wide uppercase">
+            <p className="text-xs font-medium text-slate mb-4">
               Preview
             </p>
             {logoPreview ? (
@@ -138,7 +138,7 @@ export default function BrandingTab({
           <span className="ml-2 font-normal text-slate">(optional)</span>
         </label>
         <p className="text-xs text-slate mb-4">
-          Recommended: 1920×480px. PNG or JPG — max 5 MB.
+          Recommended: 1920×480px. PNG or JPG, up to 5 MB.
         </p>
 
         {/* Banner preview strip */}
@@ -171,15 +171,15 @@ export default function BrandingTab({
           </div>
         )}
 
-        <div
+        <label
           onClick={() => bannerInputRef.current?.click()}
-          className="border-2 border-dashed border-gray-300 hover:border-primary rounded-xl p-6 bg-surface transition-colors cursor-pointer group"
+          className="border-2 border-dashed border-gray-300 hover:border-primary focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/30 rounded-xl p-6 bg-surface transition-colors cursor-pointer group"
         >
           <input
             ref={bannerInputRef}
             type="file"
             accept="image/*"
-            className="hidden"
+            className="sr-only"
             onChange={handleBannerChange}
           />
           <div className="flex items-center gap-4">
@@ -197,7 +197,7 @@ export default function BrandingTab({
               </p>
             </div>
           </div>
-        </div>
+        </label>
       </div>
 
       {/* ── Save reminder ── */}

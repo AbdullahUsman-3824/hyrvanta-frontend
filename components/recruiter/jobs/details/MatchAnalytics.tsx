@@ -1,4 +1,4 @@
-import { Sparkles } from "lucide-react";
+import { ScanSearch } from "lucide-react";
 
 interface DistributionRow {
   range: string;
@@ -21,13 +21,13 @@ export default function MatchAnalytics({
   const max = Math.max(...distribution.map((item) => item.count), 1);
 
   return (
-    <section className="rounded-xl border border-slate/15 border-l-4 border-l-cyan bg-white p-5">
+    <section className="rounded-xl border border-slate/15 bg-white p-5">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div className="flex items-center gap-2">
-          <Sparkles className="h-5 w-5 text-cyan" />
+          <ScanSearch className="h-5 w-5 text-cyan-800" />
           <h2 className="font-syne text-lg font-semibold text-midnight">AI Match Analytics</h2>
         </div>
-        <p className="font-syne text-2xl font-bold text-cyan">{averageScore}%</p>
+        <p className="font-syne text-2xl font-bold text-cyan-800">{averageScore}%</p>
       </div>
 
       <div className="space-y-3">
@@ -52,7 +52,7 @@ export default function MatchAnalytics({
             {topSkills.map((skill) => (
               <span
                 key={skill.name}
-                className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary"
+                className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary-dark"
               >
                 {skill.name} ({skill.count})
               </span>
@@ -65,7 +65,7 @@ export default function MatchAnalytics({
             {skillGaps.map((skill) => (
               <span
                 key={skill.name}
-                className="rounded-full bg-danger/10 px-2.5 py-1 text-xs font-medium text-danger"
+                className="rounded-full bg-danger/10 px-2.5 py-1 text-xs font-medium text-red-700"
               >
                 {skill.name} ({skill.count})
               </span>

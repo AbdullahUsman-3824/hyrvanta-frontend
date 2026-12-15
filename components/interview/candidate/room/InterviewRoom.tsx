@@ -95,8 +95,15 @@ export default function InterviewRoom({
   const prefetchRef = useRef<(() => Promise<void>) | null>(null);
   const lockRef = useRef(false);
   const disposedRef = useRef(false);
-  const questionStartedAtRef = useRef(Date.now());
-  const roomStartedAtRef = useRef(Date.now());
+  // Set on mount (below); reading the clock during render is impure.
+  const questionStartedAtRef = useRef(0);
+  const roomStartedAtRef = useRef(0);
+
+  useEffect(() => {
+    const now = Date.now();
+    roomStartedAtRef.current = now;
+    if (questionStartedAtRef.current === 0) questionStartedAtRef.current = now;
+  }, []);
 
   /* ───────── security (client-side policy: warn, then terminate) ───────── */
 
@@ -233,6 +240,9 @@ export default function InterviewRoom({
   // First question is already visible → fetch the second one right away.
   // Repeats for every new current question and after every submitted answer.
   useEffect(() => {
+    // prefetchNext only sets state after its request settles; the rule cannot
+    // see past the async boundary.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     void prefetchNext();
   }, [current.id, queueState.submittedCount, prefetchNext]);
 
@@ -250,6 +260,9 @@ export default function InterviewRoom({
         recorderRef.current.startQuestion(current.id);
       }
     } catch (recordError) {
+      // Starting the recorder is an external side effect; when it fails the
+      // room has to switch to its error screen.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setError(
         recordError instanceof Error
           ? recordError.message
@@ -323,6 +336,9 @@ export default function InterviewRoom({
     if (mode !== "waiting-next") return;
 
     if (nextQuestion) {
+      // Responds to the prefetch finishing while the candidate waits; it also
+      // resets the question timer ref, which cannot happen during render.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       showQuestion(nextQuestion);
     } else if (noMoreQuestions) {
       setMode("holding");
@@ -454,7 +470,9 @@ export default function InterviewRoom({
         actionLabel="Exit"
         onAction={() => {
           clearInterviewInfo(interviewId);
-          window.location.href = "/";
+          // A full page load (not client routing) releases the camera and mic.
+          // eslint-disable-next-line @next/next/no-location-assign-relative-destination
+          window.location.assign("/");
         }}
       />
     );

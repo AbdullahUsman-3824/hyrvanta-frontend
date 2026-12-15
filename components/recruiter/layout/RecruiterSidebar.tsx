@@ -4,7 +4,6 @@ import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   LayoutDashboard,
-  BarChart2,
   PlusCircle,
   Briefcase,
   Star,
@@ -39,7 +38,6 @@ const navSections: NavSection[] = [
         href: "/recruiter/dashboard",
         icon: LayoutDashboard,
       },
-      // { label: "Analytics", href: "/recruiter/analytics", icon: BarChart2 },
     ],
   },
   {
@@ -70,17 +68,6 @@ const navSections: NavSection[] = [
         href: "/recruiter/interviews",
         icon: CalendarCheck,
       },
-      // {
-      //   label: "Messages",
-      //   href: "/recruiter/messages",
-      //   icon: MessageSquare,
-      //   badge: "3",
-      // },
-      // {
-      //   label: "Hire Analytics",
-      //   href: "/recruiter/hire-analytics",
-      //   icon: PieChart,
-      // },
     ],
   },
 ];
@@ -117,8 +104,11 @@ export default function RecruiterSidebar({
     <>
       {/* Mobile overlay */}
       {isOpen && (
-        <div
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden"
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-label="Close menu"
+          className="fixed inset-0 z-40 cursor-default bg-black/50 lg:hidden"
           onClick={onClose}
         />
       )}
@@ -134,15 +124,13 @@ export default function RecruiterSidebar({
         {/* Logo Section */}
         <div className="shrink-0 px-6 py-6 border-b border-white/10">
           <Link href="/recruiter/dashboard" className="block">
-            <h1 className="font-syne font-bold text-xl mb-2">
+            <span className="mb-1 block font-syne text-xl font-bold">
               <span className="text-white">Hyr</span>
-              <span className="text-[#1E6FFF]">vanta</span>
-            </h1>
-            <div className="inline-flex items-center px-2 py-1 rounded-full border border-[#00C2D1] bg-[#00C2D1]/10">
-              <span className="text-[#00C2D1] text-[10px] font-medium tracking-wide">
-                RECRUITER PORTAL
-              </span>
-            </div>
+              <span className="text-[#4A9EFF]">vanta</span>
+            </span>
+            <span className="text-xs font-medium text-[#00C2D1]">
+              Recruiter portal
+            </span>
           </Link>
         </div>
 
@@ -150,13 +138,6 @@ export default function RecruiterSidebar({
         <nav className="flex-1 overflow-y-auto px-3 py-4 scrollbar-thin scrollbar-thumb-white/20 scrollbar-track-transparent">
           {navSections.map((section, sectionIdx) => (
             <div key={sectionIdx} className="mb-1">
-              {/* Section labels hidden (flat list)
-              <div className="px-3 mb-2">
-                <span className="text-[#6B7A99] text-[11px] font-semibold tracking-wider">
-                  {section.label}
-                </span>
-              </div>
-              */}
 
               {/* Section Items */}
               <div className="space-y-1">
@@ -171,7 +152,7 @@ export default function RecruiterSidebar({
                       href={item.href}
                       className={`
                         group relative flex items-center gap-3 px-3 py-2.5 rounded-r-lg
-                        transition-all duration-200
+                        transition-colors duration-200
                         ${
                           active
                             ? "bg-[#1E6FFF]/15 text-white font-medium"
@@ -179,21 +160,18 @@ export default function RecruiterSidebar({
                         }
                         ${item.special && !active ? "text-[#4A9EFF]" : ""}
                       `}
+                      aria-current={active ? "page" : undefined}
                       onClick={() => {
                         if (onClose) onClose();
                       }}
                     >
                       {/* Active indicator */}
                       {active && (
-                        <div className="absolute left-0 top-0 bottom-0 w-0.75 bg-[#00C2D1] rounded-r-full" />
-                      )}
-
-                      {/* Special item indicator (Post a Job) */}
-                      {item.special && !active && (
-                        <div className="absolute left-1 top-1/2 -translate-y-1/2 w-1.5 h-1.5 rounded-full bg-[#00C2D1]" />
+                        <span aria-hidden="true" className="absolute left-0 top-0 bottom-0 w-0.75 bg-[#00C2D1] rounded-r-full" />
                       )}
 
                       <Icon
+                        aria-hidden="true"
                         className={`shrink-0 w-5 h-5 ${
                           isCyanItem && !active ? "text-[#00C2D1]" : ""
                         }`}
@@ -227,10 +205,11 @@ export default function RecruiterSidebar({
         <div className="shrink-0 px-3 py-3 border-t border-white/10">
           <button
             onClick={handleSignOut}
-            className="w-full px-3 py-2.5 flex items-center gap-3 text-[#E63946] hover:bg-[#E63946]/10 transition-colors rounded-lg"
+            type="button"
+            className="w-full px-3 py-2.5 flex items-center gap-3 text-[#FF8A93] hover:bg-[#E63946]/15 transition-colors rounded-lg"
           >
-            <LogOut className="w-5 h-5" />
-            <span className="text-sm font-medium">Sign Out</span>
+            <LogOut className="w-5 h-5" aria-hidden="true" />
+            <span className="text-sm font-medium">Sign out</span>
           </button>
         </div>
       </aside>

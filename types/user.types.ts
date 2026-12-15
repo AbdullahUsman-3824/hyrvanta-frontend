@@ -14,9 +14,11 @@ export type UserProfile = {
 
 export type UpdateUserPayload = {
   fullName?: string;
-  email?: string;
-  password?: string;
   phone?: string;
-  role?: string;
   isActive?: boolean;
+};
+
+export type ChangePasswordPayload = {
+  currentPassword: string;
+  newPassword: string;
 };

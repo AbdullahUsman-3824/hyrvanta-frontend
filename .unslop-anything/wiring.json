@@ -1,0 +1,4403 @@
+{
+  "version": 1,
+  "targets": [
+    "app/recruiter",
+    "components/recruiter",
+    "components/ui",
+    "components/auth"
+  ],
+  "items": [
+    {
+      "kind": "file",
+      "value": "app/recruiter/analytics/page.tsx",
+      "file": "app/recruiter/analytics/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/applicants/bulk-upload/page.tsx",
+      "file": "app/recruiter/applicants/bulk-upload/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/applicants",
+      "line": 183,
+      "file": "app/recruiter/applicants/bulk-upload/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/applicants",
+      "line": 295,
+      "file": "app/recruiter/applicants/bulk-upload/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/applicants",
+      "line": 93,
+      "file": "app/recruiter/applicants/bulk-upload/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleReset",
+      "line": 223,
+      "file": "app/recruiter/applicants/bulk-upload/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCancelRedirect",
+      "line": 283,
+      "file": "app/recruiter/applicants/bulk-upload/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedJobId",
+      "line": 337,
+      "file": "app/recruiter/applicants/bulk-upload/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleFilesSelected",
+      "line": 368,
+      "file": "app/recruiter/applicants/bulk-upload/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleUpload",
+      "line": 405,
+      "file": "app/recruiter/applicants/bulk-upload/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleRemoveFile",
+      "line": 455,
+      "file": "app/recruiter/applicants/bulk-upload/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/applicants/page.tsx",
+      "file": "app/recruiter/applicants/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/applicants/[applicationId]/page.tsx",
+      "file": "app/recruiter/applicants/[applicationId]/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/dashboard/page.tsx",
+      "file": "app/recruiter/dashboard/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/hired/page.tsx",
+      "file": "app/recruiter/hired/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleJobChange",
+      "line": 248,
+      "file": "app/recruiter/hired/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick load",
+      "line": 264,
+      "file": "app/recruiter/hired/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCopyEmail",
+      "line": 321,
+      "file": "app/recruiter/hired/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setPage",
+      "line": 362,
+      "file": "app/recruiter/hired/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setPage",
+      "line": 374,
+      "file": "app/recruiter/hired/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose closeToast",
+      "line": 393,
+      "file": "app/recruiter/hired/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/interviews/invites/page.tsx",
+      "file": "app/recruiter/interviews/invites/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/interviews",
+      "line": 286,
+      "file": "app/recruiter/interviews/invites/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/interviews/schedule",
+      "line": 306,
+      "file": "app/recruiter/interviews/invites/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 286,
+      "file": "app/recruiter/interviews/invites/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 306,
+      "file": "app/recruiter/interviews/invites/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowConfirm",
+      "line": 313,
+      "file": "app/recruiter/interviews/invites/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedJobId",
+      "line": 377,
+      "file": "app/recruiter/interviews/invites/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick sendInvite",
+      "line": 497,
+      "file": "app/recruiter/interviews/invites/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowConfirm",
+      "line": 559,
+      "file": "app/recruiter/interviews/invites/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick sendAllReadyInvites",
+      "line": 566,
+      "file": "app/recruiter/interviews/invites/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/interviews/page.tsx",
+      "file": "app/recruiter/interviews/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveTab",
+      "line": 44,
+      "file": "app/recruiter/interviews/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToast showToast",
+      "line": 56,
+      "file": "app/recruiter/interviews/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToast showToast",
+      "line": 58,
+      "file": "app/recruiter/interviews/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToast showToast",
+      "line": 60,
+      "file": "app/recruiter/interviews/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose closeToast",
+      "line": 67,
+      "file": "app/recruiter/interviews/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/interviews/schedule/page.tsx",
+      "file": "app/recruiter/interviews/schedule/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/interviews",
+      "line": 76,
+      "file": "app/recruiter/interviews/schedule/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/interviews",
+      "line": 85,
+      "file": "app/recruiter/interviews/schedule/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setForm",
+      "line": 105,
+      "file": "app/recruiter/interviews/schedule/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleSubmit",
+      "line": 106,
+      "file": "app/recruiter/interviews/schedule/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSaveDraft handleSaveDraft",
+      "line": 107,
+      "file": "app/recruiter/interviews/schedule/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCancel handleCancel",
+      "line": 108,
+      "file": "app/recruiter/interviews/schedule/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setToastVisible",
+      "line": 122,
+      "file": "app/recruiter/interviews/schedule/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/interviews/[applocationId]/report/page.tsx",
+      "file": "app/recruiter/interviews/[applocationId]/report/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onHire setShowHireModal",
+      "line": 141,
+      "file": "app/recruiter/interviews/[applocationId]/report/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCancel setShowHireModal",
+      "line": 152,
+      "file": "app/recruiter/interviews/[applocationId]/report/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onConfirm handleConfirmHire",
+      "line": 153,
+      "file": "app/recruiter/interviews/[applocationId]/report/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose closeToast",
+      "line": 161,
+      "file": "app/recruiter/interviews/[applocationId]/report/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/jobs/page.tsx",
+      "file": "app/recruiter/jobs/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/jobs/post",
+      "line": 203,
+      "file": "app/recruiter/jobs/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/jobs/post",
+      "line": 267,
+      "file": "app/recruiter/jobs/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSearchChange setSearch",
+      "line": 223,
+      "file": "app/recruiter/jobs/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onViewModeChange handleViewModeChange",
+      "line": 225,
+      "file": "app/recruiter/jobs/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onStatusChange setActiveStatus",
+      "line": 227,
+      "file": "app/recruiter/jobs/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSortChange setSortBy",
+      "line": 229,
+      "file": "app/recruiter/jobs/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToggleAdvanced setShowAdvanced",
+      "line": 232,
+      "file": "app/recruiter/jobs/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onJobTypeChange setJobType",
+      "line": 234,
+      "file": "app/recruiter/jobs/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onWorkModelChange setWorkModel",
+      "line": 236,
+      "file": "app/recruiter/jobs/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onDeadlineChange setDeadlineFilter",
+      "line": 238,
+      "file": "app/recruiter/jobs/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSearch",
+      "line": 286,
+      "file": "app/recruiter/jobs/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/jobs/post/page.tsx",
+      "file": "app/recruiter/jobs/post/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/jobs/[id]/edit/page.tsx",
+      "file": "app/recruiter/jobs/[id]/edit/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/jobs/[id]/page.tsx",
+      "file": "app/recruiter/jobs/[id]/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/jobs",
+      "line": 116,
+      "file": "app/recruiter/jobs/[id]/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSaveStatus",
+      "line": 177,
+      "file": "app/recruiter/jobs/[id]/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedStatus",
+      "line": 193,
+      "file": "app/recruiter/jobs/[id]/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/jobs/[id]/ranking/page.tsx",
+      "file": "app/recruiter/jobs/[id]/ranking/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onSelect setFilter",
+      "line": 179,
+      "file": "app/recruiter/jobs/[id]/ranking/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToggleShortlist setShortlistedIds",
+      "line": 184,
+      "file": "app/recruiter/jobs/[id]/ranking/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setFilter",
+      "line": 197,
+      "file": "app/recruiter/jobs/[id]/ranking/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToggleExpand setExpandedId",
+      "line": 219,
+      "file": "app/recruiter/jobs/[id]/ranking/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToggleShortlist setShortlistedIds",
+      "line": 220,
+      "file": "app/recruiter/jobs/[id]/ranking/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onReject setFilter",
+      "line": 225,
+      "file": "app/recruiter/jobs/[id]/ranking/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onNoteChange setNotesByCandidate",
+      "line": 226,
+      "file": "app/recruiter/jobs/[id]/ranking/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/layout.tsx",
+      "file": "app/recruiter/layout.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setSidebarOpen",
+      "line": 21,
+      "file": "app/recruiter/layout.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMenuClick setSidebarOpen",
+      "line": 26,
+      "file": "app/recruiter/layout.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/messages/page.tsx",
+      "file": "app/recruiter/messages/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onSearchChange setSearch",
+      "line": 96,
+      "file": "app/recruiter/messages/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenNewMessage setNewMessageOpen",
+      "line": 97,
+      "file": "app/recruiter/messages/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSelectConversation setActiveConversationId",
+      "line": 98,
+      "file": "app/recruiter/messages/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBack setMobileConversationOpen",
+      "line": 118,
+      "file": "app/recruiter/messages/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSendMessage const",
+      "line": 119,
+      "file": "app/recruiter/messages/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setNewMessageOpen",
+      "line": 167,
+      "file": "app/recruiter/messages/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSend const",
+      "line": 170,
+      "file": "app/recruiter/messages/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/page.tsx",
+      "file": "app/recruiter/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/profile/edit/page.tsx",
+      "file": "app/recruiter/profile/edit/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/company/setup",
+      "line": 123,
+      "file": "app/recruiter/profile/edit/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/profile",
+      "line": 237,
+      "file": "app/recruiter/profile/edit/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/profile",
+      "line": 254,
+      "file": "app/recruiter/profile/edit/page.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/profile",
+      "line": 310,
+      "file": "app/recruiter/profile/edit/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setCompanyData",
+      "line": 264,
+      "file": "app/recruiter/profile/edit/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onVerificationDocumentsChange setVerificationDocuments",
+      "line": 268,
+      "file": "app/recruiter/profile/edit/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setRecruiterData",
+      "line": 275,
+      "file": "app/recruiter/profile/edit/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onLogoChange setLogoFile",
+      "line": 287,
+      "file": "app/recruiter/profile/edit/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBannerChange setBannerFile",
+      "line": 288,
+      "file": "app/recruiter/profile/edit/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 310,
+      "file": "app/recruiter/profile/edit/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveTab",
+      "line": 331,
+      "file": "app/recruiter/profile/edit/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDiscard",
+      "line": 375,
+      "file": "app/recruiter/profile/edit/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSave",
+      "line": 381,
+      "file": "app/recruiter/profile/edit/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setToast",
+      "line": 422,
+      "file": "app/recruiter/profile/edit/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/profile/page.tsx",
+      "file": "app/recruiter/profile/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/ranking/page.tsx",
+      "file": "app/recruiter/ranking/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/rejected/page.tsx",
+      "file": "app/recruiter/rejected/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setClearModalOpen",
+      "line": 142,
+      "file": "app/recruiter/rejected/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSearch",
+      "line": 154,
+      "file": "app/recruiter/rejected/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setJobFilter",
+      "line": 160,
+      "file": "app/recruiter/rejected/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setDateRange",
+      "line": 170,
+      "file": "app/recruiter/rejected/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSortBy",
+      "line": 179,
+      "file": "app/recruiter/rejected/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleToggleAll",
+      "line": 196,
+      "file": "app/recruiter/rejected/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDeleteSelected",
+      "line": 206,
+      "file": "app/recruiter/rejected/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleReconsiderSelected",
+      "line": 213,
+      "file": "app/recruiter/rejected/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSelect handleSelect",
+      "line": 245,
+      "file": "app/recruiter/rejected/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onReconsider setReconsiderTarget",
+      "line": 246,
+      "file": "app/recruiter/rejected/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onViewProfile undefined",
+      "line": 247,
+      "file": "app/recruiter/rejected/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setClearModalOpen",
+      "line": 263,
+      "file": "app/recruiter/rejected/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setCandidates",
+      "line": 270,
+      "file": "app/recruiter/rejected/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setReconsiderTarget",
+      "line": 295,
+      "file": "app/recruiter/rejected/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick confirmReconsider",
+      "line": 302,
+      "file": "app/recruiter/rejected/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/settings/page.tsx",
+      "file": "app/recruiter/settings/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setActiveTab",
+      "line": 66,
+      "file": "app/recruiter/settings/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setActiveTab",
+      "line": 88,
+      "file": "app/recruiter/settings/page.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "settings-section-select",
+      "line": 64,
+      "file": "app/recruiter/settings/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "app/recruiter/shortlisted/page.tsx",
+      "file": "app/recruiter/shortlisted/page.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/interviews/invites",
+      "line": 326,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleBack",
+      "line": 110,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSelectedJobId",
+      "line": 143,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSortBy",
+      "line": 191,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowRejectedPanel",
+      "line": 206,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowRejectedPanel",
+      "line": 258,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRemove setRemoveConfirmId",
+      "line": 270,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setShowRejectedPanel",
+      "line": 288,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onTopNChange setTopNValue",
+      "line": 289,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onApplyTopN handleTopNShortlist",
+      "line": 290,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToggleSelect toggleSelectRejected",
+      "line": 291,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBulkShortlist handleBulkShortlist",
+      "line": 292,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClearSelection clearSelectedRejected",
+      "line": 293,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onManualShortlist handleManualShortlist",
+      "line": 294,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSearchChange setRejectedSearch",
+      "line": 295,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onConfirm handleRemoveFromShortlist",
+      "line": 307,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCancel setRemoveConfirmId",
+      "line": 308,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onConfirm handleFinalize",
+      "line": 315,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCancel setShowFinalizeModal",
+      "line": 316,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSaveDraft handleSaveDraft",
+      "line": 323,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFinalize setShowFinalizeModal",
+      "line": 324,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onScheduleInterviews router.push",
+      "line": 325,
+      "file": "app/recruiter/shortlisted/page.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/analytics/AIScreeningPerf.tsx",
+      "file": "components/recruiter/analytics/AIScreeningPerf.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/analytics/ApplicationVolumeChart.tsx",
+      "file": "components/recruiter/analytics/ApplicationVolumeChart.tsx",
+      "line": 1
+    },
+    {
+      "kind": "id",
+      "value": "applicantFill",
+      "line": 46,
+      "file": "components/recruiter/analytics/ApplicationVolumeChart.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/analytics/HiringFunnelDetailed.tsx",
+      "file": "components/recruiter/analytics/HiringFunnelDetailed.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/analytics/JobPerformanceTable.tsx",
+      "file": "components/recruiter/analytics/JobPerformanceTable.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick requestSort",
+      "line": 139,
+      "file": "components/recruiter/analytics/JobPerformanceTable.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/analytics/KPICards.tsx",
+      "file": "components/recruiter/analytics/KPICards.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/analytics/PerJobChart.tsx",
+      "file": "components/recruiter/analytics/PerJobChart.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/analytics/SkillsPool.tsx",
+      "file": "components/recruiter/analytics/SkillsPool.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/applicants/ApplicantFilters.tsx",
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onSearchChange",
+      "line": 128,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFocus setSearchFocused",
+      "line": 129,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur setSearchFocused",
+      "line": 130,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSearchChange",
+      "line": 139,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onViewModeChange",
+      "line": 153,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onViewModeChange",
+      "line": 165,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onSortChange",
+      "line": 181,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onToggleAdvanced",
+      "line": 197,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onStatusChange",
+      "line": 227,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClearAllFilters",
+      "line": 248,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onMinMatchScoreChange",
+      "line": 278,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onToggleSkill",
+      "line": 303,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onExpRangeChange",
+      "line": 329,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onExpRangeChange",
+      "line": 348,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onEducationChange",
+      "line": 372,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onLocationChange",
+      "line": 391,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onMinMatchScoreChange",
+      "line": 403,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onToggleAdvanced",
+      "line": 415,
+      "file": "components/recruiter/applicants/ApplicantFilters.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/applicants/ApplicantTable.tsx",
+      "file": "components/recruiter/applicants/ApplicantTable.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSortChange",
+      "line": 89,
+      "file": "components/recruiter/applicants/ApplicantTable.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSortChange",
+      "line": 107,
+      "file": "components/recruiter/applicants/ApplicantTable.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSortChange",
+      "line": 122,
+      "file": "components/recruiter/applicants/ApplicantTable.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onPageChange",
+      "line": 220,
+      "file": "components/recruiter/applicants/ApplicantTable.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onPageChange",
+      "line": 245,
+      "file": "components/recruiter/applicants/ApplicantTable.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onPageChange",
+      "line": 258,
+      "file": "components/recruiter/applicants/ApplicantTable.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/applicants/CandidateCard.tsx",
+      "file": "components/recruiter/applicants/CandidateCard.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onToggleBookmark",
+      "line": 119,
+      "file": "components/recruiter/applicants/CandidateCard.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onToggleShortlist",
+      "line": 185,
+      "file": "components/recruiter/applicants/CandidateCard.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onUndoReject",
+      "line": 202,
+      "file": "components/recruiter/applicants/CandidateCard.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onReject",
+      "line": 210,
+      "file": "components/recruiter/applicants/CandidateCard.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMenuOpen",
+      "line": 224,
+      "file": "components/recruiter/applicants/CandidateCard.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/applicants/details/AIFitAnalysis.tsx",
+      "file": "components/recruiter/applicants/details/AIFitAnalysis.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/applicants/details/ApplicationDetailPage.tsx",
+      "file": "components/recruiter/applicants/details/ApplicationDetailPage.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/applicants",
+      "line": 303,
+      "file": "components/recruiter/applicants/details/ApplicationDetailPage.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/applicants",
+      "line": 329,
+      "file": "components/recruiter/applicants/details/ApplicationDetailPage.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/applicants/details/BottomActionBar.tsx",
+      "file": "components/recruiter/applicants/details/BottomActionBar.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onPrev",
+      "line": 22,
+      "file": "components/recruiter/applicants/details/BottomActionBar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onNext",
+      "line": 30,
+      "file": "components/recruiter/applicants/details/BottomActionBar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onShortlist",
+      "line": 39,
+      "file": "components/recruiter/applicants/details/BottomActionBar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onReject",
+      "line": 54,
+      "file": "components/recruiter/applicants/details/BottomActionBar.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/applicants/details/CandidateDetailsPage.tsx",
+      "file": "components/recruiter/applicants/details/CandidateDetailsPage.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/applicants",
+      "line": 97,
+      "file": "components/recruiter/applicants/details/CandidateDetailsPage.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/applicants",
+      "line": 150,
+      "file": "components/recruiter/applicants/details/CandidateDetailsPage.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPrev handlePrev",
+      "line": 320,
+      "file": "components/recruiter/applicants/details/CandidateDetailsPage.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onNext handleNext",
+      "line": 321,
+      "file": "components/recruiter/applicants/details/CandidateDetailsPage.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onShortlist handleShortlist",
+      "line": 322,
+      "file": "components/recruiter/applicants/details/CandidateDetailsPage.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onReject handleReject",
+      "line": 323,
+      "file": "components/recruiter/applicants/details/CandidateDetailsPage.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/applicants/details/CandidateHero.tsx",
+      "file": "components/recruiter/applicants/details/CandidateHero.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/applicants/details/RecruiterNotes.tsx",
+      "file": "components/recruiter/applicants/details/RecruiterNotes.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setDraft",
+      "line": 51,
+      "file": "components/recruiter/applicants/details/RecruiterNotes.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSave",
+      "line": 60,
+      "file": "components/recruiter/applicants/details/RecruiterNotes.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/applicants/details/ResumeSection.tsx",
+      "file": "components/recruiter/applicants/details/ResumeSection.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/applicants/helpers.ts",
+      "file": "components/recruiter/applicants/helpers.ts",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/applicants/RecruiterApplicantsHeader.tsx",
+      "file": "components/recruiter/applicants/RecruiterApplicantsHeader.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick event.preventDefault",
+      "line": 41,
+      "file": "components/recruiter/applicants/RecruiterApplicantsHeader.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onJobChange",
+      "line": 60,
+      "file": "components/recruiter/applicants/RecruiterApplicantsHeader.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/applicants/RecruiterApplicantsPage.tsx",
+      "file": "components/recruiter/applicants/RecruiterApplicantsPage.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onJobChange handleJobChange",
+      "line": 319,
+      "file": "components/recruiter/applicants/RecruiterApplicantsPage.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onReload setReloadKey",
+      "line": 326,
+      "file": "components/recruiter/applicants/RecruiterApplicantsPage.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onRetryFailed handleRetryFailed",
+      "line": 330,
+      "file": "components/recruiter/applicants/RecruiterApplicantsPage.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSearchChange setSearch",
+      "line": 334,
+      "file": "components/recruiter/applicants/RecruiterApplicantsPage.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onStatusChange setActiveStatus",
+      "line": 339,
+      "file": "components/recruiter/applicants/RecruiterApplicantsPage.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSortByChange setSortBy",
+      "line": 344,
+      "file": "components/recruiter/applicants/RecruiterApplicantsPage.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSortOrderChange setSortOrder",
+      "line": 351,
+      "file": "components/recruiter/applicants/RecruiterApplicantsPage.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPageChange setPage",
+      "line": 356,
+      "file": "components/recruiter/applicants/RecruiterApplicantsPage.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/applicants/RecruiterApplicantsWorkspace.tsx",
+      "file": "components/recruiter/applicants/RecruiterApplicantsWorkspace.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onRetryFailed",
+      "line": 149,
+      "file": "components/recruiter/applicants/RecruiterApplicantsWorkspace.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onSearchChange",
+      "line": 208,
+      "file": "components/recruiter/applicants/RecruiterApplicantsWorkspace.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onStatusChange",
+      "line": 218,
+      "file": "components/recruiter/applicants/RecruiterApplicantsWorkspace.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onSortByChange",
+      "line": 236,
+      "file": "components/recruiter/applicants/RecruiterApplicantsWorkspace.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSortOrderChange",
+      "line": 248,
+      "file": "components/recruiter/applicants/RecruiterApplicantsWorkspace.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onReload",
+      "line": 284,
+      "file": "components/recruiter/applicants/RecruiterApplicantsWorkspace.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPageChange onPageChange",
+      "line": 303,
+      "file": "components/recruiter/applicants/RecruiterApplicantsWorkspace.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSortChange onSortByChange",
+      "line": 306,
+      "file": "components/recruiter/applicants/RecruiterApplicantsWorkspace.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/CompanyGuard.tsx",
+      "file": "components/recruiter/CompanyGuard.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 115,
+      "file": "components/recruiter/CompanyGuard.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/dashboard/ActiveJobsOverview.tsx",
+      "file": "components/recruiter/dashboard/ActiveJobsOverview.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/jobs",
+      "line": 21,
+      "file": "components/recruiter/dashboard/ActiveJobsOverview.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/jobs/post",
+      "line": 98,
+      "file": "components/recruiter/dashboard/ActiveJobsOverview.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 21,
+      "file": "components/recruiter/dashboard/ActiveJobsOverview.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick reload",
+      "line": 42,
+      "file": "components/recruiter/dashboard/ActiveJobsOverview.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 77,
+      "file": "components/recruiter/dashboard/ActiveJobsOverview.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 83,
+      "file": "components/recruiter/dashboard/ActiveJobsOverview.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 98,
+      "file": "components/recruiter/dashboard/ActiveJobsOverview.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/dashboard/BottomRow.tsx",
+      "file": "components/recruiter/dashboard/BottomRow.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick window.open",
+      "line": 175,
+      "file": "components/recruiter/dashboard/BottomRow.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/dashboard/HiringFunnel.tsx",
+      "file": "components/recruiter/dashboard/HiringFunnel.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/dashboard/RecentApplications.tsx",
+      "file": "components/recruiter/dashboard/RecentApplications.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/applicants",
+      "line": 71,
+      "file": "components/recruiter/dashboard/RecentApplications.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick reload",
+      "line": 92,
+      "file": "components/recruiter/dashboard/RecentApplications.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/dashboard/RecruiterDashboardData.tsx",
+      "file": "components/recruiter/dashboard/RecruiterDashboardData.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/dashboard/StatsRow.tsx",
+      "file": "components/recruiter/dashboard/StatsRow.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick reload",
+      "line": 57,
+      "file": "components/recruiter/dashboard/StatsRow.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/dashboard/WelcomeBanner.tsx",
+      "file": "components/recruiter/dashboard/WelcomeBanner.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/jobs/post",
+      "line": 83,
+      "file": "components/recruiter/dashboard/WelcomeBanner.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/applicants",
+      "line": 90,
+      "file": "components/recruiter/dashboard/WelcomeBanner.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 83,
+      "file": "components/recruiter/dashboard/WelcomeBanner.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 90,
+      "file": "components/recruiter/dashboard/WelcomeBanner.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/ActiveCompletedTab.tsx",
+      "file": "components/recruiter/interviews/ActiveCompletedTab.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFilter",
+      "line": 278,
+      "file": "components/recruiter/interviews/ActiveCompletedTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick load",
+      "line": 283,
+      "file": "components/recruiter/interviews/ActiveCompletedTab.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/CancelModal.tsx",
+      "file": "components/recruiter/interviews/CancelModal.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 25,
+      "file": "components/recruiter/interviews/CancelModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setReason",
+      "line": 36,
+      "file": "components/recruiter/interviews/CancelModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setNotifyCandidate",
+      "line": 46,
+      "file": "components/recruiter/interviews/CancelModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onConfirm",
+      "line": 67,
+      "file": "components/recruiter/interviews/CancelModal.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/ExpiredLinkRequestsPanel.tsx",
+      "file": "components/recruiter/interviews/ExpiredLinkRequestsPanel.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onApprove onApprove",
+      "line": 75,
+      "file": "components/recruiter/interviews/ExpiredLinkRequestsPanel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onReject onReject",
+      "line": 76,
+      "file": "components/recruiter/interviews/ExpiredLinkRequestsPanel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setNote",
+      "line": 158,
+      "file": "components/recruiter/interviews/ExpiredLinkRequestsPanel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onApprove",
+      "line": 176,
+      "file": "components/recruiter/interviews/ExpiredLinkRequestsPanel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onReject",
+      "line": 185,
+      "file": "components/recruiter/interviews/ExpiredLinkRequestsPanel.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/ExtensionRequestTab.tsx",
+      "file": "components/recruiter/interviews/ExtensionRequestTab.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpen",
+      "line": 46,
+      "file": "components/recruiter/interviews/ExtensionRequestTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 74,
+      "file": "components/recruiter/interviews/ExtensionRequestTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick event.stopPropagation",
+      "line": 78,
+      "file": "components/recruiter/interviews/ExtensionRequestTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 91,
+      "file": "components/recruiter/interviews/ExtensionRequestTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleFilterChange",
+      "line": 197,
+      "file": "components/recruiter/interviews/ExtensionRequestTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpen setReasonRequest",
+      "line": 234,
+      "file": "components/recruiter/interviews/ExtensionRequestTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick decide",
+      "line": 242,
+      "file": "components/recruiter/interviews/ExtensionRequestTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick decide",
+      "line": 256,
+      "file": "components/recruiter/interviews/ExtensionRequestTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose setReasonRequest",
+      "line": 286,
+      "file": "components/recruiter/interviews/ExtensionRequestTab.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/HireConfirmModal.tsx",
+      "file": "components/recruiter/interviews/HireConfirmModal.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCancel",
+      "line": 40,
+      "file": "components/recruiter/interviews/HireConfirmModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick event.stopPropagation",
+      "line": 49,
+      "file": "components/recruiter/interviews/HireConfirmModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCancel",
+      "line": 65,
+      "file": "components/recruiter/interviews/HireConfirmModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSendEmail",
+      "line": 86,
+      "file": "components/recruiter/interviews/HireConfirmModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCancel",
+      "line": 104,
+      "file": "components/recruiter/interviews/HireConfirmModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onConfirm",
+      "line": 112,
+      "file": "components/recruiter/interviews/HireConfirmModal.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "hire-confirm-title",
+      "line": 57,
+      "file": "components/recruiter/interviews/HireConfirmModal.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/InterviewCard.tsx",
+      "file": "components/recruiter/interviews/InterviewCard.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onViewFeedback",
+      "line": 204,
+      "file": "components/recruiter/interviews/InterviewCard.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMenuOpen",
+      "line": 237,
+      "file": "components/recruiter/interviews/InterviewCard.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMenuOpen",
+      "line": 247,
+      "file": "components/recruiter/interviews/InterviewCard.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMenuOpen",
+      "line": 258,
+      "file": "components/recruiter/interviews/InterviewCard.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMenuOpen",
+      "line": 268,
+      "file": "components/recruiter/interviews/InterviewCard.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMenuOpen",
+      "line": 279,
+      "file": "components/recruiter/interviews/InterviewCard.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/InterviewFeedbackPanel.tsx",
+      "file": "components/recruiter/interviews/InterviewFeedbackPanel.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setFeedback",
+      "line": 209,
+      "file": "components/recruiter/interviews/InterviewFeedbackPanel.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/PendingInterviewsTab.tsx",
+      "file": "components/recruiter/interviews/PendingInterviewsTab.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSend",
+      "line": 87,
+      "file": "components/recruiter/interviews/PendingInterviewsTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFilter",
+      "line": 195,
+      "file": "components/recruiter/interviews/PendingInterviewsTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onToast",
+      "line": 201,
+      "file": "components/recruiter/interviews/PendingInterviewsTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSend handleSend",
+      "line": 240,
+      "file": "components/recruiter/interviews/PendingInterviewsTab.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/report/InterviewReportView.tsx",
+      "file": "components/recruiter/interviews/report/InterviewReportView.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/interviews",
+      "line": 49,
+      "file": "components/recruiter/interviews/report/InterviewReportView.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/hired",
+      "line": 225,
+      "file": "components/recruiter/interviews/report/InterviewReportView.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onHire",
+      "line": 234,
+      "file": "components/recruiter/interviews/report/InterviewReportView.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/report/QuestionAnswerCard.tsx",
+      "file": "components/recruiter/interviews/report/QuestionAnswerCard.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/report/reportUtils.tsx",
+      "file": "components/recruiter/interviews/report/reportUtils.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/report/ScoreRing.tsx",
+      "file": "components/recruiter/interviews/report/ScoreRing.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/RescheduleModal.tsx",
+      "file": "components/recruiter/interviews/RescheduleModal.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 36,
+      "file": "components/recruiter/interviews/RescheduleModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setReason",
+      "line": 46,
+      "file": "components/recruiter/interviews/RescheduleModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setDate",
+      "line": 64,
+      "file": "components/recruiter/interviews/RescheduleModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setHour",
+      "line": 73,
+      "file": "components/recruiter/interviews/RescheduleModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setMinute",
+      "line": 85,
+      "file": "components/recruiter/interviews/RescheduleModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setNotifyCandidate",
+      "line": 103,
+      "file": "components/recruiter/interviews/RescheduleModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onConfirm",
+      "line": 117,
+      "file": "components/recruiter/interviews/RescheduleModal.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/schedule/CandidateSelector.tsx",
+      "file": "components/recruiter/interviews/schedule/CandidateSelector.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onFocus setShowResults",
+      "line": 58,
+      "file": "components/recruiter/interviews/schedule/CandidateSelector.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setQuery",
+      "line": 59,
+      "file": "components/recruiter/interviews/schedule/CandidateSelector.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSelect",
+      "line": 69,
+      "file": "components/recruiter/interviews/schedule/CandidateSelector.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClear",
+      "line": 124,
+      "file": "components/recruiter/interviews/schedule/CandidateSelector.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/schedule/NotificationPreview.tsx",
+      "file": "components/recruiter/interviews/schedule/NotificationPreview.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/schedule/ScheduleForm.tsx",
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onSelect onChange",
+      "line": 156,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClear onChange",
+      "line": 157,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 172,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onChange",
+      "line": 191,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 217,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 232,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 248,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 269,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 290,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setInterviewerName",
+      "line": 312,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setInterviewerEmail",
+      "line": 319,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick addInterviewer",
+      "line": 325,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onChange",
+      "line": 336,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 364,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 388,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 404,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onChange",
+      "line": 418,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSubmit",
+      "line": 448,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSaveDraft",
+      "line": 457,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCancel",
+      "line": 464,
+      "file": "components/recruiter/interviews/schedule/ScheduleForm.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/interviews/shared/TablePieces.tsx",
+      "file": "components/recruiter/interviews/shared/TablePieces.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 68,
+      "file": "components/recruiter/interviews/shared/TablePieces.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/jobs/details/ApplicantPipeline.tsx",
+      "file": "components/recruiter/jobs/details/ApplicantPipeline.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onStageChange",
+      "line": 29,
+      "file": "components/recruiter/jobs/details/ApplicantPipeline.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onStageChange",
+      "line": 44,
+      "file": "components/recruiter/jobs/details/ApplicantPipeline.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/jobs/details/JobActions.tsx",
+      "file": "components/recruiter/jobs/details/JobActions.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onTogglePause",
+      "line": 23,
+      "file": "components/recruiter/jobs/details/JobActions.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/jobs/details/MatchAnalytics.tsx",
+      "file": "components/recruiter/jobs/details/MatchAnalytics.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/jobs/details/QuickStats.tsx",
+      "file": "components/recruiter/jobs/details/QuickStats.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/jobs/JobFilters.tsx",
+      "file": "components/recruiter/jobs/JobFilters.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onSearchChange",
+      "line": 125,
+      "file": "components/recruiter/jobs/JobFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onFocus setSearchFocused",
+      "line": 126,
+      "file": "components/recruiter/jobs/JobFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur setSearchFocused",
+      "line": 127,
+      "file": "components/recruiter/jobs/JobFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSearchChange",
+      "line": 136,
+      "file": "components/recruiter/jobs/JobFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onViewModeChange",
+      "line": 150,
+      "file": "components/recruiter/jobs/JobFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onViewModeChange",
+      "line": 162,
+      "file": "components/recruiter/jobs/JobFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onSortChange",
+      "line": 178,
+      "file": "components/recruiter/jobs/JobFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onToggleAdvanced",
+      "line": 190,
+      "file": "components/recruiter/jobs/JobFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onStatusChange",
+      "line": 220,
+      "file": "components/recruiter/jobs/JobFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClearAllFilters",
+      "line": 246,
+      "file": "components/recruiter/jobs/JobFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onJobTypeChange",
+      "line": 268,
+      "file": "components/recruiter/jobs/JobFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onWorkModelChange",
+      "line": 287,
+      "file": "components/recruiter/jobs/JobFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onDeadlineChange",
+      "line": 306,
+      "file": "components/recruiter/jobs/JobFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onJobTypeChange",
+      "line": 321,
+      "file": "components/recruiter/jobs/JobFilters.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onToggleAdvanced",
+      "line": 331,
+      "file": "components/recruiter/jobs/JobFilters.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/jobs/JobPostCard.tsx",
+      "file": "components/recruiter/jobs/JobPostCard.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/jobs/JobsCardList.tsx",
+      "file": "components/recruiter/jobs/JobsCardList.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/jobs/JobsTable.tsx",
+      "file": "components/recruiter/jobs/JobsTable.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/jobs/management/JobForm.tsx",
+      "file": "components/recruiter/jobs/management/JobForm.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/company-setup",
+      "line": 237,
+      "file": "components/recruiter/jobs/management/JobForm.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/login",
+      "line": 241,
+      "file": "components/recruiter/jobs/management/JobForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateField",
+      "line": 386,
+      "file": "components/recruiter/jobs/management/JobForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateField",
+      "line": 388,
+      "file": "components/recruiter/jobs/management/JobForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateField",
+      "line": 390,
+      "file": "components/recruiter/jobs/management/JobForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onEditStep setCurrentStep",
+      "line": 394,
+      "file": "components/recruiter/jobs/management/JobForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onPublish submitJob",
+      "line": 395,
+      "file": "components/recruiter/jobs/management/JobForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSaveDraft submitJob",
+      "line": 396,
+      "file": "components/recruiter/jobs/management/JobForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick submitJob",
+      "line": 438,
+      "file": "components/recruiter/jobs/management/JobForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setCurrentStep",
+      "line": 449,
+      "file": "components/recruiter/jobs/management/JobForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setCurrentStep",
+      "line": 461,
+      "file": "components/recruiter/jobs/management/JobForm.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/jobs/management/LivePreviewCard.tsx",
+      "file": "components/recruiter/jobs/management/LivePreviewCard.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/jobs/management/Step1BasicInfo.tsx",
+      "file": "components/recruiter/jobs/management/Step1BasicInfo.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 99,
+      "file": "components/recruiter/jobs/management/Step1BasicInfo.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur touch",
+      "line": 100,
+      "file": "components/recruiter/jobs/management/Step1BasicInfo.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onValueChange onChange",
+      "line": 113,
+      "file": "components/recruiter/jobs/management/Step1BasicInfo.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 141,
+      "file": "components/recruiter/jobs/management/Step1BasicInfo.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur touch",
+      "line": 142,
+      "file": "components/recruiter/jobs/management/Step1BasicInfo.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onValueChange onChange",
+      "line": 159,
+      "file": "components/recruiter/jobs/management/Step1BasicInfo.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onValueChange onChange",
+      "line": 185,
+      "file": "components/recruiter/jobs/management/Step1BasicInfo.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 216,
+      "file": "components/recruiter/jobs/management/Step1BasicInfo.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur touch",
+      "line": 217,
+      "file": "components/recruiter/jobs/management/Step1BasicInfo.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "title",
+      "line": 97,
+      "file": "components/recruiter/jobs/management/Step1BasicInfo.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "department",
+      "line": 119,
+      "file": "components/recruiter/jobs/management/Step1BasicInfo.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "location",
+      "line": 139,
+      "file": "components/recruiter/jobs/management/Step1BasicInfo.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "jobType",
+      "line": 165,
+      "file": "components/recruiter/jobs/management/Step1BasicInfo.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "workModel",
+      "line": 191,
+      "file": "components/recruiter/jobs/management/Step1BasicInfo.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "deadline",
+      "line": 213,
+      "file": "components/recruiter/jobs/management/Step1BasicInfo.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/jobs/management/Step2Requirements.tsx",
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 424,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur touch",
+      "line": 425,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 439,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur touch",
+      "line": 440,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onValueChange onChange",
+      "line": 451,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onValueChange onChange",
+      "line": 470,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onChange",
+      "line": 505,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onValueChange onChange",
+      "line": 527,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsLibraryOpen",
+      "line": 561,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onValueChange setSelectedCategory",
+      "line": 574,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onValueChange addSelectedSkill",
+      "line": 599,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onValueChange updateSelectedSkill",
+      "line": 680,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange updateSelectedSkill",
+      "line": 705,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick removeSelectedSkill",
+      "line": 720,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 745,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBlur touch",
+      "line": 749,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onOpenChange setIsLibraryOpen",
+      "line": 767,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setIsAddFormOpen",
+      "line": 802,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setLibrarySkillName",
+      "line": 822,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown createLibrarySkill",
+      "line": 823,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setLibrarySkillCategory",
+      "line": 837,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown createLibrarySkill",
+      "line": 840,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick createLibrarySkill",
+      "line": 852,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setDialogSkillSearch",
+      "line": 892,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick refreshSkillLibrary",
+      "line": 899,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setLibraryFilterCategory",
+      "line": 914,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setLibraryFilterCategory",
+      "line": 933,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setEditingDrafts",
+      "line": 994,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setEditingDrafts",
+      "line": 1009,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick saveLibrarySkill",
+      "line": 1025,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick cancelEdit",
+      "line": 1035,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setEditingSkillId",
+      "line": 1051,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick deleteLibrarySkill",
+      "line": 1068,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "salaryMin",
+      "line": 420,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "salaryMax",
+      "line": 435,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "currency",
+      "line": 453,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "salaryPer",
+      "line": 475,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "skillCategory",
+      "line": 580,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "skillName",
+      "line": 607,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "newSkillName",
+      "line": 820,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "newSkillCategory",
+      "line": 835,
+      "file": "components/recruiter/jobs/management/Step2Requirements.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/jobs/management/Step3AISettings.tsx",
+      "file": "components/recruiter/jobs/management/Step3AISettings.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onToggle",
+      "line": 28,
+      "file": "components/recruiter/jobs/management/Step3AISettings.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange const",
+      "line": 78,
+      "file": "components/recruiter/jobs/management/Step3AISettings.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToggle onToggle",
+      "line": 146,
+      "file": "components/recruiter/jobs/management/Step3AISettings.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToggle onChange",
+      "line": 203,
+      "file": "components/recruiter/jobs/management/Step3AISettings.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 213,
+      "file": "components/recruiter/jobs/management/Step3AISettings.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToggle onChange",
+      "line": 222,
+      "file": "components/recruiter/jobs/management/Step3AISettings.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 233,
+      "file": "components/recruiter/jobs/management/Step3AISettings.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onToggle onChange",
+      "line": 242,
+      "file": "components/recruiter/jobs/management/Step3AISettings.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 252,
+      "file": "components/recruiter/jobs/management/Step3AISettings.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "minimumMatchScore",
+      "line": 206,
+      "file": "components/recruiter/jobs/management/Step3AISettings.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "shortlistLimit",
+      "line": 227,
+      "file": "components/recruiter/jobs/management/Step3AISettings.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "interviewLimit",
+      "line": 246,
+      "file": "components/recruiter/jobs/management/Step3AISettings.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/jobs/management/Step4Review.tsx",
+      "file": "components/recruiter/jobs/management/Step4Review.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/jobs/preview",
+      "line": 266,
+      "file": "components/recruiter/jobs/management/Step4Review.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onEditStep",
+      "line": 59,
+      "file": "components/recruiter/jobs/management/Step4Review.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onEditStep",
+      "line": 98,
+      "file": "components/recruiter/jobs/management/Step4Review.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onEditStep",
+      "line": 180,
+      "file": "components/recruiter/jobs/management/Step4Review.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowPublishConfirm",
+      "line": 229,
+      "file": "components/recruiter/jobs/management/Step4Review.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSaveDraft",
+      "line": 252,
+      "file": "components/recruiter/jobs/management/Step4Review.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowPublishConfirm",
+      "line": 277,
+      "file": "components/recruiter/jobs/management/Step4Review.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 281,
+      "file": "components/recruiter/jobs/management/Step4Review.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowPublishConfirm",
+      "line": 294,
+      "file": "components/recruiter/jobs/management/Step4Review.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowPublishConfirm",
+      "line": 308,
+      "file": "components/recruiter/jobs/management/Step4Review.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleConfirmPublish",
+      "line": 315,
+      "file": "components/recruiter/jobs/management/Step4Review.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/jobs/management/StepIndicator.tsx",
+      "file": "components/recruiter/jobs/management/StepIndicator.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/layout/RecruiterSidebar.tsx",
+      "file": "components/recruiter/layout/RecruiterSidebar.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/dashboard",
+      "line": 136,
+      "file": "components/recruiter/layout/RecruiterSidebar.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/login",
+      "line": 113,
+      "file": "components/recruiter/layout/RecruiterSidebar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 122,
+      "file": "components/recruiter/layout/RecruiterSidebar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 182,
+      "file": "components/recruiter/layout/RecruiterSidebar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSignOut",
+      "line": 229,
+      "file": "components/recruiter/layout/RecruiterSidebar.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/layout/RecruiterTopNav.tsx",
+      "file": "components/recruiter/layout/RecruiterTopNav.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/profile",
+      "line": 232,
+      "file": "components/recruiter/layout/RecruiterTopNav.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/company-setup",
+      "line": 243,
+      "file": "components/recruiter/layout/RecruiterTopNav.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/settings",
+      "line": 257,
+      "file": "components/recruiter/layout/RecruiterTopNav.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/login",
+      "line": 77,
+      "file": "components/recruiter/layout/RecruiterTopNav.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onMenuClick",
+      "line": 89,
+      "file": "components/recruiter/layout/RecruiterTopNav.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowNotifications",
+      "line": 105,
+      "file": "components/recruiter/layout/RecruiterTopNav.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowNotifications",
+      "line": 118,
+      "file": "components/recruiter/layout/RecruiterTopNav.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowProfileDropdown",
+      "line": 140,
+      "file": "components/recruiter/layout/RecruiterTopNav.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onError setLogoErrorSrc",
+      "line": 156,
+      "file": "components/recruiter/layout/RecruiterTopNav.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowProfileDropdown",
+      "line": 206,
+      "file": "components/recruiter/layout/RecruiterTopNav.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowProfileDropdown",
+      "line": 234,
+      "file": "components/recruiter/layout/RecruiterTopNav.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowProfileDropdown",
+      "line": 245,
+      "file": "components/recruiter/layout/RecruiterTopNav.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowProfileDropdown",
+      "line": 259,
+      "file": "components/recruiter/layout/RecruiterTopNav.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSignOut",
+      "line": 268,
+      "file": "components/recruiter/layout/RecruiterTopNav.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/messages/ConversationList.tsx",
+      "file": "components/recruiter/messages/ConversationList.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onOpenNewMessage",
+      "line": 39,
+      "file": "components/recruiter/messages/ConversationList.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onSearchChange",
+      "line": 51,
+      "file": "components/recruiter/messages/ConversationList.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSelectConversation",
+      "line": 67,
+      "file": "components/recruiter/messages/ConversationList.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/messages/ConversationView.tsx",
+      "file": "components/recruiter/messages/ConversationView.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onBack",
+      "line": 43,
+      "file": "components/recruiter/messages/ConversationView.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSendMessage onSendMessage",
+      "line": 120,
+      "file": "components/recruiter/messages/ConversationView.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onAttach null",
+      "line": 120,
+      "file": "components/recruiter/messages/ConversationView.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/messages/MessageInput.tsx",
+      "file": "components/recruiter/messages/MessageInput.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setMessage",
+      "line": 34,
+      "file": "components/recruiter/messages/MessageInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setMessage",
+      "line": 45,
+      "file": "components/recruiter/messages/MessageInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown event.preventDefault",
+      "line": 46,
+      "file": "components/recruiter/messages/MessageInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onAttach",
+      "line": 60,
+      "file": "components/recruiter/messages/MessageInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick fileInputRef.current.click",
+      "line": 65,
+      "file": "components/recruiter/messages/MessageInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSend",
+      "line": 74,
+      "file": "components/recruiter/messages/MessageInput.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/messages/NewMessageModal.tsx",
+      "file": "components/recruiter/messages/NewMessageModal.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 44,
+      "file": "components/recruiter/messages/NewMessageModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setCandidateQuery",
+      "line": 57,
+      "file": "components/recruiter/messages/NewMessageModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setCandidateId",
+      "line": 63,
+      "file": "components/recruiter/messages/NewMessageModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSubject",
+      "line": 78,
+      "file": "components/recruiter/messages/NewMessageModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setMessage",
+      "line": 87,
+      "file": "components/recruiter/messages/NewMessageModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 98,
+      "file": "components/recruiter/messages/NewMessageModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSend",
+      "line": 105,
+      "file": "components/recruiter/messages/NewMessageModal.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/profile/edit/BrandingTab.tsx",
+      "file": "components/recruiter/profile/edit/BrandingTab.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick logoInputRef.current.click",
+      "line": 69,
+      "file": "components/recruiter/profile/edit/BrandingTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleLogoChange",
+      "line": 77,
+      "file": "components/recruiter/profile/edit/BrandingTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 94,
+      "file": "components/recruiter/profile/edit/BrandingTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onBannerChange",
+      "line": 154,
+      "file": "components/recruiter/profile/edit/BrandingTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick bannerInputRef.current.click",
+      "line": 175,
+      "file": "components/recruiter/profile/edit/BrandingTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleBannerChange",
+      "line": 183,
+      "file": "components/recruiter/profile/edit/BrandingTab.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/profile/edit/CompanyInfoTab.tsx",
+      "file": "components/recruiter/profile/edit/CompanyInfoTab.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 104,
+      "file": "components/recruiter/profile/edit/CompanyInfoTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 117,
+      "file": "components/recruiter/profile/edit/CompanyInfoTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 137,
+      "file": "components/recruiter/profile/edit/CompanyInfoTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange const",
+      "line": 160,
+      "file": "components/recruiter/profile/edit/CompanyInfoTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onChange",
+      "line": 184,
+      "file": "components/recruiter/profile/edit/CompanyInfoTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 205,
+      "file": "components/recruiter/profile/edit/CompanyInfoTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 220,
+      "file": "components/recruiter/profile/edit/CompanyInfoTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 232,
+      "file": "components/recruiter/profile/edit/CompanyInfoTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 246,
+      "file": "components/recruiter/profile/edit/CompanyInfoTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick removeDoc",
+      "line": 287,
+      "file": "components/recruiter/profile/edit/CompanyInfoTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick docsInputRef.current.click",
+      "line": 300,
+      "file": "components/recruiter/profile/edit/CompanyInfoTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleDocsChange",
+      "line": 309,
+      "file": "components/recruiter/profile/edit/CompanyInfoTab.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/profile/edit/RecruiterTab.tsx",
+      "file": "components/recruiter/profile/edit/RecruiterTab.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 115,
+      "file": "components/recruiter/profile/edit/RecruiterTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 128,
+      "file": "components/recruiter/profile/edit/RecruiterTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 165,
+      "file": "components/recruiter/profile/edit/RecruiterTab.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/profile/edit/SocialLinksTab.tsx",
+      "file": "components/recruiter/profile/edit/SocialLinksTab.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSocialLinks",
+      "line": 149,
+      "file": "components/recruiter/profile/edit/SocialLinksTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleVerify",
+      "line": 171,
+      "file": "components/recruiter/profile/edit/SocialLinksTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowAddCustom",
+      "line": 194,
+      "file": "components/recruiter/profile/edit/SocialLinksTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDeleteCustomLink",
+      "line": 218,
+      "file": "components/recruiter/profile/edit/SocialLinksTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setNewCustomLabel",
+      "line": 244,
+      "file": "components/recruiter/profile/edit/SocialLinksTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setNewCustomUrl",
+      "line": 257,
+      "file": "components/recruiter/profile/edit/SocialLinksTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleAddCustomLink",
+      "line": 265,
+      "file": "components/recruiter/profile/edit/SocialLinksTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowAddCustom",
+      "line": 272,
+      "file": "components/recruiter/profile/edit/SocialLinksTab.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/profile/view/AboutSection.tsx",
+      "file": "components/recruiter/profile/view/AboutSection.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/profile/edit",
+      "line": 64,
+      "file": "components/recruiter/profile/view/AboutSection.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/profile/edit",
+      "line": 73,
+      "file": "components/recruiter/profile/view/AboutSection.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/profile/edit",
+      "line": 102,
+      "file": "components/recruiter/profile/view/AboutSection.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 64,
+      "file": "components/recruiter/profile/view/AboutSection.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 73,
+      "file": "components/recruiter/profile/view/AboutSection.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 102,
+      "file": "components/recruiter/profile/view/AboutSection.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/profile/view/ActiveJobsPreview.tsx",
+      "file": "components/recruiter/profile/view/ActiveJobsPreview.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/profile/view/CompanyHeader.tsx",
+      "file": "components/recruiter/profile/view/CompanyHeader.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/company-setup",
+      "line": 46,
+      "file": "components/recruiter/profile/view/CompanyHeader.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/profile/edit?tab=branding",
+      "line": 80,
+      "file": "components/recruiter/profile/view/CompanyHeader.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/profile/edit",
+      "line": 172,
+      "file": "components/recruiter/profile/view/CompanyHeader.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 46,
+      "file": "components/recruiter/profile/view/CompanyHeader.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 79,
+      "file": "components/recruiter/profile/view/CompanyHeader.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseEnter setIsHoveringLogo",
+      "line": 82,
+      "file": "components/recruiter/profile/view/CompanyHeader.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseLeave setIsHoveringLogo",
+      "line": 83,
+      "file": "components/recruiter/profile/view/CompanyHeader.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 172,
+      "file": "components/recruiter/profile/view/CompanyHeader.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick window.open",
+      "line": 179,
+      "file": "components/recruiter/profile/view/CompanyHeader.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/profile/view/RecruiterDetails.tsx",
+      "file": "components/recruiter/profile/view/RecruiterDetails.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/recruiter/profile/edit?tab=recruiter",
+      "line": 41,
+      "file": "components/recruiter/profile/view/RecruiterDetails.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 41,
+      "file": "components/recruiter/profile/view/RecruiterDetails.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/ranking/RankedCandidateRow.tsx",
+      "file": "components/recruiter/ranking/RankedCandidateRow.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onToggleExpand",
+      "line": 87,
+      "file": "components/recruiter/ranking/RankedCandidateRow.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onKeyDown event.preventDefault",
+      "line": 88,
+      "file": "components/recruiter/ranking/RankedCandidateRow.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick event.stopPropagation",
+      "line": 192,
+      "file": "components/recruiter/ranking/RankedCandidateRow.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick event.stopPropagation",
+      "line": 199,
+      "file": "components/recruiter/ranking/RankedCandidateRow.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick event.stopPropagation",
+      "line": 213,
+      "file": "components/recruiter/ranking/RankedCandidateRow.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick event.stopPropagation",
+      "line": 282,
+      "file": "components/recruiter/ranking/RankedCandidateRow.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onNoteChange",
+      "line": 283,
+      "file": "components/recruiter/ranking/RankedCandidateRow.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/ranking/RankingSummaryCards.tsx",
+      "file": "components/recruiter/ranking/RankingSummaryCards.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSelect",
+      "line": 32,
+      "file": "components/recruiter/ranking/RankingSummaryCards.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/ranking/ScoreDistribution.tsx",
+      "file": "components/recruiter/ranking/ScoreDistribution.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/ranking/SkillsGapAnalysis.tsx",
+      "file": "components/recruiter/ranking/SkillsGapAnalysis.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/ranking/TopThreePodium.tsx",
+      "file": "components/recruiter/ranking/TopThreePodium.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onToggleShortlist",
+      "line": 114,
+      "file": "components/recruiter/ranking/TopThreePodium.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/rejected/RejectedRow.tsx",
+      "file": "components/recruiter/rejected/RejectedRow.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onSelect",
+      "line": 46,
+      "file": "components/recruiter/rejected/RejectedRow.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseEnter setShowTooltip",
+      "line": 71,
+      "file": "components/recruiter/rejected/RejectedRow.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onMouseLeave setShowTooltip",
+      "line": 72,
+      "file": "components/recruiter/rejected/RejectedRow.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onReconsider",
+      "line": 86,
+      "file": "components/recruiter/rejected/RejectedRow.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onViewProfile",
+      "line": 94,
+      "file": "components/recruiter/rejected/RejectedRow.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/settings/AccountTab.tsx",
+      "file": "components/recruiter/settings/AccountTab.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClose closeToast",
+      "line": 72,
+      "file": "components/recruiter/settings/AccountTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setPhone",
+      "line": 114,
+      "file": "components/recruiter/settings/AccountTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setDesignation",
+      "line": 127,
+      "file": "components/recruiter/settings/AccountTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setLanguage",
+      "line": 140,
+      "file": "components/recruiter/settings/AccountTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setTimezone",
+      "line": 158,
+      "file": "components/recruiter/settings/AccountTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleSave",
+      "line": 173,
+      "file": "components/recruiter/settings/AccountTab.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/settings/CompanyPrefsTab.tsx",
+      "file": "components/recruiter/settings/CompanyPrefsTab.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setVisibility",
+      "line": 36,
+      "file": "components/recruiter/settings/CompanyPrefsTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setAiScreening",
+      "line": 50,
+      "file": "components/recruiter/settings/CompanyPrefsTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setMinScore",
+      "line": 63,
+      "file": "components/recruiter/settings/CompanyPrefsTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setAutoReject",
+      "line": 70,
+      "file": "components/recruiter/settings/CompanyPrefsTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setAutoRejectScore",
+      "line": 76,
+      "file": "components/recruiter/settings/CompanyPrefsTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setSignature",
+      "line": 88,
+      "file": "components/recruiter/settings/CompanyPrefsTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setDuration",
+      "line": 98,
+      "file": "components/recruiter/settings/CompanyPrefsTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setStartTime",
+      "line": 115,
+      "file": "components/recruiter/settings/CompanyPrefsTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setEndTime",
+      "line": 121,
+      "file": "components/recruiter/settings/CompanyPrefsTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange const",
+      "line": 144,
+      "file": "components/recruiter/settings/CompanyPrefsTab.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/settings/DangerZoneTab.tsx",
+      "file": "components/recruiter/settings/DangerZoneTab.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 54,
+      "file": "components/recruiter/settings/DangerZoneTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose closeToast",
+      "line": 72,
+      "file": "components/recruiter/settings/DangerZoneTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDeactivate",
+      "line": 87,
+      "file": "components/recruiter/settings/DangerZoneTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setDeleteText",
+      "line": 110,
+      "file": "components/recruiter/settings/DangerZoneTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setConfirmAccountDelete",
+      "line": 134,
+      "file": "components/recruiter/settings/DangerZoneTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setConfirmAccountDelete",
+      "line": 165,
+      "file": "components/recruiter/settings/DangerZoneTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleDeleteAccount",
+      "line": 172,
+      "file": "components/recruiter/settings/DangerZoneTab.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/settings/NotificationsTab.tsx",
+      "file": "components/recruiter/settings/NotificationsTab.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setToggles",
+      "line": 76,
+      "file": "components/recruiter/settings/NotificationsTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setDelivery",
+      "line": 100,
+      "file": "components/recruiter/settings/NotificationsTab.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/settings/SecurityTab.tsx",
+      "file": "components/recruiter/settings/SecurityTab.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClose closeToast",
+      "line": 146,
+      "file": "components/recruiter/settings/SecurityTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setPasswords",
+      "line": 165,
+      "file": "components/recruiter/settings/SecurityTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleChangePassword",
+      "line": 199,
+      "file": "components/recruiter/settings/SecurityTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setIs2FAEnabled",
+      "line": 223,
+      "file": "components/recruiter/settings/SecurityTab.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setSessions",
+      "line": 265,
+      "file": "components/recruiter/settings/SecurityTab.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/shortlisted/BulkActions.tsx",
+      "file": "components/recruiter/shortlisted/BulkActions.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onToggleAll",
+      "line": 29,
+      "file": "components/recruiter/shortlisted/BulkActions.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onScheduleInterviews",
+      "line": 40,
+      "file": "components/recruiter/shortlisted/BulkActions.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSendBulkMessage",
+      "line": 48,
+      "file": "components/recruiter/shortlisted/BulkActions.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onExportList",
+      "line": 56,
+      "file": "components/recruiter/shortlisted/BulkActions.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/shortlisted/BulkSelector.tsx",
+      "file": "components/recruiter/shortlisted/BulkSelector.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onTopNChange",
+      "line": 24,
+      "file": "components/recruiter/shortlisted/BulkSelector.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onApplyTopN",
+      "line": 36,
+      "file": "components/recruiter/shortlisted/BulkSelector.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onBulkShortlist",
+      "line": 52,
+      "file": "components/recruiter/shortlisted/BulkSelector.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClearSelection",
+      "line": 59,
+      "file": "components/recruiter/shortlisted/BulkSelector.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/shortlisted/FinalizeBar.tsx",
+      "file": "components/recruiter/shortlisted/FinalizeBar.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onScheduleInterviews",
+      "line": 29,
+      "file": "components/recruiter/shortlisted/FinalizeBar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSaveDraft",
+      "line": 75,
+      "file": "components/recruiter/shortlisted/FinalizeBar.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onFinalize",
+      "line": 83,
+      "file": "components/recruiter/shortlisted/FinalizeBar.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/shortlisted/FinalizeModal.tsx",
+      "file": "components/recruiter/shortlisted/FinalizeModal.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCancel",
+      "line": 28,
+      "file": "components/recruiter/shortlisted/FinalizeModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 37,
+      "file": "components/recruiter/shortlisted/FinalizeModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleCancel",
+      "line": 82,
+      "file": "components/recruiter/shortlisted/FinalizeModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onConfirm",
+      "line": 90,
+      "file": "components/recruiter/shortlisted/FinalizeModal.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/shortlisted/JobContextBar.tsx",
+      "file": "components/recruiter/shortlisted/JobContextBar.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onViewRejected",
+      "line": 51,
+      "file": "components/recruiter/shortlisted/JobContextBar.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/shortlisted/RejectedCandidateRow.tsx",
+      "file": "components/recruiter/shortlisted/RejectedCandidateRow.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onSelect",
+      "line": 29,
+      "file": "components/recruiter/shortlisted/RejectedCandidateRow.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onShortlist",
+      "line": 71,
+      "file": "components/recruiter/shortlisted/RejectedCandidateRow.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/shortlisted/RejectedPanel.tsx",
+      "file": "components/recruiter/shortlisted/RejectedPanel.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 48,
+      "file": "components/recruiter/shortlisted/RejectedPanel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onSearchChange",
+      "line": 64,
+      "file": "components/recruiter/shortlisted/RejectedPanel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onTopNChange onTopNChange",
+      "line": 75,
+      "file": "components/recruiter/shortlisted/RejectedPanel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onApplyTopN onApplyTopN",
+      "line": 76,
+      "file": "components/recruiter/shortlisted/RejectedPanel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onBulkShortlist onBulkShortlist",
+      "line": 77,
+      "file": "components/recruiter/shortlisted/RejectedPanel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClearSelection onClearSelection",
+      "line": 78,
+      "file": "components/recruiter/shortlisted/RejectedPanel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSelect onToggleSelect",
+      "line": 109,
+      "file": "components/recruiter/shortlisted/RejectedPanel.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onShortlist onManualShortlist",
+      "line": 110,
+      "file": "components/recruiter/shortlisted/RejectedPanel.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/shortlisted/RemoveConfirmModal.tsx",
+      "file": "components/recruiter/shortlisted/RemoveConfirmModal.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCancel",
+      "line": 23,
+      "file": "components/recruiter/shortlisted/RemoveConfirmModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick e.stopPropagation",
+      "line": 32,
+      "file": "components/recruiter/shortlisted/RemoveConfirmModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onCancel",
+      "line": 49,
+      "file": "components/recruiter/shortlisted/RemoveConfirmModal.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onConfirm",
+      "line": 55,
+      "file": "components/recruiter/shortlisted/RemoveConfirmModal.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/shortlisted/ShortlistedCard.tsx",
+      "file": "components/recruiter/shortlisted/ShortlistedCard.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onRemove",
+      "line": 95,
+      "file": "components/recruiter/shortlisted/ShortlistedCard.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/recruiter/shortlisted/SummaryBanner.tsx",
+      "file": "components/recruiter/shortlisted/SummaryBanner.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/ui/button.tsx",
+      "file": "components/ui/button.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/ui/card.tsx",
+      "file": "components/ui/card.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/ui/dialog.tsx",
+      "file": "components/ui/dialog.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/ui/FieldError.tsx",
+      "file": "components/ui/FieldError.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/ui/FieldLable.tsx",
+      "file": "components/ui/FieldLable.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/ui/FormInput.tsx",
+      "file": "components/ui/FormInput.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onChange",
+      "line": 64,
+      "file": "components/ui/FormInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick setShowPassword",
+      "line": 85,
+      "file": "components/ui/FormInput.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/ui/input.tsx",
+      "file": "components/ui/input.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/ui/label.tsx",
+      "file": "components/ui/label.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/ui/PhoneInput.tsx",
+      "file": "components/ui/PhoneInput.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onChange onCountryChange",
+      "line": 121,
+      "file": "components/ui/PhoneInput.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange handleChange",
+      "line": 139,
+      "file": "components/ui/PhoneInput.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/ui/select.tsx",
+      "file": "components/ui/select.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/ui/switch.tsx",
+      "file": "components/ui/switch.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/ui/Toast.tsx",
+      "file": "components/ui/Toast.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onClose",
+      "line": 65,
+      "file": "components/ui/Toast.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/auth/forgot-password/PasswordRequirements.tsx",
+      "file": "components/auth/forgot-password/PasswordRequirements.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/auth/forgot-password/PasswordStrength.tsx",
+      "file": "components/auth/forgot-password/PasswordStrength.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/auth/forgot-password/StepCheckEmail.tsx",
+      "file": "components/auth/forgot-password/StepCheckEmail.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/login",
+      "line": 131,
+      "file": "components/auth/forgot-password/StepCheckEmail.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onContinue",
+      "line": 94,
+      "file": "components/auth/forgot-password/StepCheckEmail.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleOpenEmail",
+      "line": 105,
+      "file": "components/auth/forgot-password/StepCheckEmail.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleResend",
+      "line": 116,
+      "file": "components/auth/forgot-password/StepCheckEmail.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/auth/forgot-password/StepEnterEmail.tsx",
+      "file": "components/auth/forgot-password/StepEnterEmail.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/login",
+      "line": 126,
+      "file": "components/auth/forgot-password/StepEnterEmail.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleSubmit",
+      "line": 84,
+      "file": "components/auth/forgot-password/StepEnterEmail.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setEmail",
+      "line": 97,
+      "file": "components/auth/forgot-password/StepEnterEmail.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/auth/forgot-password/StepIndicator.tsx",
+      "file": "components/auth/forgot-password/StepIndicator.tsx",
+      "line": 1
+    },
+    {
+      "kind": "file",
+      "value": "components/auth/forgot-password/StepResetPassword.tsx",
+      "file": "components/auth/forgot-password/StepResetPassword.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleSubmit",
+      "line": 124,
+      "file": "components/auth/forgot-password/StepResetPassword.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setOtp",
+      "line": 138,
+      "file": "components/auth/forgot-password/StepResetPassword.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setNewPassword",
+      "line": 156,
+      "file": "components/auth/forgot-password/StepResetPassword.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setConfirmPassword",
+      "line": 181,
+      "file": "components/auth/forgot-password/StepResetPassword.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/auth/forgot-password/StepSuccess.tsx",
+      "file": "components/auth/forgot-password/StepSuccess.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/login",
+      "line": 20,
+      "file": "components/auth/forgot-password/StepSuccess.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/login",
+      "line": 102,
+      "file": "components/auth/forgot-password/StepSuccess.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick router.push",
+      "line": 102,
+      "file": "components/auth/forgot-password/StepSuccess.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/auth/LeftPanel.tsx",
+      "file": "components/auth/LeftPanel.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/",
+      "line": 25,
+      "file": "components/auth/LeftPanel.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/auth/LoginForm.tsx",
+      "file": "components/auth/LoginForm.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/forgot-password",
+      "line": 163,
+      "file": "components/auth/LoginForm.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/signup",
+      "line": 242,
+      "file": "components/auth/LoginForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleSubmit",
+      "line": 121,
+      "file": "components/auth/LoginForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFormData",
+      "line": 135,
+      "file": "components/auth/LoginForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFormData",
+      "line": 155,
+      "file": "components/auth/LoginForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFormData",
+      "line": 182,
+      "file": "components/auth/LoginForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose hideToast",
+      "line": 254,
+      "file": "components/auth/LoginForm.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "rememberMe",
+      "line": 180,
+      "file": "components/auth/LoginForm.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/auth/RoleSelector.tsx",
+      "file": "components/auth/RoleSelector.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick onSelect",
+      "line": 40,
+      "file": "components/auth/RoleSelector.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/auth/SignupForm.tsx",
+      "file": "components/auth/SignupForm.tsx",
+      "line": 1
+    },
+    {
+      "kind": "link",
+      "value": "/terms",
+      "line": 385,
+      "file": "components/auth/SignupForm.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/privacy",
+      "line": 392,
+      "file": "components/auth/SignupForm.tsx"
+    },
+    {
+      "kind": "link",
+      "value": "/login",
+      "line": 442,
+      "file": "components/auth/SignupForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSubmit handleSubmit",
+      "line": 215,
+      "file": "components/auth/SignupForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onSelect setFormData",
+      "line": 224,
+      "file": "components/auth/SignupForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFormData",
+      "line": 244,
+      "file": "components/auth/SignupForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFormData",
+      "line": 263,
+      "file": "components/auth/SignupForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onCountryChange setFormData",
+      "line": 279,
+      "file": "components/auth/SignupForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFormData",
+      "line": 283,
+      "file": "components/auth/SignupForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFormData",
+      "line": 303,
+      "file": "components/auth/SignupForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFormData",
+      "line": 329,
+      "file": "components/auth/SignupForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onChange setFormData",
+      "line": 374,
+      "file": "components/auth/SignupForm.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClose hideToast",
+      "line": 454,
+      "file": "components/auth/SignupForm.tsx"
+    },
+    {
+      "kind": "id",
+      "value": "agreeToTerms",
+      "line": 372,
+      "file": "components/auth/SignupForm.tsx"
+    },
+    {
+      "kind": "file",
+      "value": "components/auth/SocialLogin.tsx",
+      "file": "components/auth/SocialLogin.tsx",
+      "line": 1
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleGoogleLogin",
+      "line": 19,
+      "file": "components/auth/SocialLogin.tsx"
+    },
+    {
+      "kind": "handler",
+      "value": "onClick handleLinkedInLogin",
+      "line": 49,
+      "file": "components/auth/SocialLogin.tsx"
+    }
+  ]
+}

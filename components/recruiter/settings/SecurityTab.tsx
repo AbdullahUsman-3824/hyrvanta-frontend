@@ -1,140 +1,82 @@
 "use client";
 
-import { useCallback, useMemo, useState } from "react";
-import { MonitorSmartphone } from "lucide-react";
-import ToggleSwitch from "@/components/candidate/settings/ToggleSwitch";
+import { useCallback, useId, useMemo, useState } from "react";
 import { useAppSelector } from "@/store/hooks";
 import { userService } from "@/services/user.service";
 import Toast from "@/components/ui/Toast";
-
-type Session = {
-  id: string;
-  device: string;
-  browser: string;
-  location: string;
-  lastActive: string;
-};
-
-const initialSessions: Session[] = [
-  {
-    id: "s1",
-    device: "MacBook Pro",
-    browser: "Chrome",
-    location: "Lagos, Nigeria",
-    lastActive: "Active now",
-  },
-  {
-    id: "s2",
-    device: "iPhone 15",
-    browser: "Safari",
-    location: "Abuja, Nigeria",
-    lastActive: "3h ago",
-  },
-];
-
-const loginHistory = [
-  {
-    id: "l1",
-    date: "Apr 17, 10:21 AM",
-    device: "MacBook Pro",
-    ip: "192.168.0.4",
-    location: "Lagos, NG",
-  },
-  {
-    id: "l2",
-    date: "Apr 16, 4:03 PM",
-    device: "iPhone 15",
-    ip: "10.0.1.22",
-    location: "Abuja, NG",
-  },
-  {
-    id: "l3",
-    date: "Apr 14, 8:42 AM",
-    device: "Windows PC",
-    ip: "172.16.2.11",
-    location: "Accra, GH",
-  },
-  {
-    id: "l4",
-    date: "Apr 13, 9:15 PM",
-    device: "MacBook Pro",
-    ip: "192.168.0.5",
-    location: "Lagos, NG",
-  },
-  {
-    id: "l5",
-    date: "Apr 11, 11:27 AM",
-    device: "iPad Pro",
-    ip: "10.0.1.44",
-    location: "Ibadan, NG",
-  },
-];
 
 type ToastState = {
   message: string;
   type: "success" | "error" | "info";
 } | null;
 
+type PasswordField = "current" | "next" | "confirm";
+
+const FIELDS: { key: PasswordField; label: string; autoComplete: string }[] = [
+  { key: "current", label: "Current password", autoComplete: "current-password" },
+  { key: "next", label: "New password", autoComplete: "new-password" },
+  { key: "confirm", label: "Confirm new password", autoComplete: "new-password" },
+];
+
+const STRENGTH_LABELS = ["Too short", "Weak", "Fair", "Strong", "Very strong"];
+
 export default function SecurityTab() {
-  const [passwords, setPasswords] = useState({
+  const { user } = useAppSelector((state) => state.auth);
+  const baseId = useId();
+  const [passwords, setPasswords] = useState<Record<PasswordField, string>>({
     current: "",
     next: "",
     confirm: "",
   });
-  const [is2FAEnabled, setIs2FAEnabled] = useState(true);
-  const [sessions, setSessions] = useState(initialSessions);
+  const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<ToastState>(null);
-  const { user } = useAppSelector((state) => state.auth);
 
   const closeToast = useCallback(() => setToast(null), []);
 
-  const handleChangePassword = async () => {
-    if (passwords.next.length < 8) {
-      setToast({
-        message: "New password must be at least 8 characters.",
-        type: "error",
-      });
-      return;
-    }
-    if (passwords.next !== passwords.confirm) {
-      setToast({ message: "Passwords do not match.", type: "error" });
-      return;
-    }
-    if (!user?.id) {
-      setToast({
-        message: "Session expired. Please log in again.",
-        type: "error",
-      });
-      return;
-    }
-    setSaving(true);
-    try {
-      await userService.updateUser(user.id, { password: passwords.next });
-      setToast({ message: "Password updated successfully!", type: "success" });
-      setPasswords({ current: "", next: "", confirm: "" });
-    } catch (err) {
-      const message =
-        err instanceof Error ? err.message : "Failed to update password.";
-      setToast({ message, type: "error" });
-    } finally {
-      setSaving(false);
-    }
-  };
-
   const passwordStrength = useMemo(() => {
     const value = passwords.next;
-    let score = 0;
-    if (value.length >= 8) score += 1;
-    if (/[A-Z]/.test(value)) score += 1;
+    if (value.length < 8) return 0;
+    let score = 1;
+    if (/[A-Z]/.test(value) && /[a-z]/.test(value)) score += 1;
     if (/[0-9]/.test(value)) score += 1;
     if (/[^A-Za-z0-9]/.test(value)) score += 1;
     return score;
   }, [passwords.next]);
 
-  const strengthLabel = ["Weak", "Weak", "Fair", "Strong", "Excellent"][
-    passwordStrength
-  ];
+  const handleChangePassword = async () => {
+    setError(null);
+    if (passwords.next.length < 8) {
+      setError("The new password must be at least 8 characters.");
+      return;
+    }
+    if (passwords.next !== passwords.confirm) {
+      setError("The new passwords don't match.");
+      return;
+    }
+    if (!user?.id) {
+      setError("Your session has expired. Sign in again.");
+      return;
+    }
+    setSaving(true);
+    try {
+      await userService.changePassword(user.id, {
+        currentPassword: passwords.current,
+        newPassword: passwords.next,
+      });
+      setToast({ message: "Password updated.", type: "success" });
+      setPasswords({ current: "", next: "", confirm: "" });
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Could not update the password.",
+      );
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const errorId = `${baseId}-error`;
+  const strengthId = `${baseId}-strength`;
 
   return (
     <div className="space-y-6">
@@ -147,162 +89,73 @@ export default function SecurityTab() {
         />
       )}
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5">
-        <h3 className="text-lg font-semibold text-midnight">Change Password</h3>
+      <form
+        className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void handleChangePassword();
+        }}
+      >
+        <h2 className="text-lg font-semibold text-midnight">Change password</h2>
         <div className="mt-4 grid gap-4 md:grid-cols-2">
-          {[
-            { key: "current", label: "Current password" },
-            { key: "next", label: "New password" },
-            { key: "confirm", label: "Confirm new password" },
-          ].map((field) => (
-            <div key={field.key} className="flex flex-col gap-2">
-              <label className="text-sm font-medium text-midnight">
-                {field.label}
-              </label>
-              <input
-                type="password"
-                value={passwords[field.key as keyof typeof passwords]}
-                onChange={(event) =>
-                  setPasswords((prev) => ({
-                    ...prev,
-                    [field.key]: event.target.value,
-                  }))
-                }
-                className="rounded-lg border border-slate/30 px-3 py-2 text-sm text-midnight focus:border-primary focus:outline-none"
-              />
-            </div>
-          ))}
+          {FIELDS.map((field) => {
+            const id = `${baseId}-${field.key}`;
+            return (
+              <div key={field.key} className="flex flex-col gap-2">
+                <label htmlFor={id} className="text-sm font-medium text-midnight">
+                  {field.label}
+                </label>
+                <input
+                  id={id}
+                  type="password"
+                  autoComplete={field.autoComplete}
+                  value={passwords[field.key]}
+                  aria-invalid={Boolean(error)}
+                  aria-describedby={
+                    [
+                      error ? errorId : null,
+                      field.key === "next" ? strengthId : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" ") || undefined
+                  }
+                  onChange={(event) =>
+                    setPasswords((prev) => ({
+                      ...prev,
+                      [field.key]: event.target.value,
+                    }))
+                  }
+                  className="rounded-lg border border-slate/30 px-3 py-2 text-sm text-midnight focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
+                />
+              </div>
+            );
+          })}
         </div>
-        <div className="mt-4">
-          <div className="mb-2 flex items-center justify-between text-xs font-semibold uppercase tracking-[0.15em] text-slate">
-            <span>Password Strength</span>
-            <span>{strengthLabel}</span>
-          </div>
-          <div className="flex gap-1">
-            {[0, 1, 2, 3].map((segment) => (
-              <span
-                key={segment}
-                className={`h-2 flex-1 rounded-full ${
-                  passwordStrength > segment
-                    ? ["bg-danger", "bg-warning", "bg-primary", "bg-success"][
-                        segment
-                      ]
-                    : "bg-slate/20"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
+
+        <p id={strengthId} className="mt-4 text-sm text-slate-700" aria-live="polite">
+          {passwords.next
+            ? `Strength: ${STRENGTH_LABELS[passwordStrength]}`
+            : "Use at least 8 characters."}
+        </p>
+
+        {error && (
+          <p id={errorId} role="alert" className="mt-3 text-sm font-medium text-red-700">
+            {error}
+          </p>
+        )}
+
         <div className="mt-6 flex justify-end">
           <button
-            type="button"
-            onClick={() => void handleChangePassword()}
+            type="submit"
             disabled={
-              saving ||
-              !passwords.current ||
-              !passwords.next ||
-              !passwords.confirm
+              saving || !passwords.current || !passwords.next || !passwords.confirm
             }
-            className="rounded-lg bg-primary px-6 py-2 text-sm font-semibold text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-lg bg-primary px-6 py-2 text-sm font-semibold text-midnight transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {saving ? "Updating…" : "Update Password"}
+            {saving ? "Updating…" : "Update password"}
           </button>
         </div>
-      </section>
-
-      <section className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5">
-        <div className="flex items-center justify-between">
-          <div>
-            <h3 className="text-lg font-semibold text-midnight">
-              Two-Factor Authentication
-            </h3>
-            <p className="text-sm text-slate">
-              Enable OTP verification for additional account security.
-            </p>
-          </div>
-          <ToggleSwitch checked={is2FAEnabled} onChange={setIs2FAEnabled} />
-        </div>
-        {is2FAEnabled && (
-          <div className="mt-4 rounded-xl border border-slate/20 bg-surface p-4 text-sm text-slate">
-            Authenticator setup is enabled. Backup codes are available for
-            recovery.
-          </div>
-        )}
-      </section>
-
-      <section className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5">
-        <div className="mb-3 flex items-center justify-between">
-          <h3 className="text-lg font-semibold text-midnight">
-            Active Sessions
-          </h3>
-          <button
-            type="button"
-            className="text-sm font-semibold text-danger hover:text-danger/80"
-          >
-            Sign out all devices
-          </button>
-        </div>
-        <div className="space-y-3">
-          {sessions.map((session) => (
-            <div
-              key={session.id}
-              className="flex flex-col gap-3 rounded-xl border border-slate/20 p-4 md:flex-row md:items-center md:justify-between"
-            >
-              <div className="flex items-center gap-3">
-                <MonitorSmartphone className="h-10 w-10 rounded-full bg-surface p-2 text-primary" />
-                <div>
-                  <p className="font-semibold text-midnight">
-                    {session.device}
-                  </p>
-                  <p className="text-sm text-slate">
-                    {session.browser} • {session.location}
-                  </p>
-                  <p className="text-xs text-slate/80">{session.lastActive}</p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() =>
-                  setSessions((prev) =>
-                    prev.filter((item) => item.id !== session.id),
-                  )
-                }
-                className="rounded-full border border-danger/40 px-4 py-1 text-sm font-semibold text-danger hover:bg-danger/10"
-              >
-                Revoke
-              </button>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <section className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5">
-        <h3 className="text-lg font-semibold text-midnight">
-          Login History (last 5)
-        </h3>
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[640px] text-left text-sm text-midnight">
-            <thead className="text-xs uppercase tracking-[0.14em] text-slate">
-              <tr>
-                <th className="pb-2">Date</th>
-                <th className="pb-2">Device</th>
-                <th className="pb-2">IP</th>
-                <th className="pb-2">Location</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate/10">
-              {loginHistory.map((entry) => (
-                <tr key={entry.id}>
-                  <td className="py-2">{entry.date}</td>
-                  <td className="py-2">{entry.device}</td>
-                  <td className="py-2">{entry.ip}</td>
-                  <td className="py-2">{entry.location}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+      </form>
     </div>
   );
 }

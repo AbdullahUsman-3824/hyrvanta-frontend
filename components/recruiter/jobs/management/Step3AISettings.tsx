@@ -1,6 +1,6 @@
 "use client";
 
-import { Sparkles, Trophy, Users, Video } from "lucide-react";
+import { ScanSearch, Trophy, Users, Video } from "lucide-react";
 import type { JobPostFormData } from "@/types/job.types";
 
 interface Step3AISettingsProps {
@@ -34,7 +34,7 @@ function Toggle({
         }`}
     >
       <span
-        className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow-sm transition-all ${enabled ? "left-5" : "left-0.5"
+        className={`absolute top-0.5 h-6 w-6 rounded-full bg-white shadow-sm transition-[left] ${enabled ? "left-5" : "left-0.5"
           }`}
       />
     </button>
@@ -123,7 +123,7 @@ function SettingCard({
         ? "bg-cyan-500/15 text-cyan-600"
         : "bg-slate/10 text-slate"
       : enabled
-        ? "bg-primary/15 text-primary"
+        ? "bg-primary/15 text-primary-dark"
         : "bg-slate/10 text-slate";
 
   return (
@@ -179,8 +179,8 @@ export default function Step3AISettings({
       {/* Page intro */}
       <div className="rounded-2xl border border-slate/10 bg-linear-to-br from-white via-white to-surface/80 p-5 shadow-sm">
         <div className="flex items-center gap-4">
-          <div className="rounded-2xl bg-primary/10 p-3 text-primary">
-            <Sparkles className="h-6 w-6" />
+          <div className="rounded-2xl bg-primary/10 p-3 text-primary-dark">
+            <ScanSearch className="h-6 w-6" />
           </div>
           <div>
             <h2 className="font-syne text-xl font-semibold text-midnight">

@@ -30,13 +30,17 @@ export default function RecruiterApplicantsHeader({
           </h1>
           <p className="mt-1 text-sm text-slate flex items-center gap-2">
             <Users className="h-4 w-4 text-slate/60" />
-            Select a job to load its applications
+            Pick a job to see its applicants
           </p>
         </div>
         <div className="flex items-center gap-2">
           <Link
-            href={selectedJobId ? "/recruiter/applicants/bulk-upload" : "#"}
-            className="inline-flex items-center gap-2 rounded-lg bg-linear-to-r from-cyan to-primary px-4 py-2 text-sm font-semibold text-white transition-all hover:shadow-md hover:scale-[1.02] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:scale-100"
+            href={
+              selectedJobId
+                ? `/recruiter/applicants/bulk-upload?jobId=${selectedJobId}`
+                : "#"
+            }
+            className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-midnight transition-colors hover:bg-primary/90 hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50"
             aria-disabled={!selectedJobId}
             onClick={(event) => {
               if (!selectedJobId) {
@@ -52,13 +56,13 @@ export default function RecruiterApplicantsHeader({
 
       <div className="mt-4 grid gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <label className="block">
-          <span className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-slate">
+          <span className="mb-1.5 block text-xs font-semibold text-slate">
             Job title
           </span>
           <select
             value={selectedJobId}
             onChange={(event) => onJobChange(event.target.value)}
-            className="h-11 w-full rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition-all hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
+            className="h-11 w-full rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
           >
             <option value="">Select a job</option>
             {jobTitles.map((jobTitle) => (
@@ -72,7 +76,7 @@ export default function RecruiterApplicantsHeader({
         {selectedJobTitle && selectedJobId && (
           <Link
             href={`/recruiter/jobs/${selectedJobId}`}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-4 text-sm font-medium text-primary transition-all hover:bg-primary/10 hover:border-primary/50 hover:shadow-sm"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-4 text-sm font-medium text-primary-dark transition hover:bg-primary/10 hover:border-primary/50 hover:shadow-sm"
           >
             <Briefcase className="h-4 w-4" />
             Open Job
@@ -82,7 +86,7 @@ export default function RecruiterApplicantsHeader({
       </div>
 
       {selectedJobTitle && (
-        <div className="mt-4 rounded-xl border border-secondary/15 bg-surface/50 px-4 py-3 text-sm text-midnight transition-all">
+        <div className="mt-4 rounded-xl border border-secondary/15 bg-surface/50 px-4 py-3 text-sm text-midnight transition">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-3">
               <span className="font-semibold text-midnight">

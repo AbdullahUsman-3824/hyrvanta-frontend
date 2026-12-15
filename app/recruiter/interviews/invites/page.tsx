@@ -10,7 +10,7 @@ import {
   Loader2,
   RefreshCcw,
   Send,
-  Sparkles,
+  ScanSearch,
   User,
   Users,
 } from "lucide-react";
@@ -291,7 +291,7 @@ export default function InterviewInvitesPage() {
             </button>
 
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
+              <p className="text-xs font-semibold tracking-[0.2em] text-primary-dark">
                 Interview flow
               </p>
               <h1 className="mt-2 font-syne text-2xl font-bold text-midnight">
@@ -303,20 +303,13 @@ export default function InterviewInvitesPage() {
           <div className="flex items-center gap-3">
             <button
               type="button"
-              onClick={() => router.push("/recruiter/interviews/schedule")}
-              className="rounded-lg border border-slate/20 bg-white px-4 py-2 text-sm font-semibold text-midnight hover:bg-surface"
-            >
-              Schedule manually
-            </button>
-            <button
-              type="button"
               onClick={() => setShowConfirm(true)}
               disabled={
                 !readyCandidates.length ||
                 !enableAiInterview ||
                 sendLimitReached
               }
-              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:bg-slate-300"
+              className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-midnight transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:bg-slate-300"
             >
               <Send className="h-4 w-4" />
               Send invites
@@ -332,7 +325,7 @@ export default function InterviewInvitesPage() {
 
         <section className="grid gap-4 md:grid-cols-4">
           <div className="rounded-2xl border border-slate/15 bg-white p-4 shadow-sm">
-            <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+            <p className="text-xs tracking-[0.2em] text-slate-500">
               Ready
             </p>
             <p className="mt-3 font-syne text-3xl font-bold text-midnight">
@@ -340,7 +333,7 @@ export default function InterviewInvitesPage() {
             </p>
           </div>
           <div className="rounded-2xl border border-slate/15 bg-white p-4 shadow-sm">
-            <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+            <p className="text-xs tracking-[0.2em] text-slate-500">
               Sent
             </p>
             <p className="mt-3 font-syne text-3xl font-bold text-midnight">
@@ -348,7 +341,7 @@ export default function InterviewInvitesPage() {
             </p>
           </div>
           <div className="rounded-2xl border border-slate/15 bg-white p-4 shadow-sm">
-            <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+            <p className="text-xs tracking-[0.2em] text-slate-500">
               Started
             </p>
             <p className="mt-3 font-syne text-3xl font-bold text-midnight">
@@ -356,7 +349,7 @@ export default function InterviewInvitesPage() {
             </p>
           </div>
           <div className="rounded-2xl border border-slate/15 bg-white p-4 shadow-sm">
-            <p className="text-xs uppercase tracking-[0.2em] text-slate-500">
+            <p className="text-xs tracking-[0.2em] text-slate-500">
               Completed
             </p>
             <p className="mt-3 font-syne text-3xl font-bold text-midnight">
@@ -368,7 +361,7 @@ export default function InterviewInvitesPage() {
         <section className="rounded-2xl border border-slate/15 bg-white p-5 shadow-sm">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="w-full md:max-w-sm">
-              <label className="block text-xs font-semibold uppercase tracking-[0.2em] text-slate-500">
+              <label className="block text-xs font-semibold tracking-[0.2em] text-slate-500">
                 Job
               </label>
               <div className="relative mt-2">
@@ -394,16 +387,16 @@ export default function InterviewInvitesPage() {
 
             <div className="flex flex-wrap items-center gap-2 text-sm">
               {enableAiInterview ? (
-                <span className="rounded-full bg-success/10 px-3 py-1.5 font-medium text-success">
+                <span className="rounded-full bg-success/10 px-3 py-1.5 font-medium text-green-800">
                   AI interviews enabled
                 </span>
               ) : (
-                <span className="rounded-full bg-warning/10 px-3 py-1.5 font-medium text-warning">
+                <span className="rounded-full bg-warning/10 px-3 py-1.5 font-medium text-amber-800">
                   AI interviews disabled
                 </span>
               )}
               {interviewLimit !== null && (
-                <span className="rounded-full bg-primary/10 px-3 py-1.5 font-medium text-primary">
+                <span className="rounded-full bg-primary/10 px-3 py-1.5 font-medium text-primary-dark">
                   Limit: {interviewLimit}
                 </span>
               )}
@@ -411,7 +404,7 @@ export default function InterviewInvitesPage() {
           </div>
 
           {sendLimitReached && (
-            <div className="mt-4 flex items-start gap-3 rounded-xl border border-warning/30 bg-warning/5 p-3 text-sm text-warning">
+            <div className="mt-4 flex items-start gap-3 rounded-xl border border-warning/30 bg-warning/5 p-3 text-sm text-amber-800">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
               <span>
                 This job has reached its interview limit. No additional invite
@@ -424,7 +417,7 @@ export default function InterviewInvitesPage() {
         <section className="rounded-2xl border border-slate/15 bg-white p-5 shadow-sm">
           <div className="mb-4 flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-midnight">
-              <Users className="h-5 w-5 text-primary" />
+              <Users className="h-5 w-5 text-primary-dark" />
               <h2 className="font-syne text-lg font-semibold">
                 Eligible candidates
               </h2>
@@ -463,7 +456,7 @@ export default function InterviewInvitesPage() {
                     className="flex flex-col gap-3 rounded-xl border border-slate/15 bg-slate-50 p-3 md:flex-row md:items-center md:justify-between"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
+                      <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary-dark">
                         <User className="h-5 w-5" />
                       </div>
 
@@ -481,13 +474,13 @@ export default function InterviewInvitesPage() {
                       <span className="rounded-full bg-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700">
                         {candidate.jobTitle}
                       </span>
-                      <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary">
+                      <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-medium text-primary-dark">
                         {inviteStatusLabels[candidate.inviteStatus] ??
                           candidate.inviteStatus}
                       </span>
 
                       {failedMessage ? (
-                        <span className="rounded-full bg-danger/10 px-2.5 py-1 text-xs font-medium text-danger">
+                        <span className="rounded-full bg-danger/10 px-2.5 py-1 text-xs font-medium text-red-700">
                           Retry needed
                         </span>
                       ) : null}
@@ -496,7 +489,7 @@ export default function InterviewInvitesPage() {
                         type="button"
                         onClick={() => sendInvite(candidate)}
                         disabled={!canSend || isSending}
-                        className="inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-white px-3 py-2 text-sm font-semibold text-primary hover:bg-primary/5 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-400"
+                        className="inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-white px-3 py-2 text-sm font-semibold text-primary-dark hover:bg-primary/5 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-400"
                       >
                         {isSending ? (
                           <>
@@ -534,8 +527,8 @@ export default function InterviewInvitesPage() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 p-4">
           <div className="w-full max-w-md rounded-2xl border border-slate/15 bg-white p-5 shadow-xl">
             <div className="flex items-center gap-3 text-midnight">
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary">
-                <Sparkles className="h-5 w-5" />
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary-dark">
+                <ScanSearch className="h-5 w-5" />
               </div>
               <div>
                 <h3 className="font-syne text-lg font-semibold">
@@ -564,7 +557,7 @@ export default function InterviewInvitesPage() {
               <button
                 type="button"
                 onClick={sendAllReadyInvites}
-                className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white hover:bg-primary/90"
+                className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-midnight hover:bg-primary/90"
               >
                 Confirm send
               </button>

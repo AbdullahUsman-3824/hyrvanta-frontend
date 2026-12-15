@@ -159,9 +159,8 @@ export type CompanyStats = {
   totalShortlisted: number;
   totalInterviews: number;
   totalHires: number;
-  avgResponseTimeHours: number;
-  avgTimeToHireDays: number;
-  candidateRating: number;
+  /** null until the company has made a hire */
+  avgTimeToHireDays: number | null;
 };
 
 export type UpdateCompanyPayload = Partial<CreateCompanyPayload>;

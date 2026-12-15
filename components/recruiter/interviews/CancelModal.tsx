@@ -22,7 +22,7 @@ export default function CancelModal({ isOpen, onClose, onConfirm }: CancelModalP
       <div className="w-full max-w-md rounded-xl bg-white p-5 shadow-2xl">
         <div className="mb-4 flex items-center justify-between">
           <h2 className="font-syne text-lg font-semibold text-[#0D1B2A]">Cancel Interview</h2>
-          <button type="button" onClick={onClose} className="rounded-lg p-1 text-[#6B7A99] hover:bg-[#F4F7FF]">
+          <button type="button" onClick={onClose} className="rounded-lg p-1 text-[#4A5568] hover:bg-[#F4F7FF]">
             <X className="h-4 w-4" />
           </button>
         </div>
@@ -31,6 +31,7 @@ export default function CancelModal({ isOpen, onClose, onConfirm }: CancelModalP
           <div>
             <label className="mb-1 block text-sm font-semibold text-[#0D1B2A]">Reason *</label>
             <textarea
+            aria-label="Reason *"
               rows={4}
               value={reason}
               onChange={(event) => setReason(event.target.value)}
@@ -44,7 +45,7 @@ export default function CancelModal({ isOpen, onClose, onConfirm }: CancelModalP
             <button
               type="button"
               onClick={() => setNotifyCandidate((prev) => !prev)}
-              className={`relative h-6 w-11 rounded-full transition ${notifyCandidate ? "bg-[#1E6FFF]" : "bg-[#6B7A99]/40"}`}
+              className={`relative h-6 w-11 rounded-full transition ${notifyCandidate ? "bg-[#1557D8]" : "bg-[#6B7A99]/40"}`}
             >
               <span
                 className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition ${

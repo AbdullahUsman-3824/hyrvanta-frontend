@@ -8,7 +8,7 @@ import {
   Edit,
   Loader2,
   Save,
-  Sparkles,
+  ScanSearch,
   TriangleAlert,
 } from "lucide-react";
 import {
@@ -16,6 +16,7 @@ import {
   formatExperienceLevel,
   formatJobDate,
   formatJobStatus,
+  isDeadlinePassed,
   formatJobType,
   formatRelativeDays,
   formatWorkModel,
@@ -114,7 +115,7 @@ export default function JobDetailsPage() {
         <header className="rounded-2xl border border-slate/15 bg-white p-5 shadow-sm">
           <Link
             href="/recruiter/jobs"
-            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary"
+            className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-dark"
           >
             <ArrowLeft className="h-4 w-4" />
             My Jobs
@@ -122,13 +123,13 @@ export default function JobDetailsPage() {
 
           {isLoading && (
             <div className="mt-6 flex items-center gap-3 text-slate">
-              <Loader2 className="h-5 w-5 animate-spin text-primary" />
+              <Loader2 className="h-5 w-5 animate-spin text-primary-dark" />
               Loading job details...
             </div>
           )}
 
           {error && !isLoading && (
-            <div className="mt-6 rounded-xl border border-danger/20 bg-danger/5 p-4 text-sm text-danger">
+            <div className="mt-6 rounded-xl border border-danger/20 bg-danger/5 p-4 text-sm text-red-700">
               <div className="flex items-center gap-2">
                 <TriangleAlert className="h-4 w-4" />
                 <span>{error}</span>
@@ -144,10 +145,16 @@ export default function JobDetailsPage() {
                     {job.title}
                   </h1>
                   <span
-                    className={`rounded-full px-3 py-1 text-xs font-semibold ${formatJobStatus(job.status) === "Published" ? "bg-success/10 text-success" : formatJobStatus(job.status) === "Closed" ? "bg-danger/10 text-danger" : "bg-slate/15 text-slate"}`}
+                    className={`rounded-full px-3 py-1 text-xs font-semibold ${formatJobStatus(job.status) === "Published" ? "bg-green-50 text-green-800" : formatJobStatus(job.status) === "Closed" ? "bg-red-50 text-red-800" : "bg-slate-100 text-slate-700"}`}
                   >
                     {formatJobStatus(job.status)}
                   </span>
+                  {job.status === "OPEN" &&
+                    isDeadlinePassed(job.applicationDeadline) && (
+                      <span className="rounded-full bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-800">
+                        Deadline passed
+                      </span>
+                    )}
                 </div>
 
                 <p className="mt-2 text-slate">
@@ -161,7 +168,7 @@ export default function JobDetailsPage() {
                     href={`/jobs/${job.slug}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-lg border border-primary px-3 py-2 text-sm font-semibold text-primary hover:bg-primary/10"
+                    className="rounded-lg border border-primary px-3 py-2 text-sm font-semibold text-primary-dark hover:bg-primary/10"
                   >
                     Preview as Candidate
                   </Link>
@@ -176,7 +183,7 @@ export default function JobDetailsPage() {
                     type="button"
                     onClick={() => void handleSaveStatus()}
                     disabled={isSaving}
-                    className="inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="inline-flex items-center gap-2 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-midnight hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <Save className="h-4 w-4" />
                     {isSaving ? "Saving..." : "Save Status"}
@@ -185,10 +192,11 @@ export default function JobDetailsPage() {
               </div>
 
               <div className="min-w-60 rounded-xl border border-slate/15 bg-surface p-4 text-sm text-midnight">
-                <label className="mb-2 block text-xs font-semibold uppercase tracking-wide text-slate">
+                <label className="mb-2 block text-xs font-semibold text-slate">
                   Job Status
                 </label>
                 <select
+            aria-label="Job Status"
                   value={selectedStatus}
                   onChange={(event) =>
                     setSelectedStatus(event.target.value as BackendJobStatus)
@@ -206,7 +214,7 @@ export default function JobDetailsPage() {
                   {formatJobDate(job.applicationDeadline)}
                 </p>
                 {saveMessage && (
-                  <p className="mt-2 text-xs font-medium text-primary">
+                  <p className="mt-2 text-xs font-medium text-primary-dark">
                     {saveMessage}
                   </p>
                 )}
@@ -268,7 +276,7 @@ export default function JobDetailsPage() {
                         skills.map((relation) => (
                           <span
                             key={`${relation.skillId}-${relation.skill.name}`}
-                            className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary"
+                            className="rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary-dark"
                           >
                             {relation.skill.name} · {relation.importance} ·{" "}
                             {relation.skill.category}
@@ -288,7 +296,7 @@ export default function JobDetailsPage() {
             <aside className="space-y-5">
               <section className="rounded-2xl border border-slate/15 bg-white p-5 shadow-sm">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-cyan" />
+                  <ScanSearch className="h-4 w-4 text-cyan-800" />
                   <h2 className="font-syne text-lg font-semibold text-midnight">
                     AI Settings
                   </h2>
@@ -320,25 +328,6 @@ export default function JobDetailsPage() {
                     No AI configuration found for this job.
                   </p>
                 )}
-                <div className="mt-5 border-t border-slate/10 pt-4">
-                  <h3 className="font-syne text-base font-semibold text-midnight">
-                    Ownership
-                  </h3>
-                  <div className="mt-3 space-y-2 text-sm text-midnight">
-                    <p>
-                      <span className="text-slate">Company ID:</span>{" "}
-                      {job.companyId}
-                    </p>
-                    <p>
-                      <span className="text-slate">Creator email:</span>{" "}
-                      {job.creator.email}
-                    </p>
-                    <p>
-                      <span className="text-slate">Updated:</span>{" "}
-                      {formatJobDate(job.updatedAt)}
-                    </p>
-                  </div>
-                </div>
               </section>
             </aside>
           </div>

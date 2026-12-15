@@ -22,7 +22,7 @@ export default function ResumeSection({ filename, uploadedAt, aiScore, highlight
             {filename} · Uploaded {uploadedAt}
           </p>
         </div>
-        <span className="rounded-full bg-cyan/10 px-3 py-1 text-sm font-semibold text-cyan">AI Score: {aiScore}/100</span>
+        <span className="rounded-full bg-cyan/10 px-3 py-1 text-sm font-semibold text-cyan-800">AI Score: {aiScore}/100</span>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -35,7 +35,7 @@ export default function ResumeSection({ filename, uploadedAt, aiScore, highlight
         </button>
         <button
           type="button"
-          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-white hover:bg-primary/90"
+          className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-medium text-midnight hover:bg-primary/90"
         >
           <Download className="h-4 w-4" />
           Download Resume

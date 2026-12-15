@@ -14,7 +14,7 @@ export default function JobActions({ paused, onTogglePause }: JobActionsProps) {
       <div className="mt-4 space-y-2">
         <button
           type="button"
-          className="w-full rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white"
+          className="w-full rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-midnight"
         >
           Edit Job Post
         </button>

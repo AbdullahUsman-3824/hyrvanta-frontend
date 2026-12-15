@@ -86,7 +86,7 @@ export default function DangerZoneTab() {
           type="button"
           onClick={() => void handleDeactivate()}
           disabled={loading}
-          className="rounded-lg border border-warning/70 px-4 py-2 text-sm font-semibold text-warning hover:bg-warning/10 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="rounded-lg border border-warning/70 px-4 py-2 text-sm font-semibold text-amber-800 hover:bg-warning/10 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {loading ? "Processing..." : "Deactivate Account"}
         </button>
@@ -102,10 +102,11 @@ export default function DangerZoneTab() {
         ]}
       >
         <div className="flex flex-col gap-2">
-          <label className="text-xs font-semibold uppercase tracking-[0.14em] text-danger">
+          <label className="text-xs font-semibold tracking-[0.14em] text-red-700">
             Type DELETE to confirm
           </label>
           <input
+            aria-label="Type DELETE to confirm"
             value={deleteText}
             onChange={(event) => setDeleteText(event.target.value)}
             className="rounded-lg border border-danger/35 bg-white px-3 py-2 text-sm text-midnight focus:border-danger focus:outline-none"
@@ -152,7 +153,7 @@ export default function DangerZoneTab() {
               exit={{ opacity: 0, scale: 0.95 }}
               className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl"
             >
-              <h3 className="text-lg font-semibold text-danger">
+              <h3 className="text-lg font-semibold text-red-700">
                 Final warning
               </h3>
               <p className="mt-2 text-sm text-slate">

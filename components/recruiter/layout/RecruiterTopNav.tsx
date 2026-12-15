@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -24,16 +24,11 @@ interface RecruiterTopNavProps {
 
 const pageTitles: Record<string, string> = {
   "/recruiter/dashboard": "Dashboard",
-  "/recruiter/analytics": "Analytics",
   "/recruiter/jobs/post": "Post a Job",
   "/recruiter/jobs": "My Job Posts",
   "/recruiter/applicants": "Applicants",
-  "/recruiter/ranking": "AI Ranking",
   "/recruiter/shortlisted": "Shortlisted",
-  "/recruiter/rejected": "Rejected",
   "/recruiter/interviews": "Interviews",
-  "/recruiter/messages": "Messages",
-  "/recruiter/hire-analytics": "Hire Analytics",
   "/recruiter/profile": "Company Profile",
   "/recruiter/settings": "Settings",
 };
@@ -47,7 +42,19 @@ export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
   const [logoErrorSrc, setLogoErrorSrc] = useState<string | null>(null);
 
   const pageTitle = pageTitles[pathname] ?? "Recruiter Portal";
-  const hasUnreadNotifications = true;
+
+  // Close either menu with Escape, matching the click-outside backdrop.
+  useEffect(() => {
+    if (!showNotifications && !showProfileDropdown) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setShowNotifications(false);
+        setShowProfileDropdown(false);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [showNotifications, showProfileDropdown]);
 
   const { data: companies } = useGetCompaniesQuery();
   const company = companies?.[0] ?? null;
@@ -93,16 +100,16 @@ export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
               onClick={() => setShowNotifications(!showNotifications)}
               className="relative p-2 hover:bg-gray-100 rounded-lg transition-colors"
               aria-label="Notifications"
+              aria-expanded={showNotifications}
+              aria-haspopup="dialog"
             >
               <Bell className="w-5 h-5 text-gray-700" />
-              {hasUnreadNotifications && (
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full" />
-              )}
             </button>
 
             {showNotifications && (
               <>
                 <div
+                  role="presentation"
                   className="fixed inset-0 z-40"
                   onClick={() => setShowNotifications(false)}
                 />
@@ -112,67 +119,12 @@ export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
                       Notifications
                     </h3>
                   </div>
-                  <div className="max-h-96 overflow-y-auto divide-y divide-gray-50">
-                    {[
-                      {
-                        color: "primary",
-                        title: "New application received",
-                        body: "John Doe applied for Senior Developer",
-                        time: "2 hours ago",
-                      },
-                      {
-                        color: "cyan",
-                        title: "AI ranking completed",
-                        body: "15 candidates ranked for Product Manager",
-                        time: "5 hours ago",
-                      },
-                      {
-                        color: "green",
-                        title: "Interview scheduled",
-                        body: "Sarah Johnson — tomorrow at 2 PM",
-                        time: "1 day ago",
-                      },
-                    ].map(({ color, title, body, time }) => (
-                      <div
-                        key={title}
-                        className="flex items-start gap-3 px-4 py-3 hover:bg-gray-50 cursor-pointer transition-colors"
-                      >
-                        <div
-                          className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${
-                            color === "primary"
-                              ? "bg-primary/10"
-                              : color === "cyan"
-                                ? "bg-cyan/10"
-                                : "bg-green-500/10"
-                          }`}
-                        >
-                          <Bell
-                            className={`w-4 h-4 ${
-                              color === "primary"
-                                ? "text-primary"
-                                : color === "cyan"
-                                  ? "text-cyan"
-                                  : "text-green-500"
-                            }`}
-                          />
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <p className="text-sm font-medium text-midnight truncate">
-                            {title}
-                          </p>
-                          <p className="text-xs text-slate mt-0.5 truncate">
-                            {body}
-                          </p>
-                          <p className="text-xs text-slate/60 mt-0.5">{time}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                  <div className="p-3 border-t border-gray-100 text-center">
-                    <button className="text-sm text-primary hover:text-primary/80 font-medium transition-colors">
-                      View all notifications
-                    </button>
-                  </div>
+                  {/* No notifications API is wired up yet, so show an honest empty state
+                      instead of sample items. */}
+                  <p className="px-4 py-6 text-center text-sm text-slate">
+                    You&apos;re all caught up. New applications and interview
+                    updates will appear here.
+                  </p>
                 </div>
               </>
             )}
@@ -183,6 +135,9 @@ export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
             <button
               onClick={() => setShowProfileDropdown(!showProfileDropdown)}
               className="flex items-center gap-2 p-1.5 hover:bg-gray-100 rounded-xl transition-colors"
+              aria-label="Account menu"
+              aria-expanded={showProfileDropdown}
+              aria-haspopup="menu"
             >
               {/* Avatar: company logo or user fallback */}
               <div className="w-8 h-8 rounded-full overflow-hidden shrink-0">
@@ -243,6 +198,7 @@ export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
             {showProfileDropdown && (
               <>
                 <div
+                  role="presentation"
                   className="fixed inset-0 z-40"
                   onClick={() => setShowProfileDropdown(false)}
                 />
@@ -286,9 +242,9 @@ export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
                       onClick={() => setShowProfileDropdown(false)}
                     >
                       <div className="w-4 h-4 rounded-full bg-primary/10 flex items-center justify-center group-hover:bg-primary/20 transition-colors">
-                        <Plus className="w-2.5 h-2.5 text-primary" />
+                        <Plus className="w-2.5 h-2.5 text-primary-dark" />
                       </div>
-                      <span className="text-sm text-primary font-medium">
+                      <span className="text-sm text-primary-dark font-medium">
                         Set up company
                       </span>
                     </Link>

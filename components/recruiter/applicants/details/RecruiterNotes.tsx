@@ -47,6 +47,7 @@ export default function RecruiterNotes({ initialNotes }: RecruiterNotesProps) {
 
       <div className="mt-4">
         <textarea
+          aria-label="Recruiter note"
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           placeholder="Add private notes about this candidate..."
@@ -59,7 +60,7 @@ export default function RecruiterNotes({ initialNotes }: RecruiterNotesProps) {
             type="button"
             onClick={handleSave}
             disabled={!canSave}
-            className="rounded-lg bg-primary px-3 py-2 text-sm font-medium text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-lg bg-primary px-3 py-2 text-sm font-medium text-midnight disabled:cursor-not-allowed disabled:opacity-40"
           >
             Save Note
           </button>

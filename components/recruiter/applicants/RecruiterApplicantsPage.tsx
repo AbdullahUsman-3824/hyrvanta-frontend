@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import RecruiterApplicantsHeader from "@/components/recruiter/applicants/RecruiterApplicantsHeader";
 import RecruiterApplicantsWorkspace, {
   type StatusFilter,
@@ -23,9 +24,30 @@ import {
 
 const PAGE_SIZE = 20;
 
+const STATUS_FILTERS: StatusFilter[] = [
+  "All",
+  "APPLIED",
+  "SHORTLISTED",
+  "INTERVIEW",
+  "OFFER",
+  "HIRED",
+  "REJECTED",
+  "WITHDRAWN",
+];
+
+function readStatus(value: string | null): StatusFilter {
+  return STATUS_FILTERS.find((status) => status === value) ?? "All";
+}
+
 export default function RecruiterApplicantsPage() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
   const [jobTitles, setJobTitles] = useState<JobTitleRecord[]>([]);
-  const [selectedJobId, setSelectedJobId] = useState("");
+  // The job and status filter live in the URL, so Back and shared links keep them.
+  const [selectedJobId, setSelectedJobId] = useState(
+    () => searchParams.get("jobId") ?? "",
+  );
   const [selectedJobSummary, setSelectedJobSummary] =
     useState<JobSummaryRecord | null>(null);
   const [processingStatus, setProcessingStatus] =
@@ -39,10 +61,15 @@ export default function RecruiterApplicantsPage() {
     null,
   );
   const [search, setSearch] = useState("");
-  const [activeStatus, setActiveStatus] = useState<StatusFilter>("All");
+  const [activeStatus, setActiveStatus] = useState<StatusFilter>(() =>
+    readStatus(searchParams.get("status")),
+  );
   const [sortBy, setSortBy] = useState<TableSortKey>("rankPosition");
-  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
+  // Rank 1 is the best match, so rank sorts ascending by default.
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
   const [page, setPage] = useState(1);
+  const [reloadKey, setReloadKey] = useState(0);
+  const [retryError, setRetryError] = useState<string | null>(null);
   const [applications, setApplications] = useState<Application[]>([]);
   const [applicationsMeta, setApplicationsMeta] = useState<
     ApplicationListResponse["meta"]
@@ -88,7 +115,10 @@ export default function RecruiterApplicantsPage() {
     };
   }, []);
 
-  useEffect(() => {
+  // Clear the previous job's data as soon as no job is selected.
+  const [shownJobId, setShownJobId] = useState(selectedJobId);
+  if (shownJobId !== selectedJobId) {
+    setShownJobId(selectedJobId);
     if (!selectedJobId) {
       setSelectedJobSummary(null);
       setProcessingStatus(null);
@@ -102,6 +132,11 @@ export default function RecruiterApplicantsPage() {
       setApplicationsError(null);
       setSummaryError(null);
       setLoadingApplications(false);
+    }
+  }
+
+  useEffect(() => {
+    if (!selectedJobId) {
       return;
     }
 
@@ -153,7 +188,7 @@ export default function RecruiterApplicantsPage() {
     return () => {
       isMounted = false;
     };
-  }, [selectedJobId]);
+  }, [selectedJobId, reloadKey]);
 
   useEffect(() => {
     if (!selectedJobId) return;
@@ -202,7 +237,24 @@ export default function RecruiterApplicantsPage() {
     return () => {
       isMounted = false;
     };
-  }, [activeStatus, page, search, selectedJobId, sortBy, sortOrder]);
+  }, [activeStatus, page, search, selectedJobId, sortBy, sortOrder, reloadKey]);
+
+  const syncUrl = useCallback(
+    (jobId: string, status: StatusFilter) => {
+      const params = new URLSearchParams();
+      if (jobId) params.set("jobId", jobId);
+      if (status !== "All") params.set("status", status);
+      const query = params.toString();
+      router.replace(query ? `${pathname}?${query}` : pathname, {
+        scroll: false,
+      });
+    },
+    [pathname, router],
+  );
+
+  useEffect(() => {
+    if (selectedJobId) syncUrl(selectedJobId, activeStatus);
+  }, [activeStatus, selectedJobId, syncUrl]);
 
   const selectedJob = useMemo(
     () =>
@@ -220,7 +272,8 @@ export default function RecruiterApplicantsPage() {
     setSearch("");
     setActiveStatus("All");
     setSortBy("rankPosition");
-    setSortOrder("desc");
+    setSortOrder("asc");
+    setRetryError(null);
     setSelectedJobSummary(null);
     setProcessingStatus(null);
     setApplications([]);
@@ -237,6 +290,7 @@ export default function RecruiterApplicantsPage() {
 
     try {
       setRetryingFailed(true);
+      setRetryError(null);
       await retryFailedApplicationsForJob(selectedJobId);
       const [summaryResult, processingResult, applicationsResult] =
         await Promise.allSettled([
@@ -262,6 +316,12 @@ export default function RecruiterApplicantsPage() {
         setApplications(applicationsResult.value.data);
         setApplicationsMeta(applicationsResult.value.meta);
       }
+    } catch (requestError) {
+      setRetryError(
+        requestError instanceof Error
+          ? requestError.message
+          : "Could not retry the failed applications.",
+      );
     } finally {
       setRetryingFailed(false);
     }
@@ -284,7 +344,7 @@ export default function RecruiterApplicantsPage() {
       <div className="min-h-screen bg-surface p-6">
         <div className="mx-auto max-w-7xl">
           <div className="rounded-xl border border-danger/20 bg-danger/10 p-6">
-            <h2 className="font-semibold text-danger">
+            <h2 className="font-semibold text-red-700">
               Error loading job titles
             </h2>
             <p className="mt-1 text-sm text-danger/80">{titlesError}</p>
@@ -312,7 +372,9 @@ export default function RecruiterApplicantsPage() {
           selectedJobId={selectedJobId}
           loadingApplications={loadingApplications}
           applicationsError={summaryError ?? applicationsError}
+          onReload={() => setReloadKey((key) => key + 1)}
           retryingFailed={retryingFailed}
+          retryError={retryError}
           processingStatus={processingStatus}
           onRetryFailed={handleRetryFailed}
           applications={applications}
@@ -330,6 +392,8 @@ export default function RecruiterApplicantsPage() {
           sortBy={sortBy}
           onSortByChange={(value) => {
             setSortBy(value);
+            // Best first: rank 1 on top, highest score and newest first.
+            setSortOrder(value === "rankPosition" ? "asc" : "desc");
             setPage(1);
           }}
           sortOrder={sortOrder}

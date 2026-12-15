@@ -7,7 +7,7 @@ import {
   CheckCircle,
   ChevronDown,
   Loader2,
-  Sparkles,
+  ScanSearch,
   Users,
   XCircle,
 } from "lucide-react";
@@ -91,7 +91,7 @@ export default function ShortlistedPage() {
               toast.type === "error"
                 ? "bg-[#E63946]"
                 : toast.type === "info"
-                  ? "bg-[#1E6FFF]"
+                  ? "bg-[#1557D8]"
                   : "bg-[#00B37E]"
             }`}
           >
@@ -108,10 +108,10 @@ export default function ShortlistedPage() {
             <button
               type="button"
               onClick={handleBack}
-              className="mb-1.5 inline-flex items-center gap-1 text-[12px] text-[#6B7A99] transition-colors hover:text-[#0D1B2A]"
+              className="mb-1.5 inline-flex items-center gap-1 text-[12px] text-[#4A5568] transition-colors hover:text-[#0D1B2A]"
             >
-              <ChevronLeft size={14} />
-              Back to {activeJobLabel}
+              <ChevronLeft size={14} aria-hidden="true" />
+              {selectedJobId ? `Open ${activeJobLabel}` : "Back"}
             </button>
             <div className="flex flex-wrap items-center gap-3">
               <h1 className="font-syne text-[20px] font-bold leading-tight text-[#0D1B2A]">
@@ -123,14 +123,20 @@ export default function ShortlistedPage() {
                 </span>
               )}
             </div>
-            <p className="mt-0.5 text-[13px] text-[#6B7A99]">
-              {job.company} · {job.department} · {job.applicantsCount}{" "}
-              applicants
-            </p>
+            {job.company ? (
+              <p className="mt-0.5 text-[13px] text-[#4A5568]">
+                {[job.company, job.department].filter(Boolean).join(" · ")}
+                {" · "}
+                {job.applicantsCount}{" "}
+                {job.applicantsCount === 1 ? "applicant" : "applicants"}
+              </p>
+            ) : (
+              <p className="mt-0.5 text-[13px] text-[#4A5568]">Loading job…</p>
+            )}
           </div>
 
           <label className="flex w-full flex-col gap-1 sm:w-72">
-            <span className="text-[11px] font-semibold uppercase tracking-wide text-[#6B7A99]">
+            <span className="text-xs font-semibold text-[#4A5568]">
               Select job
             </span>
             <div className="relative">
@@ -158,7 +164,7 @@ export default function ShortlistedPage() {
               </select>
               <ChevronDown
                 size={15}
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#6B7A99]"
+                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#4A5568]"
               />
             </div>
           </label>
@@ -175,8 +181,8 @@ export default function ShortlistedPage() {
                 <span className="h-1.5 w-1.5 rounded-full bg-[#00B37E]" />
                 {stats.totalShortlisted} shortlisted
               </span>
-              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#E2E8F0] bg-white px-3 py-1 text-[12px] font-medium text-[#6B7A99]">
-                <Sparkles size={11} className="text-[#00C2D1]" />
+              <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-[#E2E8F0] bg-white px-3 py-1 text-[12px] font-medium text-[#4A5568]">
+                <ScanSearch size={11} className="text-[#00C2D1]" />
                 {stats.aiSelected} by AI · {stats.manuallyAdded} manual
               </span>
             </div>
@@ -184,15 +190,15 @@ export default function ShortlistedPage() {
             <div className="flex flex-wrap items-center gap-2">
               {shortlisted.length > 1 && (
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[12px] text-[#6B7A99]">Sort:</span>
+                  <span className="text-[12px] text-[#4A5568]">Sort:</span>
                   {SORT_OPTIONS.map((opt) => (
                     <button
                       key={opt.value}
                       onClick={() => setSortBy(opt.value)}
-                      className={`rounded-lg px-3 py-1.5 text-[12px] font-medium transition-all duration-150 ${
+                      className={`rounded-lg px-3 py-1.5 text-[12px] font-medium transition duration-150 ${
                         sortBy === opt.value
-                          ? "bg-[#1E6FFF] text-white"
-                          : "border border-[#E2E8F0] bg-white text-[#6B7A99] hover:border-[#1E6FFF] hover:text-[#1E6FFF]"
+                          ? "bg-[#1557D8] text-white"
+                          : "border border-[#E2E8F0] bg-white text-[#4A5568] hover:border-[#1E6FFF] hover:text-[#1E6FFF]"
                       }`}
                     >
                       {opt.label}
@@ -204,10 +210,10 @@ export default function ShortlistedPage() {
               <button
                 type="button"
                 onClick={() => setShowRejectedPanel(!showRejectedPanel)}
-                className={`inline-flex items-center gap-2 whitespace-nowrap rounded-xl border px-4 py-1.5 text-[13px] font-medium transition-all duration-200 ${
+                className={`inline-flex items-center gap-2 whitespace-nowrap rounded-xl border px-4 py-1.5 text-[13px] font-medium transition duration-200 ${
                   showRejectedPanel
-                    ? "border-[#1E6FFF] bg-[#EEF4FF] text-[#1E6FFF]"
-                    : "border-[#E2E8F0] bg-white text-[#6B7A99] hover:border-[#1E6FFF] hover:text-[#1E6FFF]"
+                    ? "border-[#1E6FFF] bg-[#EEF4FF] text-[#1557D8]"
+                    : "border-[#E2E8F0] bg-white text-[#4A5568] hover:border-[#1E6FFF] hover:text-[#1E6FFF]"
                 }`}
               >
                 {showRejectedPanel ? (
@@ -228,8 +234,8 @@ export default function ShortlistedPage() {
             <section className="flex min-w-0 flex-1 flex-col self-stretch">
               {isLoadingShortlisted ? (
                 <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-[#E2E8F0] bg-white p-8">
-                  <Loader2 className="h-6 w-6 animate-spin text-[#1E6FFF]" />
-                  <p className="mt-3 text-[13px] text-[#6B7A99]">
+                  <Loader2 className="h-6 w-6 animate-spin text-[#1557D8]" />
+                  <p className="mt-3 text-[13px] text-[#4A5568]">
                     Loading shortlisted candidates…
                   </p>
                 </div>
@@ -238,7 +244,7 @@ export default function ShortlistedPage() {
                   <p className="font-syne text-[15px] font-semibold text-[#E63946]">
                     Failed to load shortlisted candidates
                   </p>
-                  <p className="mt-1.5 text-[13px] text-[#6B7A99]">
+                  <p className="mt-1.5 text-[13px] text-[#4A5568]">
                     {shortlistedError}
                   </p>
                 </div>
@@ -250,13 +256,13 @@ export default function ShortlistedPage() {
                   <p className="font-syne text-[15px] font-semibold text-[#0D1B2A]">
                     No candidates shortlisted yet
                   </p>
-                  <p className="mx-auto mt-1.5 max-w-xs text-[13px] text-[#6B7A99]">
+                  <p className="mx-auto mt-1.5 max-w-xs text-[13px] text-[#4A5568]">
                     Open the candidate pool to manually add candidates the AI
                     missed
                   </p>
                   <button
                     onClick={() => setShowRejectedPanel(true)}
-                    className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-[#1E6FFF] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#1660E0]"
+                    className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-[#1557D8] px-5 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-[#1146B0]"
                   >
                     View Candidate Pool
                   </button>

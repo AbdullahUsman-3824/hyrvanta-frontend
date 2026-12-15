@@ -1,4 +1,4 @@
-import { Sparkles, Users, Star, CalendarCheck2 } from "lucide-react";
+import { ScanSearch, Users, Star, CalendarCheck2 } from "lucide-react";
 
 interface QuickStatsProps {
   totalApplicants: number;
@@ -21,28 +21,28 @@ export default function QuickStats({
       label: "Total Applicants",
       value: totalApplicants,
       icon: Users,
-      tone: "text-primary bg-primary/10",
+      tone: "text-primary-dark bg-primary/10",
       sub: "",
     },
     {
       label: "AI Screened",
       value: aiScreened,
-      icon: Sparkles,
-      tone: "text-cyan bg-cyan/10",
+      icon: ScanSearch,
+      tone: "text-cyan-800 bg-cyan/10",
       sub: `${screenedPct}%`,
     },
     {
       label: "Shortlisted",
       value: shortlisted,
       icon: Star,
-      tone: "text-warning bg-warning/10",
+      tone: "text-amber-800 bg-warning/10",
       sub: "",
     },
     {
       label: "Interviews Scheduled",
       value: interviews,
       icon: CalendarCheck2,
-      tone: "text-success bg-success/10",
+      tone: "text-green-800 bg-success/10",
       sub: "",
     },
   ];

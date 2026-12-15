@@ -44,7 +44,7 @@ export default function BottomActionBar({
           </button>
           <button
             type="button"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-white hover:bg-primary/90"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-midnight hover:bg-primary/90"
           >
             <CalendarPlus className="h-4 w-4" />
             Schedule Interview
@@ -52,7 +52,7 @@ export default function BottomActionBar({
           <button
             type="button"
             onClick={onReject}
-            className="rounded-lg border border-danger/25 px-3 py-2 text-sm font-medium text-danger hover:bg-danger/5"
+            className="rounded-lg border border-danger/25 px-3 py-2 text-sm font-medium text-red-700 hover:bg-danger/5"
           >
             Reject
           </button>

@@ -61,7 +61,7 @@ export default function EditJobPage() {
     return (
       <div className="flex min-h-screen items-center justify-center bg-surface p-6 text-midnight">
         <div className="flex items-center gap-3 text-slate">
-          <Loader2 className="h-5 w-5 animate-spin text-primary" />
+          <Loader2 className="h-5 w-5 animate-spin text-primary-dark" />
           Loading job details...
         </div>
       </div>
@@ -71,7 +71,7 @@ export default function EditJobPage() {
   if (loadError) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-surface p-6 text-midnight">
-        <div className="rounded-xl border border-danger/20 bg-danger/5 p-4 text-sm text-danger">
+        <div className="rounded-xl border border-danger/20 bg-danger/5 p-4 text-sm text-red-700">
           <div className="flex items-center gap-2">
             <TriangleAlert className="h-4 w-4" />
             <span>{loadError}</span>

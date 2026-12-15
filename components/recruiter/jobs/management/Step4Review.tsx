@@ -57,7 +57,7 @@ export default function Step4Review({
           <button
             type="button"
             onClick={() => onEditStep(1)}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-primary"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-primary-dark"
           >
             <Edit3 className="h-4 w-4" /> Edit
           </button>
@@ -96,7 +96,7 @@ export default function Step4Review({
           <button
             type="button"
             onClick={() => onEditStep(2)}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-primary"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-primary-dark"
           >
             <Edit3 className="h-4 w-4" /> Edit
           </button>
@@ -126,7 +126,7 @@ export default function Step4Review({
             {selectedSkills.length > 0 ? (
               <div className="overflow-hidden rounded-lg border border-slate/15">
                 <table className="min-w-full divide-y divide-slate/10 text-sm">
-                  <thead className="bg-surface text-left text-xs uppercase tracking-[0.14em] text-slate">
+                  <thead className="bg-surface text-left text-xs tracking-[0.14em] text-slate">
                     <tr>
                       <th className="px-4 py-3">Skill</th>
                       <th className="px-4 py-3">Category</th>
@@ -144,7 +144,7 @@ export default function Step4Review({
                           {capitalize(skill.category)}
                         </td>
                         <td className="px-4 py-3">
-                          <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary">
+                          <span className="rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold text-primary-dark">
                             {skill.importance.toLowerCase()}
                           </span>
                         </td>
@@ -178,7 +178,7 @@ export default function Step4Review({
           <button
             type="button"
             onClick={() => onEditStep(3)}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-primary"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-primary-dark"
           >
             <Edit3 className="h-4 w-4" /> Edit
           </button>
@@ -187,7 +187,7 @@ export default function Step4Review({
           <p>
             <span className="text-slate">Auto-shortlist:</span>{" "}
             <span
-              className={`rounded-full px-2 py-0.5 text-xs font-semibold ${enableAutoShortlist ? "bg-success/10 text-success" : "bg-slate/15 text-slate"}`}
+              className={`rounded-full px-2 py-0.5 text-xs font-semibold ${enableAutoShortlist ? "bg-success/10 text-green-800" : "bg-slate/15 text-slate"}`}
             >
               {enableAutoShortlist ? "On" : "Off"}
             </span>
@@ -199,7 +199,7 @@ export default function Step4Review({
           <p>
             <span className="text-slate">AI interview:</span>{" "}
             <span
-              className={`rounded-full px-2 py-0.5 text-xs font-semibold ${enableAiInterview ? "bg-success/10 text-success" : "bg-slate/15 text-slate"}`}
+              className={`rounded-full px-2 py-0.5 text-xs font-semibold ${enableAiInterview ? "bg-success/10 text-green-800" : "bg-slate/15 text-slate"}`}
             >
               {enableAiInterview ? "On" : "Off"}
             </span>
@@ -213,7 +213,7 @@ export default function Step4Review({
 
       <div className="grid gap-4 md:grid-cols-2">
         {/* Publish Now - primary action */}
-        <div className="rounded-xl bg-primary p-6 text-white shadow-sm">
+        <div className="rounded-xl bg-primary p-6 text-midnight shadow-sm">
           <div className="flex items-center gap-2">
             <Rocket className="h-5 w-5" />
             <h4 className="font-syne text-lg font-semibold">Publish Now</h4>
@@ -228,7 +228,7 @@ export default function Step4Review({
             type="button"
             onClick={() => setShowPublishConfirm(true)}
             disabled={isSubmitting}
-            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-primary hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-primary-dark hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
             {isSubmitting ? "Publishing..." : "Publish Job Post"}
@@ -238,20 +238,20 @@ export default function Step4Review({
         {/* Save as Draft - secondary action */}
         <div className="rounded-xl border border-slate/20 bg-white p-6 shadow-sm">
           <div className="flex items-center gap-2">
-            <Save className="h-5 w-5 text-primary" />
+            <Save className="h-5 w-5 text-primary-dark" />
             <h4 className="font-syne text-lg font-semibold text-midnight">
               Save as Draft
             </h4>
           </div>
           <p className="mt-1 text-sm text-slate">Save and publish later</p>
           <p className="mt-1 text-xs text-slate/70">
-            Saved to your Drafts tab — visible only to your team.
+            Saved to your drafts. Only your team can see it.
           </p>
           <button
             type="button"
             onClick={onSaveDraft}
             disabled={isSubmitting}
-            className="mt-4 inline-flex items-center gap-2 rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-primary/5 disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-4 inline-flex items-center gap-2 rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary-dark hover:bg-primary/5 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
             {isSubmitting ? "Saving..." : "Save as Draft"}
@@ -259,12 +259,12 @@ export default function Step4Review({
         </div>
       </div>
 
-      {error && <p className="text-sm font-medium text-danger">{error}</p>}
+      {error && <p className="text-sm font-medium text-red-700">{error}</p>}
 
       <div>
         <Link
           href="/recruiter/jobs/preview"
-          className="text-sm font-semibold text-primary hover:underline"
+          className="text-sm font-semibold text-primary-dark hover:underline"
         >
           Preview Post
         </Link>
@@ -273,6 +273,7 @@ export default function Step4Review({
       {/* Publish confirmation modal */}
       {showPublishConfirm && (
         <div
+      role="presentation"
           className="fixed inset-0 z-50 flex items-center justify-center bg-midnight/40 p-4"
           onClick={() => setShowPublishConfirm(false)}
         >
@@ -282,7 +283,7 @@ export default function Step4Review({
           >
             <div className="mb-4 flex items-start justify-between">
               <div className="flex items-center gap-2">
-                <div className="rounded-full bg-primary/10 p-2 text-primary">
+                <div className="rounded-full bg-primary/10 p-2 text-primary-dark">
                   <Rocket className="h-5 w-5" />
                 </div>
                 <h4 className="font-syne text-lg font-semibold text-midnight">
@@ -313,7 +314,7 @@ export default function Step4Review({
               <button
                 type="button"
                 onClick={handleConfirmPublish}
-                className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90"
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-midnight hover:bg-primary/90"
               >
                 <Rocket className="h-4 w-4" /> Yes, publish
               </button>

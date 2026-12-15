@@ -165,7 +165,7 @@ export default function SignupForm() {
     setIsLoading(true);
 
     try {
-      const response = await authService.register({
+      await authService.register({
         fullName: trimmedFullName,
         email: trimmedEmail,
         password: formData.password,
@@ -173,25 +173,18 @@ export default function SignupForm() {
         role: formData.role ?? "recruiter",
       });
 
-      console.log(response);
-
       showToast(
         "Registration successful. Check your email for the OTP code.",
         "success",
       );
 
       if (typeof window !== "undefined") {
-        sessionStorage.setItem(
-          PENDING_SIGNUP_KEY,
-          JSON.stringify({
-            email: trimmedEmail,
-            password: formData.password,
-          }),
-        );
+        // Only the email is kept for the next step; never the password.
+        sessionStorage.setItem(PENDING_SIGNUP_KEY, trimmedEmail);
       }
 
       await wait(1500);
-      router.push(`/verify-email?email=${encodeURIComponent(trimmedEmail)}`);
+      router.push("/verify-email");
     } catch (error) {
       const rawMessage =
         error instanceof Error

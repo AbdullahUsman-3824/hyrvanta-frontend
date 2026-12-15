@@ -1,126 +1,116 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { Briefcase, Users, Star, CalendarCheck, Clock } from "lucide-react";
-import { useEffect, useState } from "react";
+import { Briefcase, Users, Star, CalendarCheck, UserCheck } from "lucide-react";
+import { useRecruiterDashboard } from "@/components/recruiter/dashboard/RecruiterDashboardData";
 
 interface StatCardProps {
   icon: React.ReactNode;
-  value: string;
+  value: number | null;
   label: string;
-  subText: string;
-  subColor: "green" | "slate" | "blue";
-  delay: number;
+  subText?: string;
 }
 
-function StatCard({
-  icon,
-  value,
-  label,
-  subText,
-  subColor,
-  delay,
-}: StatCardProps) {
-  const [count, setCount] = useState(0);
-  const targetValue = parseFloat(value);
-
-  useEffect(() => {
-    const duration = 1500; // 1.5 seconds
-    const steps = 60;
-    const increment = targetValue / steps;
-    let current = 0;
-
-    const timer = setInterval(() => {
-      current += increment;
-      if (current >= targetValue) {
-        setCount(targetValue);
-        clearInterval(timer);
-      } else {
-        setCount(current);
-      }
-    }, duration / steps);
-
-    return () => clearInterval(timer);
-  }, [targetValue]);
-
-  const subColors = {
-    green: "text-success",
-    slate: "text-slate",
-    blue: "text-primary",
-  };
-
-  const displayValue = value.includes(".")
-    ? count.toFixed(1)
-    : Math.round(count).toString();
-
+function StatCard({ icon, value, label, subText }: StatCardProps) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5, delay }}
-      whileHover={{ y: -2 }}
-      className="bg-white rounded-xl border border-gray-200 p-6 hover:shadow-lg transition-all"
-    >
+    <div className="bg-white rounded-xl border border-gray-200 p-6">
       <div className="flex items-start justify-between mb-4">
         <div className="p-2.5 rounded-lg bg-surface">{icon}</div>
       </div>
 
       <div className="space-y-1">
-        <h3 className="font-syne text-3xl font-semibold text-midnight">
-          {displayValue}
-        </h3>
-        <p className="text-slate text-sm font-medium">{label}</p>
-        <p className={`text-xs font-medium ${subColors[subColor]}`}>
-          {subText}
+        <p className="font-syne text-3xl font-semibold text-midnight tabular-nums">
+          {value === null ? (
+            <span
+              className="inline-block h-8 w-12 motion-safe:animate-pulse rounded bg-surface align-middle"
+              aria-label="Loading"
+            />
+          ) : (
+            value
+          )}
         </p>
+        <h3 className="text-slate text-sm font-medium">{label}</h3>
+        {subText && (
+          <p className="text-xs font-medium text-slate">{subText}</p>
+        )}
       </div>
-    </motion.div>
+    </div>
   );
 }
 
+function percentOf(part: number, whole: number): string | undefined {
+  if (whole === 0) return undefined;
+  return `${Math.round((part / whole) * 100)}% of applicants`;
+}
+
 export default function StatsRow() {
-  const stats = [
+  const { data, isLoading, error, reload } = useRecruiterDashboard();
+
+  if (error) {
+    return (
+      <div
+        role="alert"
+        className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/20 bg-danger/10 p-4 text-sm text-red-700"
+      >
+        <span>Couldn&apos;t load your hiring numbers. {error}</span>
+        <button
+          type="button"
+          onClick={reload}
+          className="rounded-lg border border-danger/30 bg-white px-3 py-1.5 font-medium"
+        >
+          Try again
+        </button>
+      </div>
+    );
+  }
+
+  const stats = isLoading ? null : data?.stats ?? null;
+
+  const cards: StatCardProps[] = [
     {
-      icon: <Briefcase className="w-5 h-5 text-primary" />,
-      value: "8",
+      icon: <Briefcase className="w-5 h-5 text-primary-dark" />,
+      value: stats?.activeJobs ?? null,
       label: "Active Job Posts",
-      subText: "+2 this week",
-      subColor: "green" as const,
+      subText: stats ? `of ${stats.totalJobs} jobs` : undefined,
     },
     {
-      icon: <Users className="w-5 h-5 text-cyan" />,
-      value: "248",
+      icon: <Users className="w-5 h-5 text-cyan-800" />,
+      value: stats?.totalApplicants ?? null,
       label: "Total Applicants",
-      subText: "+34 today",
-      subColor: "green" as const,
+      subText: stats
+        ? stats.newApplicantsToday > 0
+          ? `+${stats.newApplicantsToday} today`
+          : "across all jobs"
+        : undefined,
     },
     {
-      icon: <Star className="w-5 h-5 text-warning" />,
-      value: "38",
+      icon: <Star className="w-5 h-5 text-amber-800" />,
+      value: stats?.shortlisted ?? null,
       label: "Shortlisted",
-      subText: "15% of total",
-      subColor: "slate" as const,
+      subText: stats
+        ? percentOf(stats.shortlisted, stats.totalApplicants)
+        : undefined,
     },
     {
-      icon: <CalendarCheck className="w-5 h-5 text-success" />,
-      value: "12",
-      label: "Scheduled Interviews",
-      subText: "3 today",
-      subColor: "blue" as const,
+      icon: <CalendarCheck className="w-5 h-5 text-green-800" />,
+      value: stats?.interviewing ?? null,
+      label: "In Interview Stage",
     },
     {
-      icon: <Clock className="w-5 h-5 text-primary" />,
-      value: "8.4",
-      label: "Avg Days to Hire",
-      subText: "-2.1 days vs last month",
-      subColor: "green" as const,
+      icon: <UserCheck className="w-5 h-5 text-primary-dark" />,
+      value: stats?.hired ?? null,
+      label: "Hired",
+      subText: stats
+        ? stats.avgDaysToHire !== null
+          ? `avg ${stats.avgDaysToHire} days to hire`
+          : percentOf(stats.hired, stats.totalApplicants)
+        : undefined,
     },
   ];
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-      {stats.map((stat, index) => (
-        <StatCard key={index} {...stat} delay={index * 0.1} />
+      {cards.map((card) => (
+        <StatCard key={card.label} {...card} />
       ))}
     </div>
   );

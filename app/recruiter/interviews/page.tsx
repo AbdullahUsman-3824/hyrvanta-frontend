@@ -36,16 +36,26 @@ export default function InterviewsPage() {
   return (
     <div className="min-h-screen bg-[#F4F7FF] p-6">
       <div className="mx-auto max-w-6xl space-y-5">
-        <div className="flex flex-wrap gap-2">
+        <div>
+          <h1 className="font-syne text-2xl font-bold text-midnight">
+            Interviews
+          </h1>
+          <p className="mt-1 text-sm text-slate-600">
+            Send invitations, handle extension requests, and follow interviews
+            in progress.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-2" role="group" aria-label="Interview lists">
           {TABS.map((tab) => (
             <button
               key={tab.key}
               type="button"
               onClick={() => setActiveTab(tab.key)}
-              className={`rounded-lg px-3 py-2 text-sm font-semibold ${
+              aria-pressed={activeTab === tab.key}
+              className={`rounded-lg px-3 py-2 text-sm font-semibold transition-colors ${
                 activeTab === tab.key
-                  ? "bg-[#1E6FFF] text-white"
-                  : "bg-white text-[#6B7A99] hover:bg-[#EAF0FF]"
+                  ? "bg-[#1557D8] text-white"
+                  : "bg-white text-[#4A5568] hover:bg-[#EAF0FF]"
               }`}
             >
               {tab.label}
@@ -57,7 +67,7 @@ export default function InterviewsPage() {
         {activeTab === "requests" && (
           <ExtensionRequestsTab onToast={showToast} />
         )}
-                {activeTab === "active" && <ActiveCompletedTab onToast={showToast} />}
+        {activeTab === "active" && <ActiveCompletedTab onToast={showToast} />}
       </div>
 
       <Toast

@@ -26,8 +26,11 @@ export const authService = {
     });
   },
 
-  verifyEmailOtp(payload: VerifyEmailOtpPayload): Promise<MessageResponse> {
-    return apiRequest<MessageResponse>(API.auth.verifyEmailOtp, {
+  // Verifying also signs the user in (the server sets the session cookie).
+  verifyEmailOtp(
+    payload: VerifyEmailOtpPayload,
+  ): Promise<MessageResponse & LoginResponse> {
+    return apiRequest<MessageResponse & LoginResponse>(API.auth.verifyEmailOtp, {
       method: "POST",
       data: payload,
     });

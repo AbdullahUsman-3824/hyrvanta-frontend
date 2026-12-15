@@ -1,8 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { Camera, Clock3, Globe2, Mail, Phone } from "lucide-react";
-import SettingRow from "@/components/candidate/settings/SettingRow";
+import { useCallback, useId, useMemo, useState } from "react";
 import { useAppSelector } from "@/store/hooks";
 import { authRepository } from "@/repositories/auth.repository";
 import { userService } from "@/services/user.service";
@@ -13,49 +11,53 @@ type ToastState = {
   type: "success" | "error" | "info";
 } | null;
 
+const inputClass =
+  "w-full rounded-lg border border-slate/30 px-3 py-2 text-sm text-midnight focus:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary/30 md:w-80";
+
 export default function AccountTab() {
   const { user } = useAppSelector((state) => state.auth);
-  const [phone, setPhone] = useState("");
-  const [designation, setDesignation] = useState(
-    "Senior Talent Acquisition Manager",
-  );
-  const [language, setLanguage] = useState("en");
-  const [timezone, setTimezone] = useState("WAT");
+  const nameId = useId();
+  const phoneId = useId();
+  const [fullName, setFullName] = useState(user?.fullName ?? "");
+  const [phone, setPhone] = useState(user?.phone ?? "");
+  const [loadedUser, setLoadedUser] = useState(user);
   const [saving, setSaving] = useState(false);
   const [toast, setToast] = useState<ToastState>(null);
 
   const closeToast = useCallback(() => setToast(null), []);
 
-  useEffect(() => {
-    if (user?.phone) setPhone(user.phone);
+  // Refill the form when the signed-in profile arrives or is refreshed.
+  if (user !== loadedUser) {
+    setLoadedUser(user);
+    setFullName(user?.fullName ?? "");
+    setPhone(user?.phone ?? "");
+  }
+
+  const initials = useMemo(() => {
+    const source = user?.fullName ?? user?.email ?? "";
+    return (
+      source
+        .split(/\s+/)
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0]?.toUpperCase())
+        .join("") || "?"
+    );
   }, [user]);
-
-  const displayName = useMemo(
-    () => user?.fullName ?? user?.name ?? user?.email?.split("@")[0] ?? "User",
-    [user],
-  );
-
-  const displayEmail = useMemo(
-    () => user?.email ?? "No email available",
-    [user],
-  );
 
   const handleSave = async () => {
     if (!user?.id) return;
     setSaving(true);
     try {
       await userService.updateUser(user.id, {
-        fullName: user.fullName,
+        fullName: fullName.trim() || undefined,
         phone: phone.trim() || undefined,
       });
       await authRepository.refreshProfile();
-      setToast({
-        message: "Account settings saved successfully!",
-        type: "success",
-      });
+      setToast({ message: "Account details saved.", type: "success" });
     } catch (err) {
       const message =
-        err instanceof Error ? err.message : "Failed to save changes.";
+        err instanceof Error ? err.message : "Could not save your details.";
       setToast({ message, type: "error" });
     } finally {
       setSaving(false);
@@ -74,110 +76,78 @@ export default function AccountTab() {
       )}
 
       <section className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5">
-        <div className="flex flex-col gap-5 md:flex-row md:items-center">
-          <div className="relative">
-            <div className="h-24 w-24 rounded-full bg-gradient-to-br from-primary to-cyan" />
-            <button
-              type="button"
-              aria-label="Upload profile photo"
-              className="absolute bottom-0 right-0 rounded-full bg-primary p-2 text-white shadow-lg"
-            >
-              <Camera className="h-4 w-4" />
-            </button>
+        <div className="flex items-center gap-4">
+          <div
+            aria-hidden="true"
+            className="flex h-16 w-16 items-center justify-center rounded-full bg-midnight font-syne text-xl font-bold text-white"
+          >
+            {initials}
           </div>
-
           <div className="space-y-1">
-            <p className="text-lg font-semibold text-midnight">{displayName}</p>
-            <div className="flex flex-wrap items-center gap-2 text-sm text-slate">
-              <Mail className="h-4 w-4" />
-              <span>{displayEmail}</span>
-              <button
-                type="button"
-                className="font-semibold text-primary hover:text-primary/80"
-              >
-                Change Email
-              </button>
-            </div>
+            <p className="text-lg font-semibold text-midnight">
+              {user?.fullName ?? "Your account"}
+            </p>
+            <p className="text-sm text-slate-700">
+              {user?.email ?? "No email on file"}
+            </p>
           </div>
         </div>
       </section>
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5">
-        <SettingRow
-          label="Phone"
-          description="Used for interview and candidate communication alerts."
-        >
-          <div className="flex items-center gap-2">
-            <Phone className="h-4 w-4 text-slate" />
-            <input
-              value={phone}
-              onChange={(event) => setPhone(event.target.value)}
-              placeholder="+923001234567"
-              className="rounded-lg border border-slate/30 px-3 py-2 text-sm text-midnight focus:border-primary focus:outline-none"
-            />
-          </div>
-        </SettingRow>
-
-        <SettingRow
-          label="Designation"
-          description="Your role shown in candidate communication context."
-        >
+      <form
+        className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void handleSave();
+        }}
+      >
+        <div className="flex flex-col gap-2 border-b border-slate/20 py-4 md:flex-row md:items-center md:justify-between">
+          <label htmlFor={nameId} className="font-semibold text-midnight">
+            Full name
+          </label>
           <input
-            value={designation}
-            onChange={(event) => setDesignation(event.target.value)}
-            className="w-full rounded-lg border border-slate/30 px-3 py-2 text-sm text-midnight focus:border-primary focus:outline-none md:w-80"
+            id={nameId}
+            value={fullName}
+            onChange={(event) => setFullName(event.target.value)}
+            autoComplete="name"
+            className={inputClass}
           />
-        </SettingRow>
+        </div>
 
-        <SettingRow
-          label="Language"
-          description="Preferred recruiter portal language."
-        >
-          <div className="flex items-center gap-2">
-            <Globe2 className="h-4 w-4 text-slate" />
-            <select
-              value={language}
-              onChange={(event) => setLanguage(event.target.value)}
-              className="rounded-lg border border-slate/30 px-3 py-2 text-sm text-midnight focus:border-primary focus:outline-none"
-            >
-              <option value="en">English</option>
-              <option value="fr">French</option>
-              <option value="es">Spanish</option>
-            </select>
+        <div className="flex flex-col gap-2 py-4 md:flex-row md:items-center md:justify-between">
+          <div>
+            <label htmlFor={phoneId} className="font-semibold text-midnight">
+              Phone
+            </label>
+            <p className="text-sm text-slate-700">
+              Used for interview and candidate alerts.
+            </p>
           </div>
-        </SettingRow>
+          <input
+            id={phoneId}
+            type="tel"
+            value={phone}
+            onChange={(event) => setPhone(event.target.value)}
+            placeholder="+923001234567"
+            autoComplete="tel"
+            className={inputClass}
+          />
+        </div>
 
-        <SettingRow
-          label="Timezone"
-          description="Used for scheduling interviews and reminders."
-        >
-          <div className="flex items-center gap-2">
-            <Clock3 className="h-4 w-4 text-slate" />
-            <select
-              value={timezone}
-              onChange={(event) => setTimezone(event.target.value)}
-              className="rounded-lg border border-slate/30 px-3 py-2 text-sm text-midnight focus:border-primary focus:outline-none"
-            >
-              <option value="WAT">(GMT+01:00) West Africa Time</option>
-              <option value="UTC">
-                (GMT+00:00) Coordinated Universal Time
-              </option>
-              <option value="EST">(GMT-05:00) Eastern Time</option>
-            </select>
-          </div>
-        </SettingRow>
+        <p className="text-sm text-slate-700">
+          To change your email address, contact support.
+        </p>
 
         <div className="mt-6 flex justify-end">
           <button
-            type="button"
-            onClick={() => void handleSave()}
+            type="submit"
             disabled={saving}
-            className="rounded-lg bg-primary px-6 py-2 text-sm font-semibold text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="rounded-lg bg-primary px-6 py-2 text-sm font-semibold text-midnight transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {saving ? "Saving…" : "Save Changes"}
+            {saving ? "Saving…" : "Save changes"}
           </button>
         </div>
-      </section>
+      </form>
     </div>
   );
 }

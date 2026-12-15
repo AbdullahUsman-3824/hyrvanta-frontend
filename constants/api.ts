@@ -13,6 +13,7 @@ export const API = {
     getAll: "/users",
     getOne: (id: string) => `/users/${id}`,
     update: (id: string) => `/users/${id}`,
+    changePassword: (id: string) => `/users/${id}/password`,
     delete: (id: string) => `/users/${id}`,
   },
   company: {
@@ -29,6 +30,9 @@ export const API = {
     listPublic: "/public/companies",
     listPublicJobs: (slug: string) =>
       `/public/companies/${encodeURIComponent(slug)}/jobs`,
+  },
+  dashboard: {
+    recruiter: "/dashboard/recruiter",
   },
   jobs: {
     list: "/jobs",

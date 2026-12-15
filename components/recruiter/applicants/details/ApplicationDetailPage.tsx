@@ -18,7 +18,6 @@ import {
   Link2,
   ExternalLink,
   Calendar,
-  Hash,
   CheckCircle2,
   XCircle,
   Clock,
@@ -106,28 +105,28 @@ function displayRecommendation(rec: AiRecommendation): string {
 }
 
 function recommendationTone(rec: AiRecommendation): string {
-  if (rec === "STRONG_MATCH") return "bg-success/10 text-success";
-  if (rec === "GOOD_MATCH") return "bg-primary/10 text-primary";
-  if (rec === "AVERAGE_MATCH") return "bg-warning/15 text-warning";
-  return "bg-danger/10 text-danger";
+  if (rec === "STRONG_MATCH") return "bg-success/10 text-green-800";
+  if (rec === "GOOD_MATCH") return "bg-primary/10 text-primary-dark";
+  if (rec === "AVERAGE_MATCH") return "bg-warning/15 text-amber-800";
+  return "bg-danger/10 text-red-700";
 }
 
 function statusTone(status: ApplicationStatus): string {
   if (status === "REJECTED" || status === "WITHDRAWN")
-    return "bg-danger/10 text-danger";
+    return "bg-danger/10 text-red-700";
   if (status === "INTERVIEW" || status === "HIRED")
-    return "bg-success/10 text-success";
+    return "bg-success/10 text-green-800";
   if (status === "SHORTLISTED" || status === "OFFER")
-    return "bg-warning/15 text-warning";
-  return "bg-primary/10 text-primary";
+    return "bg-warning/15 text-amber-800";
+  return "bg-primary/10 text-primary-dark";
 }
 
 function processingIcon(val: ProcessingStatusValue | null) {
   if (val === "COMPLETED")
-    return <CheckCircle2 className="h-4 w-4 text-success" />;
-  if (val === "FAILED") return <XCircle className="h-4 w-4 text-danger" />;
+    return <CheckCircle2 className="h-4 w-4 text-green-800" />;
+  if (val === "FAILED") return <XCircle className="h-4 w-4 text-red-700" />;
   if (val === "RUNNING" || val === "PENDING")
-    return <Clock className="h-4 w-4 text-warning" />;
+    return <Clock className="h-4 w-4 text-amber-800" />;
   if (val === "CANCELLED" || val === "SKIPPED")
     return <AlertCircle className="h-4 w-4 text-slate" />;
   return <AlertCircle className="h-4 w-4 text-slate/40" />;
@@ -162,7 +161,7 @@ function SectionCard({
   return (
     <section className="rounded-xl border border-slate/20 bg-white p-5 shadow-sm">
       <div className="flex items-center gap-2 mb-4">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary-dark">
           {icon}
         </span>
         <h2 className="font-syne text-lg font-bold text-midnight">{title}</h2>
@@ -181,7 +180,7 @@ function InfoRow({
 }) {
   return (
     <div className="flex flex-col gap-0.5 sm:flex-row sm:items-start sm:gap-4">
-      <span className="min-w-40 text-xs font-semibold uppercase tracking-wide text-slate">
+      <span className="min-w-40 text-sm font-medium text-slate-700">
         {label}
       </span>
       <span className="text-sm text-midnight">{value ?? "—"}</span>
@@ -207,7 +206,7 @@ function ScoreBar({ label, score }: { label: string; score: number }) {
       </div>
       <div className="h-2 w-full rounded-full bg-surface overflow-hidden">
         <div
-          className={`h-2 rounded-full transition-all ${color}`}
+          className={`h-2 rounded-full transition-[width] ${color}`}
           style={{ width: `${capped}%` }}
         />
       </div>
@@ -224,8 +223,8 @@ function SkillTag({
 }) {
   const cls =
     variant === "matched"
-      ? "bg-success/10 text-success"
-      : "bg-danger/10 text-danger";
+      ? "bg-success/10 text-green-800"
+      : "bg-danger/10 text-red-700";
   return (
     <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${cls}`}>
       {name}
@@ -287,7 +286,7 @@ export default function ApplicationDetailPage() {
     return (
       <div className="flex min-h-screen items-center justify-center">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          <Loader2 className="h-8 w-8 animate-spin text-primary-dark" />
           <p className="text-sm text-slate">Loading application details...</p>
         </div>
       </div>
@@ -301,12 +300,12 @@ export default function ApplicationDetailPage() {
         <div className="mx-auto max-w-5xl">
           <Link
             href="/recruiter/applicants"
-            className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-primary"
+            className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-primary-dark"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Applicants
           </Link>
-          <section className="rounded-xl border border-danger/20 bg-danger/10 p-6 text-danger">
+          <section className="rounded-xl border border-danger/20 bg-danger/10 p-6 text-red-700">
             <h2 className="font-semibold">Error loading application</h2>
             <p className="mt-1 text-sm text-danger/80">
               {error || "Application not found."}
@@ -327,7 +326,7 @@ export default function ApplicationDetailPage() {
           <div className="flex items-center gap-3">
             <Link
               href="/recruiter/applicants"
-              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-primary-dark"
             >
               <ArrowLeft className="h-4 w-4" />
               Applicants
@@ -356,13 +355,13 @@ export default function ApplicationDetailPage() {
           icon={<User className="h-4 w-4" />}
         >
           <div className="grid gap-3 sm:grid-cols-2">
-            <InfoRow label="Full Name" value={candidate.fullName} />
+            <InfoRow label="Full name" value={candidate.fullName} />
             <InfoRow
               label="Email"
               value={
                 <a
                   href={`mailto:${candidate.email}`}
-                  className="inline-flex items-center gap-1 text-primary hover:underline"
+                  className="inline-flex items-center gap-1 text-primary-dark hover:underline"
                 >
                   <Mail className="h-3.5 w-3.5" />
                   {candidate.email}
@@ -375,7 +374,7 @@ export default function ApplicationDetailPage() {
                 candidate.phone ? (
                   <a
                     href={`tel:${candidate.phone}`}
-                    className="inline-flex items-center gap-1 text-primary hover:underline"
+                    className="inline-flex items-center gap-1 text-primary-dark hover:underline"
                   >
                     <Phone className="h-3.5 w-3.5" />
                     {candidate.phone}
@@ -388,7 +387,7 @@ export default function ApplicationDetailPage() {
               value={
                 candidate.location ? (
                   <span className="inline-flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5 text-cyan" />
+                    <MapPin className="h-3.5 w-3.5 text-cyan-800" />
                     {candidate.location}
                   </span>
                 ) : null
@@ -402,7 +401,7 @@ export default function ApplicationDetailPage() {
                     href={candidate.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-primary hover:underline"
+                    className="inline-flex items-center gap-1 text-primary-dark hover:underline"
                   >
                     <Link2 className="h-3.5 w-3.5" />
                     View Profile
@@ -419,7 +418,7 @@ export default function ApplicationDetailPage() {
                     href={candidate.portfolioUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-primary hover:underline"
+                    className="inline-flex items-center gap-1 text-primary-dark hover:underline"
                   >
                     <Globe className="h-3.5 w-3.5" />
                     View Portfolio
@@ -437,20 +436,15 @@ export default function ApplicationDetailPage() {
           icon={<Briefcase className="h-4 w-4" />}
         >
           <div className="grid gap-3 sm:grid-cols-2">
-            <InfoRow label="Job Title" value={job.title} />
             <InfoRow
-              label="Job ID"
+              label="Job title"
               value={
-                <span className="inline-flex items-center gap-1 font-mono text-xs text-slate">
-                  <Hash className="h-3 w-3" />
-                  {job.id}
-                </span>
-              }
-            />
-            <InfoRow
-              label="Job Slug"
-              value={
-                <span className="font-mono text-xs text-slate">{job.slug}</span>
+                <Link
+                  href={`/recruiter/jobs/${job.id}`}
+                  className="font-medium text-primary-dark underline-offset-2 hover:underline"
+                >
+                  {job.title}
+                </Link>
               }
             />
           </div>
@@ -477,7 +471,7 @@ export default function ApplicationDetailPage() {
               value={displaySource(application.source)}
             />
             <InfoRow
-              label="Match Score"
+              label="Match score"
               value={
                 application.matchScore != null
                   ? `${application.matchScore}%`
@@ -485,7 +479,7 @@ export default function ApplicationDetailPage() {
               }
             />
             <InfoRow
-              label="Rank Position"
+              label="Rank position"
               value={
                 application.rankPosition != null
                   ? `#${application.rankPosition}`
@@ -493,12 +487,12 @@ export default function ApplicationDetailPage() {
               }
             />
             <InfoRow
-              label="Auto-Shortlisted"
+              label="Auto-shortlisted"
               value={
                 <span
                   className={
                     application.isAutoShortlisted
-                      ? "text-success font-medium"
+                      ? "text-green-800 font-medium"
                       : "text-slate"
                   }
                 >
@@ -507,7 +501,7 @@ export default function ApplicationDetailPage() {
               }
             />
             <InfoRow
-              label="Applied At"
+              label="Applied at"
               value={
                 <span className="inline-flex items-center gap-1">
                   <Calendar className="h-3.5 w-3.5 text-slate" />
@@ -516,19 +510,11 @@ export default function ApplicationDetailPage() {
               }
             />
             <InfoRow
-              label="Last Updated"
+              label="Last updated"
               value={
                 <span className="inline-flex items-center gap-1">
                   <Calendar className="h-3.5 w-3.5 text-slate" />
                   {formatDateTime(application.updatedAt)}
-                </span>
-              }
-            />
-            <InfoRow
-              label="Application ID"
-              value={
-                <span className="font-mono text-xs text-slate">
-                  {application.id}
                 </span>
               }
             />
@@ -542,14 +528,14 @@ export default function ApplicationDetailPage() {
             icon={<FileText className="h-4 w-4" />}
           >
             <div className="grid gap-3 sm:grid-cols-2">
-              <InfoRow label="File Name" value={resume.fileName} />
+              <InfoRow label="File name" value={resume.fileName} />
               <InfoRow
-                label="Primary Resume"
+                label="Primary resume"
                 value={
                   <span
                     className={
                       resume.isPrimary
-                        ? "text-success font-medium"
+                        ? "text-green-800 font-medium"
                         : "text-slate"
                     }
                   >
@@ -558,7 +544,7 @@ export default function ApplicationDetailPage() {
                 }
               />
               <InfoRow
-                label="Extracted Education"
+                label="Extracted education"
                 value={resume.extractedEducation}
               />
               <InfoRow
@@ -566,7 +552,7 @@ export default function ApplicationDetailPage() {
                 value={formatExperienceMonths(resume.extractedExperience)}
               />
               <InfoRow
-                label="Uploaded At"
+                label="Uploaded at"
                 value={formatDate(resume.uploadedAt)}
               />
               {resume.description && (
@@ -583,7 +569,7 @@ export default function ApplicationDetailPage() {
                   href={resume.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-4 py-2 text-sm font-medium text-primary transition-all hover:bg-primary/10"
+                  className="inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/5 px-4 py-2 text-sm font-medium text-primary-dark transition hover:bg-primary/10"
                 >
                   <FileText className="h-4 w-4" />
                   View Resume
@@ -595,7 +581,7 @@ export default function ApplicationDetailPage() {
             {/* Extracted skills */}
             {resume.extractedSkills && resume.extractedSkills.length > 0 && (
               <div className="mt-4">
-                <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate">
+                <p className="mb-2 text-sm font-semibold text-slate-700">
                   Extracted Skills
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -635,17 +621,17 @@ export default function ApplicationDetailPage() {
 
             {/* Score bars */}
             <div className="space-y-4 mb-6">
-              <ScoreBar label="Overall Score" score={analysis.overallScore} />
+              <ScoreBar label="Overall score" score={analysis.overallScore} />
               <ScoreBar
-                label="Skill Match Score"
+                label="Skill match score"
                 score={analysis.skillMatchScore}
               />
               <ScoreBar
-                label="Experience Score"
+                label="Experience score"
                 score={analysis.experienceScore}
               />
               <ScoreBar
-                label="Education Score"
+                label="Education score"
                 score={analysis.educationScore}
               />
             </div>
@@ -654,7 +640,7 @@ export default function ApplicationDetailPage() {
               {/* Matched skills */}
               {analysis.matchedSkills && analysis.matchedSkills.length > 0 && (
                 <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate">
+                  <p className="mb-2 text-sm font-semibold text-slate-700">
                     Matched Skills
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -672,7 +658,7 @@ export default function ApplicationDetailPage() {
               {/* Missing skills */}
               {analysis.missingSkills && analysis.missingSkills.length > 0 && (
                 <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate">
+                  <p className="mb-2 text-sm font-semibold text-slate-700">
                     Missing Skills
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -690,7 +676,7 @@ export default function ApplicationDetailPage() {
               {/* Strengths */}
               {analysis.strengths && analysis.strengths.length > 0 && (
                 <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate">
+                  <p className="mb-2 text-sm font-semibold text-slate-700">
                     Strengths
                   </p>
                   <ul className="space-y-1">
@@ -699,7 +685,7 @@ export default function ApplicationDetailPage() {
                         key={i}
                         className="flex items-start gap-2 text-sm text-midnight"
                       >
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-success" />
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-green-800" />
                         {s}
                       </li>
                     ))}
@@ -710,7 +696,7 @@ export default function ApplicationDetailPage() {
               {/* Weaknesses */}
               {analysis.weaknesses && analysis.weaknesses.length > 0 && (
                 <div>
-                  <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate">
+                  <p className="mb-2 text-sm font-semibold text-slate-700">
                     Weaknesses
                   </p>
                   <ul className="space-y-1">
@@ -719,7 +705,7 @@ export default function ApplicationDetailPage() {
                         key={i}
                         className="flex items-start gap-2 text-sm text-midnight"
                       >
-                        <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-danger" />
+                        <XCircle className="mt-0.5 h-3.5 w-3.5 shrink-0 text-red-700" />
                         {w}
                       </li>
                     ))}
@@ -731,7 +717,7 @@ export default function ApplicationDetailPage() {
             {/* AI Summary */}
             {analysis.aiSummary && (
               <div className="mt-5 rounded-lg bg-surface p-4">
-                <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate">
+                <p className="mb-1 text-sm font-semibold text-slate-700">
                   AI Summary
                 </p>
                 <p className="text-sm leading-relaxed text-midnight">
@@ -742,7 +728,7 @@ export default function ApplicationDetailPage() {
 
             <div className="mt-4">
               <InfoRow
-                label="Analyzed At"
+                label="Analyzed at"
                 value={formatDateTime(analysis.analyzedAt)}
               />
             </div>

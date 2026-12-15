@@ -13,10 +13,10 @@ import { getCandidateDetails } from "@/repositories/job.repository";
 import { CandidateDetails } from "@/types/job.types";
 
 function statusTone(status: string) {
-  if (status === "Rejected") return "bg-danger/10 text-danger";
-  if (status === "Interview") return "bg-success/10 text-success";
-  if (status === "Shortlisted") return "bg-warning/15 text-warning";
-  return "bg-primary/10 text-primary";
+  if (status === "Rejected") return "bg-danger/10 text-red-700";
+  if (status === "Interview") return "bg-success/10 text-green-800";
+  if (status === "Shortlisted") return "bg-warning/15 text-amber-800";
+  return "bg-primary/10 text-primary-dark";
 }
 
 function mapApplicationStatusToDisplay(status: string): string {
@@ -82,7 +82,7 @@ export default function CandidateDetailsPageComponent() {
     return (
       <div className="flex items-center justify-center min-h-screen">
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="h-8 w-8 animate-spin text-primary" />
+          <Loader2 className="h-8 w-8 animate-spin text-primary-dark" />
           <p className="text-sm text-slate">Loading candidate details...</p>
         </div>
       </div>
@@ -95,11 +95,11 @@ export default function CandidateDetailsPageComponent() {
         <div className="mx-auto max-w-7xl">
           <Link
             href="/recruiter/applicants"
-            className="text-sm font-medium text-primary mb-4 inline-block"
+            className="text-sm font-medium text-primary-dark mb-4 inline-block"
           >
             ← Back to Applicants
           </Link>
-          <section className="rounded-xl border border-danger/20 bg-danger/10 p-6 text-danger">
+          <section className="rounded-xl border border-danger/20 bg-danger/10 p-6 text-red-700">
             <h2 className="font-semibold">Error loading candidate</h2>
             <p className="mt-1 text-sm text-danger/80">
               {error || "Candidate not found."}
@@ -148,7 +148,7 @@ export default function CandidateDetailsPageComponent() {
           <div className="flex items-center gap-3">
             <Link
               href="/recruiter/applicants"
-              className="text-sm font-medium text-primary"
+              className="text-sm font-medium text-primary-dark"
             >
               ← Applicants
             </Link>
@@ -253,7 +253,7 @@ export default function CandidateDetailsPageComponent() {
                 {primaryResume?.extractedSkills?.slice(0, 5).map((skill) => (
                   <span
                     key={skill.name}
-                    className="rounded-full bg-success/10 px-2.5 py-1 text-xs font-medium text-success"
+                    className="rounded-full bg-success/10 px-2.5 py-1 text-xs font-medium text-green-800"
                   >
                     {skill.name}
                   </span>
@@ -286,7 +286,7 @@ export default function CandidateDetailsPageComponent() {
             <div className="rounded-lg bg-surface p-3">
               <p className="text-xs text-slate">Current location</p>
               <p className="mt-1 inline-flex items-center gap-1 font-medium text-midnight">
-                <MapPin className="h-4 w-4 text-cyan" />
+                <MapPin className="h-4 w-4 text-cyan-800" />
                 {candidate.location}
               </p>
             </div>

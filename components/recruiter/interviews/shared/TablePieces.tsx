@@ -75,7 +75,7 @@ export function StatusFilter<T extends string>({
           </option>
         ))}
       </select>
-      <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+      <ChevronDown className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-600" />
     </div>
   );
 }
@@ -100,5 +100,5 @@ export function TableEmpty({ label }: { label: string }) {
 export const tableWrapperClass =
   "overflow-x-auto rounded-2xl border border-slate/15 bg-white shadow-sm";
 export const thClass =
-  "px-5 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500";
+  "px-5 py-3 text-left text-xs font-semibold text-slate-600";
 export const tdClass = "px-5 py-4 align-middle";

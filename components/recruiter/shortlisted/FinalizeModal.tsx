@@ -45,24 +45,24 @@ export default function FinalizeModal({
           <h2 className="font-syne text-[20px] font-bold text-[#0D1B2A] text-center leading-tight">
             Finalize Shortlist?
           </h2>
-          <p className="text-[#6B7A99] text-[13px] text-center mt-1.5">
+          <p className="text-[#4A5568] text-[13px] text-center mt-1.5">
             This will send email notifications to all shortlisted candidates.
           </p>
 
           {/* Stats */}
           <div className="mt-5 grid grid-cols-4 gap-0 bg-[#F8FAFF] rounded-xl overflow-hidden border border-[#EEF2FF]">
             {[
-              { value: stats.totalShortlisted, label: 'Total', color: 'text-[#1E6FFF]' },
+              { value: stats.totalShortlisted, label: 'Total', color: 'text-[#1557D8]' },
               { value: stats.aiSelected, label: 'AI', color: 'text-[#00C2D1]' },
               { value: stats.manuallyAdded, label: 'Manual', color: 'text-[#FF9500]' },
-              { value: stats.totalRejected, label: 'Rejected', color: 'text-[#6B7A99]' },
+              { value: stats.totalRejected, label: 'Rejected', color: 'text-[#4A5568]' },
             ].map((s, i) => (
               <div
                 key={s.label}
                 className={`py-3 text-center ${i < 3 ? 'border-r border-[#EEF2FF]' : ''}`}
               >
                 <p className={`font-syne text-[20px] font-bold ${s.color}`}>{s.value}</p>
-                <p className="text-[#6B7A99] text-[11px] mt-0.5">{s.label}</p>
+                <p className="text-[#4A5568] text-[11px] mt-0.5">{s.label}</p>
               </div>
             ))}
           </div>
@@ -81,7 +81,7 @@ export default function FinalizeModal({
               type="button"
               onClick={handleCancel}
               disabled={isLoading}
-              className="flex-1 h-11 bg-white border border-[#E2E8F0] text-[#6B7A99] rounded-xl text-[13px] hover:border-[#CBD5E1] hover:text-[#0D1B2A] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 h-11 bg-white border border-[#E2E8F0] text-[#4A5568] rounded-xl text-[13px] hover:border-[#CBD5E1] hover:text-[#0D1B2A] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Go Back
             </button>

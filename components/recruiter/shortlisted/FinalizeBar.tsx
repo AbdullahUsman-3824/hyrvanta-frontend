@@ -49,12 +49,12 @@ export default function FinalizeBar({
           <span className="font-syne text-[18px] font-bold text-[#0D1B2A]">
             {stats.totalShortlisted}
           </span>
-          <span className="text-[#6B7A99] text-[12px] ml-1.5">shortlisted</span>
+          <span className="text-[#4A5568] text-[12px] ml-1.5">shortlisted</span>
         </div>
 
         <div className="hidden h-6 w-px bg-[#E2E8F0] sm:block" />
 
-        <div className="flex flex-wrap items-center gap-x-3 text-[12px] text-[#6B7A99]">
+        <div className="flex flex-wrap items-center gap-x-3 text-[12px] text-[#4A5568]">
           <span className="whitespace-nowrap">
             <span className="font-medium text-[#0D1B2A]">{stats.aiSelected}</span> AI
           </span>
@@ -73,7 +73,7 @@ export default function FinalizeBar({
       <div className="flex items-center gap-2.5 sm:shrink-0">
         <button
           onClick={onSaveDraft}
-          className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E2E8F0] px-4 py-2.5 text-[13px] font-medium text-[#6B7A99] transition-colors hover:border-[#1E6FFF] hover:text-[#1E6FFF] sm:flex-none"
+          className="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-xl border border-[#E2E8F0] px-4 py-2.5 text-[13px] font-medium text-[#4A5568] transition-colors hover:border-[#1E6FFF] hover:text-[#1E6FFF] sm:flex-none"
         >
           <Save size={14} />
           Save Draft
@@ -82,14 +82,11 @@ export default function FinalizeBar({
         <button
           onClick={onFinalize}
           disabled={isDisabled}
-          className={`inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap bg-[#00B37E] text-white px-5 py-2.5 rounded-xl font-syne text-[13px] font-semibold transition-all duration-200 sm:flex-none ${
+          className={`inline-flex flex-1 items-center justify-center gap-2 whitespace-nowrap bg-[#047857] text-white px-5 py-2.5 rounded-xl font-syne text-[13px] font-semibold transition duration-200 sm:flex-none ${
             isDisabled
               ? "opacity-40 cursor-not-allowed"
-              : "hover:bg-[#009E6E] hover:-translate-y-px"
+              : "hover:bg-[#065F46]"
           }`}
-          style={
-            isDisabled ? {} : { boxShadow: "0 4px 14px rgba(0,179,126,0.3)" }
-          }
         >
           <CheckCircle size={15} />
           Finalize · {stats.totalShortlisted}

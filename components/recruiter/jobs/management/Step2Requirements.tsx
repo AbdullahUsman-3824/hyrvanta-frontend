@@ -212,17 +212,15 @@ export default function Step2Requirements({
   }, []);
 
   // Keep selectedSkillId valid when category changes
-  useEffect(() => {
-    const categorySkills = skillLibrary.filter(
-      (skill) => skill.category === selectedCategory,
-    );
-    if (
-      selectedSkillId &&
-      !categorySkills.some((skill) => skill.id === selectedSkillId)
-    ) {
-      setSelectedSkillId("");
-    }
-  }, [selectedCategory, selectedSkillId, skillLibrary]);
+  if (
+    selectedSkillId &&
+    !skillLibrary.some(
+      (skill) =>
+        skill.id === selectedSkillId && skill.category === selectedCategory,
+    )
+  ) {
+    setSelectedSkillId("");
+  }
 
   const refreshSkillLibrary = async () => {
     setSkillLibraryLoading(true);
@@ -507,7 +505,7 @@ export default function Step2Requirements({
                   touch("experienceLevel");
                 }}
                 className={`${FIELD_HEIGHT} flex items-center rounded-lg border px-3 text-sm font-medium transition ${data.experienceLevel === level
-                    ? "border-primary bg-primary/10 text-primary"
+                    ? "border-primary bg-primary/10 text-primary-dark"
                     : "border-slate/20 text-midnight hover:border-primary/40"
                   }`}
               >
@@ -632,7 +630,7 @@ export default function Step2Requirements({
 
           {/* Inline status for main form (already-added / just-added) */}
           {skillLibraryStatus && !isLibraryOpen && (
-            <p className="text-xs font-medium text-success">
+            <p className="text-xs font-medium text-green-800">
               {skillLibraryStatus}
             </p>
           )}
@@ -656,7 +654,7 @@ export default function Step2Requirements({
             ) : (
               <div className="overflow-x-auto rounded-lg border border-slate/15 bg-white">
                 <table className="min-w-full divide-y divide-slate/10 text-sm">
-                  <thead className="bg-surface text-left text-xs uppercase tracking-[0.15em] text-slate">
+                  <thead className="bg-surface text-left text-xs tracking-[0.15em] text-slate">
                     <tr>
                       <th className="px-4 py-3">Skill</th>
                       <th className="px-4 py-3">Category</th>
@@ -718,7 +716,7 @@ export default function Step2Requirements({
                           <button
                             type="button"
                             onClick={() => removeSelectedSkill(skill.skillId)}
-                            className="inline-flex items-center gap-1 rounded-full border border-danger/20 px-3 py-1.5 text-xs font-semibold text-danger hover:bg-danger/5"
+                            className="inline-flex items-center gap-1 rounded-full border border-danger/20 px-3 py-1.5 text-xs font-semibold text-red-700 hover:bg-danger/5"
                           >
                             <Trash2 className="h-3.5 w-3.5" /> Remove
                           </button>
@@ -741,6 +739,7 @@ export default function Step2Requirements({
           Job description <span className="text-red-500">*</span>
         </h3>
         <textarea
+          aria-label="Job description"
           value={data.description}
           onChange={(e) => {
             onChange("description", e.target.value.slice(0, 5000));
@@ -803,7 +802,7 @@ export default function Step2Requirements({
                   className="flex w-full items-center justify-between px-4 py-3 text-left"
                 >
                   <span className="inline-flex items-center gap-2 text-sm font-semibold text-midnight">
-                    <Plus className="h-4 w-4 text-primary" /> Add new skill
+                    <Plus className="h-4 w-4 text-primary-dark" /> Add new skill
                   </span>
                   <ChevronDown
                     className={`h-4 w-4 text-slate transition-transform ${isAddFormOpen ? "rotate-180" : ""
@@ -851,7 +850,7 @@ export default function Step2Requirements({
                         type="button"
                         onClick={() => void createLibrarySkill()}
                         disabled={skillLibraryLoading || !canAddSkill}
-                        className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-midnight hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <Plus className="h-4 w-4" /> Add skill
                       </button>
@@ -869,8 +868,8 @@ export default function Step2Requirements({
               {(skillLibraryError ?? skillLibraryStatus) && (
                 <div
                   className={`flex items-center gap-2 rounded-lg border px-3 py-2 text-xs font-medium ${skillLibraryError
-                      ? "border-danger/20 bg-danger/5 text-danger"
-                      : "border-success/20 bg-success/5 text-success"
+                      ? "border-danger/20 bg-danger/5 text-red-700"
+                      : "border-success/20 bg-success/5 text-green-800"
                     }`}
                 >
                   {skillLibraryError ? (
@@ -888,6 +887,7 @@ export default function Step2Requirements({
                   <div className="relative flex-1">
                     <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate" />
                     <Input
+                      aria-label="Search skills"
                       value={dialogSkillSearch}
                       onChange={(e) => setDialogSkillSearch(e.target.value)}
                       placeholder="Search skills..."
@@ -913,7 +913,7 @@ export default function Step2Requirements({
                       type="button"
                       onClick={() => setLibraryFilterCategory("__all__")}
                       className={`rounded-full px-3 py-1 text-xs font-semibold transition ${libraryFilterCategory === "__all__"
-                          ? "bg-primary text-white"
+                          ? "bg-primary text-midnight"
                           : "border border-slate/20 text-slate hover:border-primary/30 hover:text-midnight"
                         }`}
                     >
@@ -932,7 +932,7 @@ export default function Step2Requirements({
                           type="button"
                           onClick={() => setLibraryFilterCategory(cat)}
                           className={`rounded-full px-3 py-1 text-xs font-semibold transition ${libraryFilterCategory === cat
-                              ? "bg-primary text-white"
+                              ? "bg-primary text-midnight"
                               : "border border-slate/20 text-slate hover:border-primary/30 hover:text-midnight"
                             }`}
                         >
@@ -960,7 +960,7 @@ export default function Step2Requirements({
                     ([category, skills]) => (
                       <div key={category}>
                         <div className="mb-1.5 flex items-center gap-2">
-                          <span className="text-xs font-semibold uppercase tracking-widest text-slate">
+                          <span className="text-xs font-semibold text-slate">
                             {category.charAt(0).toUpperCase() +
                               category.slice(1)}
                           </span>
@@ -1026,7 +1026,7 @@ export default function Step2Requirements({
                                           void saveLibrarySkill(skill.id)
                                         }
                                         disabled={skillLibraryLoading}
-                                        className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-white hover:bg-primary/90 disabled:opacity-50"
+                                        className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-midnight hover:bg-primary/90 disabled:opacity-50"
                                       >
                                         <Check className="h-3.5 w-3.5" /> Save
                                       </button>
@@ -1069,7 +1069,7 @@ export default function Step2Requirements({
                                           void deleteLibrarySkill(skill.id)
                                         }
                                         disabled={skillLibraryLoading}
-                                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-danger hover:bg-danger/5 disabled:opacity-50"
+                                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-red-700 hover:bg-danger/5 disabled:opacity-50"
                                       >
                                         <Trash2 className="h-3.5 w-3.5" />{" "}
                                         Delete

@@ -221,11 +221,14 @@ export default function JobForm({ mode, data }: JobFormProps) {
   const [isCheckingAccess, setIsCheckingAccess] = useState(true);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  useEffect(() => {
+  // Start over whenever a different job (or mode) is loaded into the form.
+  const [loadedFor, setLoadedFor] = useState({ data, mode });
+  if (loadedFor.data !== data || loadedFor.mode !== mode) {
+    setLoadedFor({ data, mode });
     setFormData(buildFormData(data));
     setCurrentStep(1);
     setSubmitError(null);
-  }, [data, mode]);
+  }
 
   useEffect(() => {
     let isActive = true;
@@ -449,7 +452,7 @@ export default function JobForm({ mode, data }: JobFormProps) {
               onClick={() =>
                 setCurrentStep((prev) => Math.max(1, prev - 1) as 1 | 2 | 3 | 4)
               }
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40 sm:w-28 sm:flex-none"
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-midnight hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40 sm:w-28 sm:flex-none"
             >
               <ChevronLeft className="h-4 w-4" />
               Back
@@ -461,7 +464,7 @@ export default function JobForm({ mode, data }: JobFormProps) {
               onClick={() =>
                 setCurrentStep((prev) => Math.min(4, prev + 1) as 1 | 2 | 3 | 4)
               }
-              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40 sm:w-28 sm:flex-none"
+              className="flex flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-midnight hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40 sm:w-28 sm:flex-none"
             >
               Continue
               <ChevronRight className="h-4 w-4" />

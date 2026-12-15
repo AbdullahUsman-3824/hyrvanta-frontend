@@ -5,7 +5,7 @@ import {
   Loader2,
   MessageSquareQuote,
   SkipForward,
-  Sparkles,
+  ScanSearch,
   TrendingUp,
 } from "lucide-react";
 import type { InterviewReportQuestion } from "@/types/interview.types";
@@ -60,12 +60,12 @@ export default function QuestionAnswerCard({
     <article className="rounded-xl border border-slate/15 bg-white p-5">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex min-w-0 items-start gap-3">
-          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EEF4FF] text-sm font-semibold text-[#1E6FFF]">
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EEF4FF] text-sm font-semibold text-[#1557D8]">
             {item.order}
           </span>
           <div className="min-w-0">
             {item.category && (
-              <p className="mb-0.5 text-[11px] font-semibold uppercase tracking-wide text-[#6B7A99]">
+              <p className="mb-0.5 text-xs font-semibold text-[#4A5568]">
                 {humanize(item.category)}
               </p>
             )}
@@ -90,7 +90,7 @@ export default function QuestionAnswerCard({
 
       <div className="mt-4 rounded-lg bg-[#F4F7FF] p-4">
         <div className="mb-1.5 flex items-center justify-between gap-2">
-          <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#6B7A99]">
+          <p className="flex items-center gap-1.5 text-xs font-semibold text-[#4A5568]">
             <MessageSquareQuote className="h-3.5 w-3.5" />
             Candidate&apos;s answer
           </p>
@@ -106,9 +106,9 @@ export default function QuestionAnswerCard({
 
       {item.feedback && (
         <div className="mt-3 flex gap-2.5 rounded-lg border border-[#1E6FFF]/15 bg-[#F7FAFF] p-3.5">
-          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#1E6FFF]" />
+          <ScanSearch className="mt-0.5 h-4 w-4 shrink-0 text-[#1557D8]" />
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wide text-[#1E6FFF]">
+            <p className="text-xs font-semibold text-[#1557D8]">
               AI feedback
             </p>
             <p className="mt-0.5 text-sm leading-relaxed text-slate-600">{item.feedback}</p>
@@ -120,7 +120,7 @@ export default function QuestionAnswerCard({
         <div className="mt-3 grid gap-3 md:grid-cols-2">
           {item.strengths.length > 0 && (
             <div className="rounded-lg bg-[#F0FAF6] p-3.5">
-              <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-[#0F6E56]">
+              <p className="mb-1.5 text-xs font-semibold text-[#0F6E56]">
                 Strengths
               </p>
               <ul className="space-y-1 text-sm text-slate-600">
@@ -135,7 +135,7 @@ export default function QuestionAnswerCard({
           )}
           {item.improvements.length > 0 && (
             <div className="rounded-lg bg-[#FFF8EC] p-3.5">
-              <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-[#854F0B]">
+              <p className="mb-1.5 text-xs font-semibold text-[#854F0B]">
                 To improve
               </p>
               <ul className="space-y-1 text-sm text-slate-600">
@@ -155,7 +155,7 @@ export default function QuestionAnswerCard({
         <details className="group mt-3 rounded-lg border border-slate/15">
           <summary className="flex cursor-pointer list-none items-center justify-between px-3.5 py-2.5 text-sm font-medium text-[#0D1B2A]">
             Evaluation criteria ({item.criteria.length})
-            <ChevronDown className="h-4 w-4 text-slate-400 transition-transform group-open:rotate-180" />
+            <ChevronDown className="h-4 w-4 text-slate-600 transition-transform group-open:rotate-180" />
           </summary>
           <ul className="divide-y divide-slate/10 border-t border-slate/10">
             {item.criteria.map((c) => (

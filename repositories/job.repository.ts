@@ -21,6 +21,16 @@ export function formatJobStatus(
   return "Draft";
 }
 
+/** The deadline is a date: a job whose deadline is today still takes applications. */
+export function isDeadlinePassed(deadline?: string | null): boolean {
+  if (!deadline) return false;
+  const day = new Date(deadline);
+  if (Number.isNaN(day.getTime())) return false;
+  const startOfToday = new Date();
+  startOfToday.setHours(0, 0, 0, 0);
+  return day.getTime() < startOfToday.getTime();
+}
+
 export function formatJobType(jobType: BackendJobType) {
   return labelFromSegment(jobType);
 }

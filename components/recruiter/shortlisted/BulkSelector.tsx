@@ -17,7 +17,7 @@ export default function BulkSelector({
 
       {/* Top-N row */}
       <div className="flex items-center gap-2">
-        <span className="text-[#6B7A99] text-[12px] shrink-0">Top</span>
+        <span className="text-[#4A5568] text-[12px] shrink-0">Top</span>
 
         <select
           value={topNValue}
@@ -30,11 +30,11 @@ export default function BulkSelector({
           ))}
         </select>
 
-        <span className="text-[#6B7A99] text-[12px] flex-1 shrink-0">by AI score</span>
+        <span className="text-[#4A5568] text-[12px] flex-1 shrink-0">by AI score</span>
 
         <button
           onClick={onApplyTopN}
-          className="inline-flex items-center gap-1 bg-[#1E6FFF] text-white text-[12px] font-medium px-3 py-1.5 rounded-lg hover:bg-[#1660E0] transition-colors shrink-0"
+          className="inline-flex items-center gap-1 bg-[#1557D8] text-white text-[12px] font-medium px-3 py-1.5 rounded-lg hover:bg-[#1146B0] transition-colors shrink-0"
         >
           <Zap size={12} />
           Apply
@@ -44,20 +44,20 @@ export default function BulkSelector({
       {/* Bulk action strip — only when candidates are selected */}
       {selectedCount > 0 && (
         <div className="mt-2 flex items-center justify-between bg-[#EEF4FF] rounded-lg px-3 py-2">
-          <span className="text-[#1E6FFF] text-[12px] font-medium">
+          <span className="text-[#1557D8] text-[12px] font-medium">
             {selectedCount} selected
           </span>
           <div className="flex items-center gap-2">
             <button
               onClick={onBulkShortlist}
-              className="inline-flex items-center gap-1 bg-[#1E6FFF] text-white text-[11px] font-medium px-3 py-1.5 rounded-lg hover:bg-[#1660E0] transition-colors"
+              className="inline-flex items-center gap-1 bg-[#1557D8] text-white text-[11px] font-medium px-3 py-1.5 rounded-lg hover:bg-[#1146B0] transition-colors"
             >
               <CheckCheck size={12} />
               Shortlist all
             </button>
             <button
               onClick={onClearSelection}
-              className="text-[#6B7A99] text-[11px] hover:text-[#0D1B2A] transition-colors px-1"
+              className="text-[#4A5568] text-[11px] hover:text-[#0D1B2A] transition-colors px-1"
             >
               Clear
             </button>

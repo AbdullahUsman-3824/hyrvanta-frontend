@@ -60,8 +60,14 @@ export default function BulkUploadPage() {
         const titles = await getJobTitles();
         if (!isMounted) return;
         setJobTitles(titles);
-        if (titles.length > 0) {
-          setSelectedJobId(titles[0].id);
+        // Preselect the job the recruiter came from (?jobId=), else the first one.
+        const requestedJobId = new URLSearchParams(window.location.search).get(
+          "jobId",
+        );
+        const requested = titles.find((title) => title.id === requestedJobId);
+        const initial = requested ?? titles[0];
+        if (initial) {
+          setSelectedJobId(initial.id);
         }
       } catch (err) {
         if (!isMounted) return;
@@ -82,8 +88,6 @@ export default function BulkUploadPage() {
   // ── Countdown timer — starts after successful upload ──
   useEffect(() => {
     if (phase !== "success" || redirectCancelled) return;
-
-    setCountdown(REDIRECT_SECONDS);
 
     countdownRef.current = setInterval(() => {
       setCountdown((prev) => {
@@ -145,6 +149,7 @@ export default function BulkUploadPage() {
       );
       setUploadResult(result);
       setFiles([]);
+      setCountdown(REDIRECT_SECONDS);
       setPhase("success");
     } catch (err) {
       setUploadError(
@@ -181,7 +186,7 @@ export default function BulkUploadPage() {
         <div className="flex items-center gap-3">
           <Link
             href="/recruiter/applicants"
-            className="inline-flex items-center gap-2 text-sm font-medium text-primary"
+            className="inline-flex items-center gap-2 text-sm font-medium text-primary-dark"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Applicants
@@ -192,7 +197,7 @@ export default function BulkUploadPage() {
           {/* ── Page heading ── */}
           <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-slate">
+              <p className="text-xs font-semibold tracking-[0.2em] text-slate">
                 Recruiter Workflow
               </p>
               <h1 className="mt-2 font-syne text-2xl font-bold text-midnight">
@@ -203,7 +208,7 @@ export default function BulkUploadPage() {
 
           {/* ── Titles error ── */}
           {titlesError && (
-            <div className="mt-4 rounded-lg border border-danger/20 bg-danger/10 p-3 text-sm text-danger">
+            <div className="mt-4 rounded-lg border border-danger/20 bg-danger/10 p-3 text-sm text-red-700">
               {titlesError}
             </div>
           )}
@@ -211,9 +216,9 @@ export default function BulkUploadPage() {
           {/* ── Upload error ── */}
           {phase === "error" && uploadError && (
             <div className="mt-4 flex items-start gap-3 rounded-lg border border-danger/20 bg-danger/10 p-4">
-              <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-danger" />
+              <XCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-700" />
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-danger">
+                <p className="text-sm font-semibold text-red-700">
                   Upload failed
                 </p>
                 <p className="mt-0.5 text-sm text-danger/80">{uploadError}</p>
@@ -221,7 +226,7 @@ export default function BulkUploadPage() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="text-xs font-medium text-danger hover:underline shrink-0"
+                className="text-xs font-medium text-red-700 hover:underline shrink-0"
               >
                 Try again
               </button>
@@ -233,9 +238,9 @@ export default function BulkUploadPage() {
             <div className="mt-4 rounded-lg border border-success/20 bg-success/10 p-4 space-y-3">
               {/* Summary line */}
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-success" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-green-800" />
                 <div>
-                  <p className="text-sm font-semibold text-success">
+                  <p className="text-sm font-semibold text-green-800">
                     Upload completed successfully!
                   </p>
                   <p className="mt-0.5 text-sm text-success/80">
@@ -249,7 +254,7 @@ export default function BulkUploadPage() {
               {/* Per-file errors from API */}
               {uploadResult.errors && uploadResult.errors.length > 0 && (
                 <div className="rounded-lg border border-warning/20 bg-warning/10 p-3">
-                  <p className="mb-1.5 text-xs font-semibold uppercase tracking-wide text-warning">
+                  <p className="mb-1.5 text-xs font-semibold text-amber-800">
                     Rejected files
                   </p>
                   <ul className="space-y-1">
@@ -273,7 +278,7 @@ export default function BulkUploadPage() {
               {/* Redirect countdown */}
               {!redirectCancelled ? (
                 <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-success/5 border border-success/15 px-4 py-3">
-                  <p className="text-sm text-success">
+                  <p className="text-sm text-green-800">
                     Redirecting to Applicants page in{" "}
                     <span className="font-bold tabular-nums">{countdown}</span>{" "}
                     second{countdown !== 1 ? "s" : ""}…
@@ -281,7 +286,7 @@ export default function BulkUploadPage() {
                   <button
                     type="button"
                     onClick={handleCancelRedirect}
-                    className="rounded-lg border border-success/30 bg-white px-3 py-1.5 text-xs font-semibold text-success transition-all hover:bg-success/5"
+                    className="rounded-lg border border-success/30 bg-white px-3 py-1.5 text-xs font-semibold text-green-800 transition hover:bg-success/5"
                   >
                     Cancel
                   </button>
@@ -293,7 +298,7 @@ export default function BulkUploadPage() {
                   </p>
                   <Link
                     href="/recruiter/applicants"
-                    className="rounded-lg border border-primary/30 bg-white px-3 py-1.5 text-xs font-semibold text-primary transition-all hover:bg-primary/5"
+                    className="rounded-lg border border-primary/30 bg-white px-3 py-1.5 text-xs font-semibold text-primary-dark transition hover:bg-primary/5"
                   >
                     Go to Applicants
                   </Link>
@@ -306,14 +311,14 @@ export default function BulkUploadPage() {
           {phase === "uploading" && (
             <div className="mt-4 rounded-lg border border-primary/20 bg-primary/5 p-4 space-y-2">
               <div className="flex items-center justify-between text-sm">
-                <span className="font-medium text-primary">Uploading…</span>
-                <span className="tabular-nums font-semibold text-primary">
+                <span className="font-medium text-primary-dark">Uploading…</span>
+                <span className="tabular-nums font-semibold text-primary-dark">
                   {uploadPercent}%
                 </span>
               </div>
               <div className="h-2.5 w-full overflow-hidden rounded-full bg-primary/15">
                 <div
-                  className="h-2.5 rounded-full bg-primary transition-all duration-300"
+                  className="h-2.5 rounded-full bg-primary transition duration-300"
                   style={{ width: `${uploadPercent}%` }}
                 />
               </div>
@@ -333,10 +338,11 @@ export default function BulkUploadPage() {
                 </label>
 
                 <select
+            aria-label="Select active job"
                   value={selectedJobId}
                   onChange={(e) => setSelectedJobId(e.target.value)}
                   disabled={loadingTitles || isUploading || jobTitles.length === 0}
-                  className="h-11 w-full rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition-all hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="h-11 w-full rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <option value="">Select a job</option>
                   {jobTitles.map((job) => (
@@ -347,7 +353,7 @@ export default function BulkUploadPage() {
                 </select>
 
                 <div className="mt-5 rounded-xl border-2 border-dashed border-secondary/30 bg-white p-6 text-center">
-                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
+                  <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary-dark">
                     <UploadCloud className="h-7 w-7" />
                   </div>
                   <h2 className="mt-4 text-lg font-semibold text-midnight">
@@ -357,7 +363,7 @@ export default function BulkUploadPage() {
                     Drop PDFs, DOC, or DOCX files here or browse from your
                     device.
                   </p>
-                  <label className="mt-4 inline-flex cursor-pointer items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-white shadow-sm transition-all hover:bg-primary-dark">
+                  <label className="mt-4 inline-flex cursor-pointer items-center justify-center rounded-lg bg-primary px-4 py-2 text-sm font-medium text-midnight shadow-sm transition hover:bg-primary-dark">
                     Choose Files
                     <input
                       type="file"
@@ -373,7 +379,7 @@ export default function BulkUploadPage() {
 
               {/* Right: summary + upload button */}
               <aside className="rounded-xl border border-secondary/20 bg-white p-4">
-                <h2 className="text-sm font-semibold uppercase tracking-[0.18em] text-slate">
+                <h2 className="text-sm font-semibold tracking-[0.18em] text-slate">
                   Summary
                 </h2>
 
@@ -392,7 +398,7 @@ export default function BulkUploadPage() {
                     <span className="text-slate">Status</span>
                     <span
                       className={`font-medium ${
-                        isUploading ? "text-primary" : "text-cyan"
+                        isUploading ? "text-primary-dark" : "text-cyan-800"
                       }`}
                     >
                       {isUploading ? "Uploading…" : "Ready"}
@@ -404,7 +410,7 @@ export default function BulkUploadPage() {
                   type="button"
                   onClick={handleUpload}
                   disabled={!canUpload}
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-white transition-all hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
+                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-midnight transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isUploading ? (
                     <>
@@ -425,7 +431,7 @@ export default function BulkUploadPage() {
           {/* ── File list ── */}
           {files.length > 0 && phase !== "success" && (
             <div className="mt-6 rounded-xl border border-secondary/20 bg-surface/80 p-4">
-              <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-slate">
+              <h3 className="text-sm font-semibold tracking-[0.18em] text-slate">
                 Selected files ({files.length})
               </h3>
 
@@ -436,7 +442,7 @@ export default function BulkUploadPage() {
                     className="flex items-center justify-between gap-3 rounded-lg border border-secondary/20 bg-white px-3 py-2"
                   >
                     <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary-dark">
                         <FileText className="h-4 w-4" />
                       </div>
                       <div className="min-w-0">
@@ -453,7 +459,7 @@ export default function BulkUploadPage() {
                       type="button"
                       disabled={isUploading}
                       onClick={() => handleRemoveFile(index)}
-                      className="shrink-0 text-xs font-medium text-danger hover:underline disabled:cursor-not-allowed disabled:opacity-40"
+                      className="shrink-0 text-xs font-medium text-red-700 hover:underline disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       Remove
                     </button>
