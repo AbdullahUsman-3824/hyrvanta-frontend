@@ -36,6 +36,9 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import FieldError from "@/components/ui/FieldError";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { Spinner } from "@/components/ui/Spinner";
 import {
   createSkill,
   deleteSkill,
@@ -104,6 +107,10 @@ export default function Step2Requirements({
     Record<string, { name: string; category: string }>
   >({});
   const [skillLibraryLoading, setSkillLibraryLoading] = useState(false);
+  const [isInitialSkillLoad, setIsInitialSkillLoad] = useState(true);
+  const [creatingSkill, setCreatingSkill] = useState(false);
+  const [savingSkillId, setSavingSkillId] = useState<string | null>(null);
+  const [deletingSkillId, setDeletingSkillId] = useState<string | null>(null);
   const [skillLibraryError, setSkillLibraryError] = useState<string | null>(
     null,
   );
@@ -200,7 +207,10 @@ export default function Step2Requirements({
           error instanceof Error ? error.message : "Unable to load skills.",
         );
       } finally {
-        if (isActive) setSkillLibraryLoading(false);
+        if (isActive) {
+          setSkillLibraryLoading(false);
+          setIsInitialSkillLoad(false);
+        }
       }
     };
 
@@ -299,9 +309,9 @@ export default function Step2Requirements({
   const createLibrarySkill = async () => {
     const name = librarySkillName.trim();
     const category = librarySkillCategory.trim();
-    if (!name || !category) return;
+    if (!name || !category || creatingSkill) return;
 
-    setSkillLibraryLoading(true);
+    setCreatingSkill(true);
     setSkillLibraryError(null);
 
     try {
@@ -315,16 +325,16 @@ export default function Step2Requirements({
         error instanceof Error ? error.message : "Unable to create skill.",
       );
     } finally {
-      setSkillLibraryLoading(false);
+      setCreatingSkill(false);
     }
   };
 
   const saveLibrarySkill = async (skillId: string) => {
     const draft = editingDrafts[skillId];
     const original = skillLibrary.find((skill) => skill.id === skillId);
-    if (!draft || !original) return;
+    if (!draft || !original || savingSkillId) return;
 
-    setSkillLibraryLoading(true);
+    setSavingSkillId(skillId);
     setSkillLibraryError(null);
 
     try {
@@ -340,12 +350,13 @@ export default function Step2Requirements({
         error instanceof Error ? error.message : "Unable to update skill.",
       );
     } finally {
-      setSkillLibraryLoading(false);
+      setSavingSkillId(null);
     }
   };
 
   const deleteLibrarySkill = async (skillId: string) => {
-    setSkillLibraryLoading(true);
+    if (deletingSkillId) return;
+    setDeletingSkillId(skillId);
     setSkillLibraryError(null);
 
     try {
@@ -357,7 +368,7 @@ export default function Step2Requirements({
         error instanceof Error ? error.message : "Unable to delete skill.",
       );
     } finally {
-      setSkillLibraryLoading(false);
+      setDeletingSkillId(null);
     }
   };
 
@@ -405,7 +416,7 @@ export default function Step2Requirements({
       : undefined;
 
   return (
-    <div className="rounded-xl bg-white p-6 shadow-sm space-y-8 text-midnight">
+    <div className="space-y-8 text-midnight">
       {/* Salary Range */}
       <div className="space-y-4">
         <h3 className="font-syne text-lg font-semibold text-midnight">
@@ -635,9 +646,41 @@ export default function Step2Requirements({
             </p>
           )}
 
+          {isInitialSkillLoad && !isLibraryOpen && (
+            <p
+              role="status"
+              aria-live="polite"
+              className="flex items-center gap-2 text-xs text-slate"
+            >
+              <Spinner
+                size="sm"
+                decorative
+                className="text-primary-dark"
+              />
+              Loading skills...
+            </p>
+          )}
+
+          {skillLibraryError && !isLibraryOpen && (
+            <div
+              role="alert"
+              className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-danger/20 bg-danger/5 px-3 py-2 text-xs text-red-700"
+            >
+              <span>{skillLibraryError}</span>
+              <button
+                type="button"
+                onClick={() => void refreshSkillLibrary()}
+                disabled={skillLibraryLoading}
+                className="font-semibold underline disabled:opacity-50"
+              >
+                Try again
+              </button>
+            </div>
+          )}
+
           <FieldError message={skillsErr} />
 
-          <div className="rounded-xl border border-slate/15 bg-surface/60 p-4">
+          <div className="space-y-3 border-t border-slate/10 pt-4">
             <div className="mb-3 flex items-center justify-between">
               <p className="text-sm font-semibold text-midnight">
                 Selected skills
@@ -849,10 +892,16 @@ export default function Step2Requirements({
                       <button
                         type="button"
                         onClick={() => void createLibrarySkill()}
-                        disabled={skillLibraryLoading || !canAddSkill}
+                        disabled={creatingSkill || !canAddSkill}
                         className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-midnight hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
                       >
-                        <Plus className="h-4 w-4" /> Add skill
+                        {creatingSkill ? (
+                          <ButtonLoader label="Adding..." />
+                        ) : (
+                          <>
+                            <Plus className="h-4 w-4" /> Add skill
+                          </>
+                        )}
                       </button>
                       {!canAddSkill && (
                         <p className="text-xs text-slate">
@@ -897,12 +946,14 @@ export default function Step2Requirements({
                   <button
                     type="button"
                     onClick={() => void refreshSkillLibrary()}
-                    disabled={skillLibraryLoading}
+                    disabled={skillLibraryLoading || isInitialSkillLoad}
                     className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate/20 px-3 py-2 text-xs font-semibold text-slate hover:border-primary/30 hover:text-midnight disabled:opacity-50"
                   >
-                    <RefreshCw
-                      className={`h-3.5 w-3.5 ${skillLibraryLoading ? "animate-spin" : ""}`}
-                    />
+                    {skillLibraryLoading ? (
+                      <Spinner size="sm" decorative className="text-primary-dark" />
+                    ) : (
+                      <RefreshCw className="h-3.5 w-3.5" />
+                    )}
                     Refresh
                   </button>
                 </div>
@@ -947,9 +998,19 @@ export default function Step2Requirements({
 
               {/* ── Skills list grouped by category ── */}
               <div className="space-y-4">
-                {skillLibraryLoading && skillLibrary.length === 0 ? (
-                  <div className="rounded-lg border border-dashed border-slate/20 px-4 py-8 text-center text-sm text-slate">
-                    Loading skills...
+                {isInitialSkillLoad &&
+                skillLibraryLoading &&
+                skillLibrary.length === 0 ? (
+                  <div
+                    role="status"
+                    aria-busy="true"
+                    aria-live="polite"
+                    className="space-y-2"
+                  >
+                    <span className="sr-only">Loading skills...</span>
+                    {Array.from({ length: 6 }).map((_, index) => (
+                      <Skeleton key={index} className="h-10 w-full" />
+                    ))}
                   </div>
                 ) : Object.keys(groupedDialogSkills).length === 0 ? (
                   <div className="rounded-lg border border-dashed border-slate/20 px-4 py-8 text-center text-sm text-slate">
@@ -1025,15 +1086,22 @@ export default function Step2Requirements({
                                         onClick={() =>
                                           void saveLibrarySkill(skill.id)
                                         }
-                                        disabled={skillLibraryLoading}
-                                        className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-midnight hover:bg-primary/90 disabled:opacity-50"
+                                        disabled={savingSkillId === skill.id}
+                                        className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-midnight hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-50"
                                       >
-                                        <Check className="h-3.5 w-3.5" /> Save
+                                        {savingSkillId === skill.id ? (
+                                          <ButtonLoader label="Saving..." />
+                                        ) : (
+                                          <>
+                                            <Check className="h-3.5 w-3.5" /> Save
+                                          </>
+                                        )}
                                       </button>
                                       <button
                                         type="button"
                                         onClick={() => cancelEdit(skill.id)}
-                                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate/20 px-3 py-1.5 text-xs font-semibold text-slate hover:bg-slate/5"
+                                        disabled={savingSkillId === skill.id}
+                                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate/20 px-3 py-1.5 text-xs font-semibold text-slate hover:bg-slate/5 disabled:cursor-not-allowed disabled:opacity-50"
                                       >
                                         <X className="h-3.5 w-3.5" /> Cancel
                                       </button>
@@ -1058,7 +1126,8 @@ export default function Step2Requirements({
                                             },
                                           }));
                                         }}
-                                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-slate hover:bg-slate/10 hover:text-midnight"
+                                        disabled={deletingSkillId === skill.id}
+                                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-slate hover:bg-slate/10 hover:text-midnight disabled:cursor-not-allowed disabled:opacity-50"
                                       >
                                         <PencilLine className="h-3.5 w-3.5" />{" "}
                                         Edit
@@ -1068,11 +1137,17 @@ export default function Step2Requirements({
                                         onClick={() =>
                                           void deleteLibrarySkill(skill.id)
                                         }
-                                        disabled={skillLibraryLoading}
-                                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-red-700 hover:bg-danger/5 disabled:opacity-50"
+                                        disabled={deletingSkillId === skill.id}
+                                        className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-semibold text-red-700 hover:bg-danger/5 disabled:cursor-not-allowed disabled:opacity-50"
                                       >
-                                        <Trash2 className="h-3.5 w-3.5" />{" "}
-                                        Delete
+                                        {deletingSkillId === skill.id ? (
+                                          <ButtonLoader label="Deleting..." />
+                                        ) : (
+                                          <>
+                                            <Trash2 className="h-3.5 w-3.5" />{" "}
+                                            Delete
+                                          </>
+                                        )}
                                       </button>
                                     </div>
                                   </div>

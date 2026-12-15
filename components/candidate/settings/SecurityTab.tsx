@@ -117,7 +117,7 @@ export default function SecurityTab() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5">
+      <section className="border-b border-slate/10 pb-6">
         <div className="space-y-4">
           <h3 className="text-lg font-semibold text-midnight">
             Change Password
@@ -189,7 +189,7 @@ export default function SecurityTab() {
         </div>
       </section>
 
-      <section className="space-y-5 rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5">
+      <section className="space-y-5 border-b border-slate/10 pb-6">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-lg font-semibold text-midnight">
@@ -208,7 +208,7 @@ export default function SecurityTab() {
               initial={{ opacity: 0, y: -8 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -8 }}
-              className="grid gap-4 rounded-xl border border-slate/20 p-4 md:grid-cols-2"
+              className="grid gap-4 rounded-xl bg-surface p-4 md:grid-cols-2"
             >
               <div className="space-y-2">
                 <p className="font-semibold text-midnight">Authenticator App</p>
@@ -239,7 +239,7 @@ export default function SecurityTab() {
         </AnimatePresence>
       </section>
 
-      <section className="space-y-5 rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5">
+      <section className="space-y-5 border-b border-slate/10 pb-6">
         <div className="flex items-center justify-between">
           <p className="text-lg font-semibold text-midnight">Active Sessions</p>
           {sessions.length > 1 && (
@@ -257,7 +257,7 @@ export default function SecurityTab() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
-                className="flex flex-col gap-4 rounded-xl border border-slate/20 p-4 md:flex-row md:items-center md:justify-between"
+                className="flex flex-col gap-4 rounded-xl bg-surface px-4 py-3 md:flex-row md:items-center md:justify-between"
               >
                 <div className="flex flex-1 items-center gap-3">
                   <MonitorSmartphone className="h-10 w-10 rounded-full bg-surface p-2 text-primary" />
@@ -286,7 +286,7 @@ export default function SecurityTab() {
         </ul>
       </section>
 
-      <section className="space-y-4 rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5">
+      <section className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-lg font-semibold text-midnight">Login History</p>

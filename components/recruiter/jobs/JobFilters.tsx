@@ -115,7 +115,7 @@ export default function JobFilters({
   return (
     <div className="space-y-4">
       {/* Main Filter Bar */}
-      <div className="flex flex-col gap-3 rounded-xl border border-secondary/30 bg-white p-4 shadow-sm transition-shadow hover:shadow-md lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3 border-b border-secondary/20 pb-4 lg:flex-row lg:items-center lg:justify-between">
         {/* Search */}
         <div className="relative flex-1 lg:max-w-md">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate transition-colors" />
@@ -257,7 +257,7 @@ export default function JobFilters({
       {/* Advanced Filters Panel */}
       {showAdvanced && (
         <div className="motion-safe:animate-in motion-safe:slide-in-from-top-2 motion-safe:fade-in motion-safe:duration-200">
-          <div className="rounded-xl border border-secondary/20 bg-surface/80 p-4 backdrop-blur-sm">
+          <div className="pt-1">
             <div className="grid gap-4 md:grid-cols-3">
               {/* Job Type */}
               <div className="space-y-1.5">

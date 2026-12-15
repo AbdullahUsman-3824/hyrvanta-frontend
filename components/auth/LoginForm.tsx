@@ -3,9 +3,10 @@
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
-import { Mail, Lock, Loader2 } from "lucide-react";
+import { Mail, Lock } from "lucide-react";
 import Link from "next/link";
 import FormInput from "@/components/ui/FormInput";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 import SocialLogin from "@/components/auth/SocialLogin";
 import Toast from "@/components/ui/Toast";
 import { login } from "@/repositories/auth.repository";
@@ -213,10 +214,7 @@ export default function LoginForm() {
             flex items-center justify-center space-x-2"
         >
           {isLoading ? (
-            <>
-              <Loader2 className="w-5 h-5 animate-spin" />
-              <span>Signing in...</span>
-            </>
+            <ButtonLoader label="Signing in..." size="sm" />
           ) : (
             <span>Sign In</span>
           )}

@@ -22,7 +22,7 @@ export default function RecruiterApplicantsHeader({
   onJobChange,
 }: RecruiterApplicantsHeaderProps) {
   return (
-    <header className="rounded-xl border border-secondary/20 bg-white p-5 shadow-sm transition-shadow hover:shadow-md">
+    <header className="space-y-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h1 className="font-syne text-2xl font-bold text-midnight">
@@ -54,7 +54,7 @@ export default function RecruiterApplicantsHeader({
         </div>
       </div>
 
-      <div className="mt-4 grid gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+      <div className="grid gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
         <label className="block">
           <span className="mb-1.5 block text-xs font-semibold text-slate">
             Job title
@@ -86,30 +86,28 @@ export default function RecruiterApplicantsHeader({
       </div>
 
       {selectedJobTitle && (
-        <div className="mt-4 rounded-xl border border-secondary/15 bg-surface/50 px-4 py-3 text-sm text-midnight transition">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="font-semibold text-midnight">
-                Job: {selectedJobTitle}
-              </span>
-              <span className="h-4 w-px bg-secondary/30" />
-              <span className="font-medium text-slate">
-                {applicationCount} Applications
-              </span>
-              <span className="h-4 w-px bg-secondary/30" />
-              <span className="font-medium text-slate">
-                {jobOpenings !== null
-                  ? `${jobOpenings} Openings`
-                  : "Openings unavailable"}
-              </span>
-            </div>
+        <div className="border-t border-secondary/20 pt-3">
+          <div className="flex flex-wrap items-center gap-3 text-sm">
+            <span className="font-semibold text-midnight">
+              Job: {selectedJobTitle}
+            </span>
+            <span className="h-4 w-px bg-secondary/30" />
+            <span className="font-medium text-slate">
+              {applicationCount} Applications
+            </span>
+            <span className="h-4 w-px bg-secondary/30" />
+            <span className="font-medium text-slate">
+              {jobOpenings !== null
+                ? `${jobOpenings} Openings`
+                : "Openings unavailable"}
+            </span>
           </div>
         </div>
       )}
 
       {/* Quick Stats when no job selected */}
       {!selectedJobTitle && jobTitles.length > 0 && (
-        <div className="mt-4 rounded-xl border border-secondary/15 bg-surface/30 px-4 py-3 text-sm text-slate">
+        <div className="border-t border-secondary/20 pt-3 text-sm text-slate">
           <div className="flex flex-wrap items-center gap-2">
             <Briefcase className="h-4 w-4 text-slate/60" />
             <span>

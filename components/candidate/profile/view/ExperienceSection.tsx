@@ -114,7 +114,7 @@ export default function ExperienceSection() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.3 }}
-      className="bg-white rounded-xl p-6 border border-slate/10"
+      className="border-b border-slate/10 pb-6"
     >
       <div className="flex items-center justify-between mb-6">
         <h2 className="font-display text-lg font-semibold text-midnight">

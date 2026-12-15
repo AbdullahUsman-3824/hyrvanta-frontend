@@ -1,14 +1,18 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   BriefcaseBusiness,
-  Loader2,
   PlusCircle,
+  RefreshCw,
   TriangleAlert,
 } from "lucide-react";
+import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { TableSkeleton } from "@/components/ui/TableSkeleton";
 import JobFilters, {
   type JobFilterStatus,
   type JobSortOption,
@@ -62,7 +66,10 @@ function getStatusCounts(jobs: JobListRecord[]) {
 export default function JobPostsPage() {
   const [jobs, setJobs] = useState<JobListRecord[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isRefreshing, setIsRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
+  const hasLoadedRef = useRef(false);
 
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -117,7 +124,11 @@ export default function JobPostsPage() {
     let isMounted = true;
 
     async function loadJobs() {
-      setIsLoading(true);
+      if (hasLoadedRef.current) {
+        setIsRefreshing(true);
+      } else {
+        setIsLoading(true);
+      }
       setError(null);
 
       try {
@@ -136,7 +147,9 @@ export default function JobPostsPage() {
         }
       } finally {
         if (isMounted) {
+          hasLoadedRef.current = true;
           setIsLoading(false);
+          setIsRefreshing(false);
         }
       }
     }
@@ -146,7 +159,7 @@ export default function JobPostsPage() {
     return () => {
       isMounted = false;
     };
-  }, [backendQuery]);
+  }, [backendQuery, reloadKey]);
 
   // counts reflect the current search/jobType/workModel filters,
   // broken down by status — same pattern as before
@@ -185,7 +198,7 @@ export default function JobPostsPage() {
     workModel !== "All" ||
     deadlineFilter !== "All";
 
-  const hasNoJobs = !hasActiveFilters && jobs.length === 0;
+  const hasNoJobs = !hasActiveFilters && jobs.length === 0 && !error;
   const hasNoResults =
     filteredJobs.length === 0 && (hasActiveFilters || jobs.length > 0);
 
@@ -209,10 +222,30 @@ export default function JobPostsPage() {
         </header>
 
         {error && (
-          <section className="rounded-xl border border-danger/20 bg-danger/5 p-4 text-sm text-red-700">
-            <div className="flex items-center gap-2">
-              <TriangleAlert className="h-4 w-4" />
-              <span>{error}</span>
+          <section
+            role="alert"
+            className="rounded-xl border border-danger/20 bg-danger/5 p-4 text-sm text-red-700"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2">
+                <TriangleAlert className="h-4 w-4" />
+                <span>{error}</span>
+              </div>
+              <button
+                type="button"
+                onClick={() => setReloadKey((key) => key + 1)}
+                disabled={isLoading || isRefreshing}
+                className="inline-flex items-center gap-2 rounded-lg border border-danger/30 bg-white px-3 py-1.5 text-xs font-medium text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {isRefreshing ? (
+                  <ButtonLoader label="Retrying..." />
+                ) : (
+                  <>
+                    <RefreshCw className="h-3.5 w-3.5" />
+                    Try again
+                  </>
+                )}
+              </button>
             </div>
           </section>
         )}
@@ -240,12 +273,36 @@ export default function JobPostsPage() {
           />
         )}
 
-        {isLoading && (
-          <section className="rounded-xl border border-slate/15 bg-white p-10 text-center text-slate">
-            <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary-dark" />
-            <p className="mt-3">Loading jobs...</p>
-          </section>
-        )}
+        {isLoading &&
+          (viewMode === "table" ? (
+            <TableSkeleton rows={6} columns={5} label="Loading jobs..." />
+          ) : (
+            <div
+              role="status"
+              aria-busy="true"
+              aria-live="polite"
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"
+            >
+              <span className="sr-only">Loading jobs...</span>
+              {Array.from({ length: 6 }).map((_, index) => (
+                <div
+                  key={index}
+                  aria-hidden="true"
+                  className="space-y-4 rounded-xl border border-slate/10 bg-white p-5"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <Skeleton className="h-5 w-2/3" />
+                    <Skeleton className="h-6 w-16 rounded-full" />
+                  </div>
+                  <Skeleton className="h-12 w-full rounded-xl" />
+                  <div className="flex gap-2 border-t border-slate/10 pt-4">
+                    <Skeleton className="h-9 w-20 rounded-lg" />
+                    <Skeleton className="h-9 w-28 rounded-lg" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          ))}
 
         {!isLoading && hasNoJobs && (
           <section className="rounded-xl border border-slate/15 bg-white p-10 text-center">
@@ -303,11 +360,17 @@ export default function JobPostsPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.25 }}
           >
-            {viewMode === "table" ? (
-              <JobsTable jobs={filteredJobs} />
-            ) : (
-              <JobsCardList jobs={filteredJobs} />
-            )}
+            <LoadingOverlay
+              loading={isRefreshing}
+              label="Updating jobs..."
+              className="rounded-xl"
+            >
+              {viewMode === "table" ? (
+                <JobsTable jobs={filteredJobs} />
+              ) : (
+                <JobsCardList jobs={filteredJobs} />
+              )}
+            </LoadingOverlay>
           </motion.section>
         )}
       </div>

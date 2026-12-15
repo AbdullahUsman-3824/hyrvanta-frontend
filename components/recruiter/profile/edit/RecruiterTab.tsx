@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, RefreshCw } from "lucide-react";
+import { Skeleton } from "@/components/ui/Skeleton";
 // import { useMemo, useRef, useState } from "react";
 // import Image from "next/image";
 
@@ -16,9 +17,18 @@ type RecruiterFormData = {
 interface RecruiterTabProps {
   data: RecruiterFormData;
   onChange: (newData: Partial<RecruiterFormData>) => void;
+  isLoading?: boolean;
+  error?: string | null;
+  onRetry?: () => void;
 }
 
-export default function RecruiterTab({ data, onChange }: RecruiterTabProps) {
+export default function RecruiterTab({
+  data,
+  onChange,
+  isLoading = false,
+  error = null,
+  onRetry,
+}: RecruiterTabProps) {
   // const [isHoveringPhoto, setIsHoveringPhoto] = useState(false);
   // const [photoPreview, setPhotoPreview] = useState<string | null>(null);
   // const fileInputRef = useRef<HTMLInputElement>(null);
@@ -37,6 +47,37 @@ export default function RecruiterTab({ data, onChange }: RecruiterTabProps) {
   //   setPhotoPreview(URL.createObjectURL(file));
   // };
 
+  if (isLoading) {
+    return (
+      <div
+        role="status"
+        aria-busy="true"
+        aria-live="polite"
+        className="space-y-6"
+      >
+        <span className="sr-only">Loading recruiter details...</span>
+        <div aria-hidden="true" className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          <div className="space-y-2">
+            <Skeleton className="h-3.5 w-24" />
+            <Skeleton className="h-11 w-full rounded-lg" />
+          </div>
+          <div className="space-y-2">
+            <Skeleton className="h-3.5 w-24" />
+            <Skeleton className="h-11 w-full rounded-lg" />
+          </div>
+        </div>
+        <div aria-hidden="true" className="space-y-2">
+          <Skeleton className="h-3.5 w-16" />
+          <Skeleton className="h-11 w-full rounded-lg" />
+        </div>
+        <div aria-hidden="true" className="space-y-2">
+          <Skeleton className="h-3.5 w-28" />
+          <Skeleton className="h-11 w-full rounded-lg" />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <motion.div
       initial={{ opacity: 0, x: 20 }}
@@ -44,6 +85,24 @@ export default function RecruiterTab({ data, onChange }: RecruiterTabProps) {
       transition={{ duration: 0.3 }}
       className="space-y-6"
     >
+      {error && (
+        <div
+          role="alert"
+          className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-danger/20 bg-danger/10 px-4 py-3 text-sm text-red-700"
+        >
+          <span>{error}</span>
+          {onRetry && (
+            <button
+              type="button"
+              onClick={onRetry}
+              className="inline-flex items-center gap-2 rounded-lg border border-danger/30 bg-white px-3 py-1.5 text-xs font-medium text-red-700"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              Try again
+            </button>
+          )}
+        </div>
+      )}
       {/* Profile Photo */}
 
       {/* <div>

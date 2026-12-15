@@ -24,7 +24,7 @@ export default function VersionHistory({
   const [isOpen, setIsOpen] = useState(true);
 
   return (
-    <div className="rounded-3xl border border-slate/15 bg-white p-6 shadow-sm">
+    <div className="border-t border-slate/10 pt-6">
       <button
         onClick={() => setIsOpen((prev) => !prev)}
         className="flex w-full items-center justify-between text-left"
@@ -60,7 +60,7 @@ export default function VersionHistory({
           {versions.map((version) => (
             <div
               key={version.id}
-              className="flex flex-wrap items-center gap-4 rounded-2xl border border-slate/15 bg-surface/60 p-4"
+              className="flex flex-wrap items-center gap-4 rounded-xl bg-surface px-4 py-3"
             >
               <div className="flex-1">
                 <p className="font-semibold text-midnight">{version.name}</p>

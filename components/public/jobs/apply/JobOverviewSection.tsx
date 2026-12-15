@@ -29,9 +29,9 @@ export default function JobOverviewSection({
   const preferredSkills = jobSkills.filter((s) => s.importance === "PREFERRED");
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-8">
       {/* Description */}
-      <div className="rounded-[14px] border border-[#E8ECF4] bg-white p-7 shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
+      <section>
         <div className="mb-5 flex items-center justify-between gap-2">
           <h2
             className={`${syne.className} border-l-4 border-[#1E6FFF] pl-3 text-[20px] font-semibold text-[#0D1B2A]`}
@@ -52,11 +52,11 @@ export default function JobOverviewSection({
           We encourage all motivated candidates to apply and start their journey
           with us.
         </p>
-      </div>
+      </section>
 
       {/* Skills */}
       {jobSkills.length > 0 && (
-        <div className="min-h-[280px] rounded-[14px] border border-[#E8ECF4] bg-white p-7 shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
+        <section className="border-t border-[#E8ECF4] pt-7">
           <h2
             className={`${syne.className} mb-5 border-l-4 border-[#1E6FFF] pl-3 text-[20px] font-semibold text-[#0D1B2A]`}
           >
@@ -98,7 +98,7 @@ export default function JobOverviewSection({
               </div>
             </div>
           )}
-        </div>
+        </section>
       )}
     </div>
   );

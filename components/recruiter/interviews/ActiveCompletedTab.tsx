@@ -2,7 +2,11 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, Loader2, RefreshCw } from "lucide-react";
+import { AlertTriangle, ArrowRight, RefreshCw } from "lucide-react";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
+import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
+import { Spinner } from "@/components/ui/Spinner";
+import { TableSkeleton } from "@/components/ui/TableSkeleton";
 import { listInterviewResults } from "@/services/interview.service";
 import type { InterviewResult } from "@/types/interview.types";
 import { getAllHiredApplicationIds } from "@/services/application.service";
@@ -11,7 +15,6 @@ import {
   JobCell,
   StatusFilter,
   TableEmpty,
-  TableLoading,
   tableWrapperClass,
   tdClass,
   thClass,
@@ -142,7 +145,7 @@ function ResultCell({ row }: { row: InterviewResult }) {
   if (stage === "processing") {
     return (
       <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FFF3E0] px-3 py-1 text-xs font-semibold text-[#854F0B]">
-        <Loader2 className="h-3.5 w-3.5 animate-spin" />
+        <Spinner size="sm" decorative className="h-3.5 w-3.5" />
         {row.processingLabel || "Processing"}
       </span>
     );
@@ -198,6 +201,7 @@ export default function ActiveCompletedTab({ onToast }: ActiveCompletedTabProps)
   const [rows, setRows] = useState<InterviewResult[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
   const [filter, setFilter] = useState<StageFilter>("ALL");
   const [hiredIds, setHiredIds] = useState<Set<string>>(() => new Set());
 
@@ -215,6 +219,7 @@ export default function ActiveCompletedTab({ onToast }: ActiveCompletedTabProps)
       ])
         .then(([items, hired]) => {
           setRows(items);
+          setLoadError(null);
           if (hired) {
             setHiredIds((prev) => {
               const next = new Set(prev);
@@ -226,12 +231,12 @@ export default function ActiveCompletedTab({ onToast }: ActiveCompletedTabProps)
         .catch((error: unknown) => {
           // Silent polling should not spam the recruiter with toasts.
           if (mode !== "poll") {
-            onToast(
+            const message =
               error instanceof Error
                 ? error.message
-                : "Unable to load interview results.",
-              "error",
-            );
+                : "Unable to load interview results.";
+            setLoadError(message);
+            onToast(message, "error");
           }
         })
         .finally(() => {
@@ -287,15 +292,34 @@ export default function ActiveCompletedTab({ onToast }: ActiveCompletedTabProps)
           disabled={isRefreshing || isLoading}
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate/20 bg-white px-3.5 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
         >
-          <RefreshCw
-            className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`}
-          />
-          Refresh
+          {isRefreshing ? (
+            <ButtonLoader label="Refreshing..." />
+          ) : (
+            <>
+              <RefreshCw className="h-4 w-4" />
+              Refresh
+            </>
+          )}
         </button>
       </div>
 
       {isLoading ? (
-        <TableLoading label="Loading interview results…" />
+        <TableSkeleton rows={6} columns={6} label="Loading interview results…" />
+      ) : loadError && rows.length === 0 ? (
+        <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-[#E63946]/30 bg-white px-5 py-10 text-center">
+          <p className="text-sm font-medium text-[#B42332]">{loadError}</p>
+          <button
+            type="button"
+            onClick={() => {
+              setIsLoading(true);
+              setLoadError(null);
+              void load("initial");
+            }}
+            className="rounded-lg border border-slate/20 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Retry
+          </button>
+        </div>
       ) : visibleRows.length === 0 ? (
         <TableEmpty
           label={
@@ -307,7 +331,12 @@ export default function ActiveCompletedTab({ onToast }: ActiveCompletedTabProps)
           }
         />
       ) : (
-        <div className={tableWrapperClass}>
+        <LoadingOverlay
+          loading={isRefreshing}
+          label="Refreshing..."
+          className="rounded-xl"
+        >
+          <div className={tableWrapperClass}>
           <table className="w-full min-w-[900px] text-sm">
             <thead className="border-b border-slate/15 bg-slate-50">
               <tr>
@@ -368,6 +397,7 @@ export default function ActiveCompletedTab({ onToast }: ActiveCompletedTabProps)
             </tbody>
           </table>
         </div>
+        </LoadingOverlay>
       )}
 
     </div>

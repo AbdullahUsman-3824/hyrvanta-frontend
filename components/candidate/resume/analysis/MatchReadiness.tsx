@@ -31,7 +31,7 @@ export default function MatchReadiness({
   bestMatch,
 }: MatchReadinessProps) {
   return (
-    <section className="rounded-3xl border border-slate/15 bg-white p-6 shadow-sm">
+    <section className="rounded-xl border border-slate/10 bg-white p-6">
       <div className="border-l-4 border-primary pl-5">
         <p className="font-display text-2xl text-midnight">
           Job Match Readiness
@@ -45,7 +45,7 @@ export default function MatchReadiness({
         {levels.map((level) => (
           <motion.div
             key={level.label}
-            className="rounded-2xl border border-slate/15 bg-surface p-5"
+            className="rounded-xl bg-surface p-5"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.4 }}

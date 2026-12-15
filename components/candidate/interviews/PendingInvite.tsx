@@ -12,6 +12,7 @@ import {
   X,
   Building2,
 } from "lucide-react";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 
 export interface PendingInviteData {
   id: string;
@@ -27,8 +28,8 @@ export interface PendingInviteData {
 
 interface PendingInviteProps {
   invite: PendingInviteData;
-  onAccept: (id: string) => void;
-  onDecline: (id: string, reason?: string) => void;
+  onAccept: (id: string) => void | Promise<void>;
+  onDecline: (id: string, reason?: string) => void | Promise<void>;
 }
 
 export default function PendingInvite({
@@ -39,6 +40,9 @@ export default function PendingInvite({
   const [showAcceptModal, setShowAcceptModal] = useState(false);
   const [showDeclineModal, setShowDeclineModal] = useState(false);
   const [declineReason, setDeclineReason] = useState("");
+  const [pendingAction, setPendingAction] = useState<
+    "accept" | "decline" | null
+  >(null);
 
   const getDaysUntilDeadline = (deadline: string) => {
     const deadlineDate = new Date(deadline);
@@ -73,15 +77,27 @@ export default function PendingInvite({
     }
   };
 
-  const handleAccept = () => {
-    onAccept(invite.id);
-    setShowAcceptModal(false);
+  const handleAccept = async () => {
+    if (pendingAction) return;
+    setPendingAction("accept");
+    try {
+      await onAccept(invite.id);
+      setShowAcceptModal(false);
+    } finally {
+      setPendingAction(null);
+    }
   };
 
-  const handleDecline = () => {
-    onDecline(invite.id, declineReason);
-    setShowDeclineModal(false);
-    setDeclineReason("");
+  const handleDecline = async () => {
+    if (pendingAction) return;
+    setPendingAction("decline");
+    try {
+      await onDecline(invite.id, declineReason);
+      setShowDeclineModal(false);
+      setDeclineReason("");
+    } finally {
+      setPendingAction(null);
+    }
   };
 
   return (
@@ -150,14 +166,16 @@ export default function PendingInvite({
         <div className="mt-5 grid grid-cols-2 gap-3">
           <button
             onClick={() => setShowAcceptModal(true)}
-            className="flex items-center justify-center gap-2 rounded-lg bg-success px-4 py-3 font-semibold text-white transition hover:bg-success/90"
+            disabled={pendingAction !== null}
+            className="flex items-center justify-center gap-2 rounded-lg bg-success px-4 py-3 font-semibold text-white transition hover:bg-success/90 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <CheckCircle className="h-4 w-4" />
             Accept Invite
           </button>
           <button
             onClick={() => setShowDeclineModal(true)}
-            className="flex items-center justify-center gap-2 rounded-lg border-2 border-danger bg-white px-4 py-3 font-semibold text-danger transition hover:bg-danger/5"
+            disabled={pendingAction !== null}
+            className="flex items-center justify-center gap-2 rounded-lg border-2 border-danger bg-white px-4 py-3 font-semibold text-danger transition hover:bg-danger/5 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <X className="h-4 w-4" />
             Decline
@@ -173,7 +191,9 @@ export default function PendingInvite({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setShowAcceptModal(false)}
+            onClick={() => {
+              if (!pendingAction) setShowAcceptModal(false);
+            }}
           >
             <motion.div
               className="mx-4 max-w-md rounded-xl bg-white p-6 shadow-xl"
@@ -205,15 +225,21 @@ export default function PendingInvite({
               <div className="flex gap-3">
                 <button
                   onClick={() => setShowAcceptModal(false)}
-                  className="flex-1 rounded-lg border border-slate/20 px-4 py-2 font-semibold text-midnight hover:bg-surface transition"
+                  disabled={pendingAction !== null}
+                  className="flex-1 rounded-lg border border-slate/20 px-4 py-2 font-semibold text-midnight hover:bg-surface transition disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleAccept}
-                  className="flex-1 rounded-lg bg-success px-4 py-2 font-semibold text-white hover:bg-success/90 transition"
+                  disabled={pendingAction !== null}
+                  className="flex flex-1 items-center justify-center rounded-lg bg-success px-4 py-2 font-semibold text-white hover:bg-success/90 transition disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Confirm
+                  {pendingAction === "accept" ? (
+                    <ButtonLoader label="Confirming..." />
+                  ) : (
+                    "Confirm"
+                  )}
                 </button>
               </div>
             </motion.div>
@@ -229,7 +255,9 @@ export default function PendingInvite({
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            onClick={() => setShowDeclineModal(false)}
+            onClick={() => {
+              if (!pendingAction) setShowDeclineModal(false);
+            }}
           >
             <motion.div
               className="mx-4 max-w-md rounded-xl bg-white p-6 shadow-xl"
@@ -256,15 +284,23 @@ export default function PendingInvite({
               <div className="flex gap-3">
                 <button
                   onClick={() => setShowDeclineModal(false)}
-                  className="flex-1 rounded-lg border border-slate/20 px-4 py-2 font-semibold text-midnight hover:bg-surface transition"
+                  disabled={pendingAction !== null}
+                  className="flex-1 rounded-lg border border-slate/20 px-4 py-2 font-semibold text-midnight hover:bg-surface transition disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleDecline}
-                  className="flex-1 rounded-lg bg-danger px-4 py-2 font-semibold text-white hover:bg-danger/90 transition"
+                  disabled={pendingAction !== null}
+                  className="flex flex-1 items-center justify-center rounded-lg bg-danger px-4 py-2 font-semibold text-white hover:bg-danger/90 transition disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  {declineReason ? "Submit & Decline" : "Skip & Decline"}
+                  {pendingAction === "decline" ? (
+                    <ButtonLoader label="Declining..." />
+                  ) : declineReason ? (
+                    "Submit & Decline"
+                  ) : (
+                    "Skip & Decline"
+                  )}
                 </button>
               </div>
             </motion.div>

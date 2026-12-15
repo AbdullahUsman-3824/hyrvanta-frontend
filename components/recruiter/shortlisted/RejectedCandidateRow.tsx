@@ -1,33 +1,38 @@
 "use client";
 
 import { Plus, User } from "lucide-react";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 import { getScoreTextColor } from "@/lib/helpers/shortlist.helpers";
 import { REJECTED_SOURCE_LABELS } from "@/lib/constants/shortlist.constants";
 import type { RejectedCandidateRowProps } from "@/lib/types/shortlist.types";
 import Image from "next/image";
+
+interface RejectedCandidateRowExtendedProps extends RejectedCandidateRowProps {
+  isAdding?: boolean;
+}
 
 export default function RejectedCandidateRow({
   candidate,
   isSelected,
   onSelect,
   onShortlist,
-}: RejectedCandidateRowProps) {
+  isAdding = false,
+}: RejectedCandidateRowExtendedProps) {
   const scoreColor = getScoreTextColor(candidate.matchScore);
 
   return (
     <div
-      className={`rounded-xl border bg-white px-3 py-2.5 flex items-center gap-3 transition duration-150 ${
-        isSelected
-          ? "border-[#1E6FFF] bg-[#FAFCFF]"
-          : "border-[#ECEEF2] hover:border-[#C5D5F0]"
+      className={`px-2 py-2.5 flex items-center gap-3 transition duration-150 ${
+        isSelected ? "bg-[#FAFCFF]" : "hover:bg-[#F8FAFF]"
       }`}
     >
       {/* Checkbox */}
       <input
         type="checkbox"
         checked={isSelected}
+        disabled={isAdding}
         onChange={() => onSelect(candidate.id)}
-        className="w-3.5 h-3.5 rounded accent-[#1E6FFF] shrink-0 cursor-pointer"
+        className="w-3.5 h-3.5 rounded accent-[#1E6FFF] shrink-0 cursor-pointer disabled:cursor-not-allowed"
         aria-label={`Select ${candidate.name}`}
       />
 
@@ -69,11 +74,18 @@ export default function RejectedCandidateRow({
         </span>
         <button
           onClick={() => onShortlist(candidate.id)}
-          className="inline-flex items-center gap-1 bg-white text-[#1557D8] text-[11px] px-2.5 py-1 rounded-lg font-medium border border-[#D0E1FF] hover:bg-[#1E6FFF] hover:text-white hover:border-[#1E6FFF] transition duration-150"
+          disabled={isAdding}
+          className="inline-flex items-center gap-1 bg-white text-[#1557D8] text-[11px] px-2.5 py-1 rounded-lg font-medium border border-[#D0E1FF] hover:bg-[#1E6FFF] hover:text-white hover:border-[#1E6FFF] transition duration-150 disabled:cursor-not-allowed disabled:opacity-60"
           aria-label={`Shortlist ${candidate.name}`}
         >
-          <Plus size={11} />
-          Add
+          {isAdding ? (
+            <ButtonLoader label="Adding..." />
+          ) : (
+            <>
+              <Plus size={11} />
+              Add
+            </>
+          )}
         </button>
       </div>
     </div>

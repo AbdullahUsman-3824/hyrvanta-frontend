@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Building2, MapPin } from "lucide-react";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { useGetPublicCompaniesQuery } from "@/store/api/companyApi";
 
 export default function PublicDiscovery() {
@@ -40,12 +41,34 @@ export default function PublicDiscovery() {
 
         <div className="grid gap-4 md:grid-cols-3">
           {isLoading ? (
-            Array.from({ length: 3 }).map((_, index) => (
-              <div
-                key={index}
-                className="h-36 animate-pulse rounded-2xl border border-white/10 bg-white/5 sm:h-40"
-              />
-            ))
+            <>
+              <span
+                role="status"
+                aria-busy="true"
+                aria-live="polite"
+                className="sr-only"
+              >
+                Loading companies...
+              </span>
+              {Array.from({ length: 3 }).map((_, index) => (
+                <div
+                  key={index}
+                  aria-hidden="true"
+                  className="rounded-2xl border border-white/10 bg-[#0f1726] p-4 sm:p-5"
+                >
+                  <div className="mb-4 flex items-start gap-3 sm:gap-4">
+                    <Skeleton className="h-11 w-11 shrink-0 rounded-xl bg-white/10 sm:h-12 sm:w-12" />
+                    <div className="min-w-0 flex-1 space-y-2">
+                      <Skeleton className="h-4 w-2/3 bg-white/10" />
+                      <Skeleton className="h-3 w-1/2 bg-white/10" />
+                    </div>
+                  </div>
+                  <div className="border-t border-white/10 pt-4">
+                    <Skeleton className="h-3 w-2/5 bg-white/10" />
+                  </div>
+                </div>
+              ))}
+            </>
           ) : companies.length > 0 ? (
             companies.map((company) => (
               <Link

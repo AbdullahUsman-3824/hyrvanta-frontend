@@ -26,11 +26,11 @@ function statusClass(status: ReturnType<typeof formatJobStatus>) {
 
 export default function JobsTable({ jobs }: JobsTableProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate/20 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-lg border border-slate/10 bg-white">
       {/* Added overflow-x-auto wrapper for horizontal scroll */}
       <div className="overflow-x-auto">
         <table className="min-w-full">
-          <thead className="bg-surface">
+          <thead className="border-b border-slate/10 bg-surface">
             <tr className="text-left text-sm font-semibold text-midnight">
               <th className="px-6 py-4 whitespace-nowrap">Job Title</th>
               <th className="px-6 py-4 text-center whitespace-nowrap">

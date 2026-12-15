@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation";
 import type { Company, CompanyStats } from "@/types/company.types";
 import Image from "next/image";
 import Link from "next/link";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 export default function CompanyHeader({
   isLoading,
@@ -25,12 +26,48 @@ export default function CompanyHeader({
   const router = useRouter();
 
   if (isLoading) {
-    return <div className="h-64 rounded-2xl bg-midnight/5 motion-safe:animate-pulse"></div>;
+    return (
+      <div
+        role="status"
+        aria-busy="true"
+        aria-live="polite"
+        className="overflow-hidden rounded-2xl bg-linear-to-br from-midnight to-[#1A2E45] p-8"
+      >
+        <span className="sr-only">Loading company profile...</span>
+        <div aria-hidden="true" className="space-y-8">
+          <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
+            <div className="flex items-start gap-5">
+              <Skeleton className="h-16 w-16 shrink-0 rounded-full bg-white/15 sm:h-20 sm:w-20" />
+              <div className="space-y-3">
+                <Skeleton className="h-7 w-48 bg-white/15" />
+                <div className="flex gap-2">
+                  <Skeleton className="h-6 w-24 rounded-full bg-white/10" />
+                  <Skeleton className="h-6 w-28 rounded-full bg-white/10" />
+                </div>
+                <Skeleton className="h-4 w-56 bg-white/10" />
+              </div>
+            </div>
+            <div className="flex gap-3">
+              <Skeleton className="h-10 w-32 rounded-lg bg-white/10" />
+              <Skeleton className="h-10 w-44 rounded-lg bg-white/10" />
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-4 border-t border-white/10 pt-6 sm:grid-cols-4">
+            {Array.from({ length: 4 }).map((_, index) => (
+              <div key={index} className="flex flex-col items-center gap-2">
+                <Skeleton className="h-7 w-12 bg-white/15" />
+                <Skeleton className="h-3 w-20 bg-white/10" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
   }
 
   if (!company) {
     return (
-      <div className="rounded-2xl bg-white p-8 shadow-sm text-center">
+      <div className="rounded-xl border border-slate/10 bg-white p-8 text-center">
         <h2 className="text-xl font-bold text-midnight mb-4">
           No Company Profile
         </h2>

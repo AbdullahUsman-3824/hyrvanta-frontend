@@ -4,12 +4,13 @@ import { useRef, useState, type FormEvent, useEffect } from "react";
 import {
   CheckCircle,
   Info,
-  Loader2,
   Plus,
   UploadCloud,
   X,
   Zap,
 } from "lucide-react";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
+import { ProgressBar } from "@/components/ui/ProgressBar";
 import {
   submitPublicJobApplication,
   parsePublicResume,
@@ -138,32 +139,27 @@ function FieldError({ message }: { message?: string }) {
   );
 }
 
-function SectionCard({
+function SectionHeader({
   title,
   onClear,
-  children,
 }: {
   title: string;
   onClear?: () => void;
-  children: React.ReactNode;
 }) {
   return (
-    <div className="mb-4 rounded-[14px] border border-[#E8ECF4] bg-white px-7 py-6 shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
-      <div className="mb-4 flex items-center justify-between border-b border-[#F0F4FA] pb-4">
-        <h2 className="border-l-4 border-[#1E6FFF] pl-3 text-[17px] font-semibold text-[#0D1B2A]">
-          {title}
-        </h2>
-        {onClear ? (
-          <button
-            type="button"
-            onClick={onClear}
-            className="inline-flex items-center gap-1 text-[13px] text-[#9BA3B2] transition hover:text-[#E63946]"
-          >
-            Clear
-          </button>
-        ) : null}
-      </div>
-      {children}
+    <div className="mb-4 flex items-center justify-between border-b border-[#F0F4FA] pb-3">
+      <h2 className="border-l-4 border-[#1E6FFF] pl-3 text-[17px] font-semibold text-[#0D1B2A]">
+        {title}
+      </h2>
+      {onClear ? (
+        <button
+          type="button"
+          onClick={onClear}
+          className="inline-flex items-center gap-1 text-[13px] text-[#9BA3B2] transition hover:text-[#E63946]"
+        >
+          Clear
+        </button>
+      ) : null}
     </div>
   );
 }
@@ -578,6 +574,7 @@ export default function JobApplicationForm({
   // --- Submit ---
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (submitting) return;
     const nextErrors = validate();
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) {
@@ -693,7 +690,11 @@ export default function JobApplicationForm({
               disabled={isBusy}
               className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-md bg-[#1E6FFF] px-5 py-2 text-[14px] font-medium text-white shadow-[0_4px_12px_rgba(30,111,255,0.3)] transition-all duration-200 hover:-translate-y-px hover:bg-[#1660E0] hover:shadow-[0_6px_16px_rgba(30,111,255,0.4)] active:translate-y-0 active:bg-[#1250C0] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:translate-y-0 disabled:hover:bg-[#1E6FFF] sm:w-auto"
             >
-              Import resume
+              {isParsing ? (
+                <ButtonLoader label="Reading resume..." />
+              ) : (
+                "Import resume"
+              )}
             </button>
           </div>
         </div>
@@ -711,12 +712,13 @@ export default function JobApplicationForm({
         <span className="text-danger">*</span> Required fields
       </p>
 
-      <form className="space-y-4" onSubmit={handleSubmit} noValidate>
+      <form className="space-y-6" onSubmit={handleSubmit} noValidate>
         {/* Personal information section */}
-        <SectionCard
-          title="Personal information"
-          onClear={clearPersonalSection}
-        >
+        <section>
+          <SectionHeader
+            title="Personal information"
+            onClear={clearPersonalSection}
+          />
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
               <label className="mb-1 block text-[13px] font-medium text-[#4A5568]">
@@ -829,10 +831,11 @@ export default function JobApplicationForm({
             </p>
             <FieldError message={errors.address} />
           </div>
-        </SectionCard>
+        </section>
 
         {/* Profile section */}
-        <SectionCard title="Profile" onClear={clearProfileSection}>
+        <section className="border-t border-[#F0F4FA] pt-6">
+          <SectionHeader title="Profile" onClear={clearProfileSection} />
           <div className="space-y-5">
             {/* Education */}
             <div>
@@ -857,7 +860,7 @@ export default function JobApplicationForm({
                 className={`grid transition-all duration-300 ${showEducationForm ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
               >
                 <div className="overflow-hidden">
-                  <div className="rounded-lg border border-border bg-[#F8FAFF] p-3">
+                  <div className="rounded-lg bg-[#F8FAFF] p-3">
                     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                       <select
                         value={educationDraft.level}
@@ -962,11 +965,11 @@ export default function JobApplicationForm({
               </div>
 
               {educations.length > 0 && (
-                <div className="mt-3 space-y-2">
+                <div className="mt-3 divide-y divide-[#F0F4FA] border-t border-[#F0F4FA]">
                   {educations.map((entry) => (
                     <div
                       key={entry.id}
-                      className="flex items-start justify-between rounded-lg border border-border bg-white p-3"
+                      className="flex items-start justify-between py-3"
                     >
                       <div>
                         <p className="text-sm font-medium text-midnight">
@@ -1022,7 +1025,7 @@ export default function JobApplicationForm({
                 className={`grid transition-all duration-300 ${showExperienceForm ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
               >
                 <div className="overflow-hidden">
-                  <div className="rounded-lg border border-border bg-[#F8FAFF] p-3">
+                  <div className="rounded-lg bg-[#F8FAFF] p-3">
                     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                       <input
                         placeholder="Job Title"
@@ -1179,11 +1182,11 @@ export default function JobApplicationForm({
               </div>
 
               {experiences.length > 0 && (
-                <div className="mt-3 space-y-2">
+                <div className="mt-3 divide-y divide-[#F0F4FA] border-t border-[#F0F4FA]">
                   {experiences.map((entry) => (
                     <div
                       key={entry.id}
-                      className="flex items-start justify-between rounded-lg border border-border bg-white p-3"
+                      className="flex items-start justify-between py-3"
                     >
                       <div>
                         <p className="text-sm font-medium text-midnight">
@@ -1336,9 +1339,15 @@ export default function JobApplicationForm({
                 } ${isBusy ? "pointer-events-none opacity-75" : ""}`}
               >
                 {isParsing ? (
-                  <div className="flex items-center justify-center gap-2 text-sm text-[#1E6FFF]">
-                    <Loader2 size={18} className="animate-spin" />
-                    Reading your resume...
+                  <div className="w-full max-w-sm space-y-1.5 text-center">
+                    <ProgressBar
+                      label="Reading your resume…"
+                      size="sm"
+                      className="text-left"
+                    />
+                    <p className="text-xs text-[#9BA3B2]">
+                      Extracting your details — this can take a few moments.
+                    </p>
                   </div>
                 ) : resumeFile ? (
                   <div className="flex items-center justify-center gap-3 text-sm text-[#0D1B2A]">
@@ -1386,10 +1395,11 @@ export default function JobApplicationForm({
               <FieldError message={errors.resume} />
             </div>
           </div>
-        </SectionCard>
+        </section>
 
         {/* Details section */}
-        <SectionCard title="Details" onClear={clearDetailsSection}>
+        <section className="border-t border-[#F0F4FA] pt-6">
+          <SectionHeader title="Details" onClear={clearDetailsSection} />
           <label className="mb-1 block text-[13px] text-slate">
             Cover letter (Optional)
           </label>
@@ -1400,7 +1410,7 @@ export default function JobApplicationForm({
             onChange={(e) => setCoverLetter(e.target.value)}
             className={textareaBaseClass}
           />
-        </SectionCard>
+        </section>
 
         <button
           type="submit"
@@ -1408,10 +1418,7 @@ export default function JobApplicationForm({
           className="flex h-13.5 w-full items-center justify-center gap-2 rounded-xl bg-success text-[15px] font-semibold text-white shadow-[0_4px_16px_rgba(0,179,126,0.35)] transition hover:bg-[#009E6E] disabled:cursor-not-allowed disabled:opacity-60"
         >
           {submitting ? (
-            <>
-              <Loader2 size={18} className="animate-spin" />
-              Submitting...
-            </>
+            <ButtonLoader label="Submitting..." />
           ) : (
             "Submit application"
           )}

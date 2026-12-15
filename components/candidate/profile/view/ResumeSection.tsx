@@ -14,7 +14,7 @@ export default function ResumeSection() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.7 }}
-      className="bg-white rounded-xl p-6 border border-slate/10"
+      className="pb-2"
     >
       <h2 className="font-display text-lg font-semibold text-midnight mb-4">
         Resume

@@ -10,6 +10,7 @@ import ExperienceTab from "@/components/candidate/profile/edit/ExperienceTab";
 import EducationTab from "@/components/candidate/profile/edit/EducationTab";
 import SkillsTab from "@/components/candidate/profile/edit/SkillsTab";
 import LinksTab from "@/components/candidate/profile/edit/LinksTab";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 
 const tabs = [
   { id: "basic", label: "Basic Info" },
@@ -27,13 +28,17 @@ export default function EditProfilePage() {
   const [showSuccess, setShowSuccess] = useState(false);
 
   const handleSave = async () => {
+    if (isSaving) return;
     setIsSaving(true);
-    // Simulate save
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-    setIsSaving(false);
-    setShowSuccess(true);
-    setHasChanges(false);
-    setTimeout(() => setShowSuccess(false), 3000);
+    try {
+      // Simulate save
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      setShowSuccess(true);
+      setHasChanges(false);
+      setTimeout(() => setShowSuccess(false), 3000);
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   const handleDiscard = () => {
@@ -66,13 +71,13 @@ export default function EditProfilePage() {
       </div>
 
       {/* Tabs */}
-      <div className="bg-white rounded-xl border border-slate/10 p-2 mb-6 overflow-x-auto">
+      <div className="border-b border-slate/10 mb-6 overflow-x-auto">
         <div className="flex gap-1 min-w-max">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id)}
-              className={`relative px-4 py-2.5 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${
+              className={`relative px-4 py-2.5 rounded-t-lg text-sm font-medium transition-all whitespace-nowrap ${
                 activeTab === tab.id
                   ? "bg-primary text-white"
                   : "text-slate hover:bg-surface hover:text-midnight"
@@ -88,7 +93,7 @@ export default function EditProfilePage() {
       </div>
 
       {/* Tab Content */}
-      <div className="bg-white rounded-xl border border-slate/10 p-6">
+      <div className="py-2">
         <AnimatePresence mode="wait">
           <motion.div
             key={activeTab}
@@ -142,10 +147,7 @@ export default function EditProfilePage() {
                 className="px-6 py-2.5 bg-primary text-white font-medium rounded-lg hover:bg-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 min-w-[120px] justify-center"
               >
                 {isSaving ? (
-                  <>
-                    <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-                    <span>Saving...</span>
-                  </>
+                  <ButtonLoader label="Saving..." />
                 ) : (
                   <span>Save Changes</span>
                 )}

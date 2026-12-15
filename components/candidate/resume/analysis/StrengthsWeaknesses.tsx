@@ -21,7 +21,7 @@ export default function StrengthsWeaknesses({
   return (
     <section className="grid gap-6 lg:grid-cols-2">
       <motion.div
-        className="rounded-3xl border-l-4 border-success bg-white p-6 shadow-sm"
+        className="rounded-xl border-l-4 border-success bg-white p-6"
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
@@ -38,7 +38,7 @@ export default function StrengthsWeaknesses({
           {strengths.map((item) => (
             <li
               key={item.text}
-              className="flex items-start gap-3 rounded-2xl bg-surface px-4 py-3"
+              className="flex items-start gap-3 rounded-xl bg-surface px-4 py-3"
             >
               <span className="mt-1 rounded-full bg-success/15 p-1 text-success">
                 <CheckCircle2 className="h-4 w-4" />
@@ -55,7 +55,7 @@ export default function StrengthsWeaknesses({
       </motion.div>
 
       <motion.div
-        className="rounded-3xl border-l-4 border-danger bg-white p-6 shadow-sm"
+        className="rounded-xl border-l-4 border-danger bg-white p-6"
         initial={{ opacity: 0, y: 12 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.4 }}
@@ -72,7 +72,7 @@ export default function StrengthsWeaknesses({
           {weaknesses.map((item) => (
             <li
               key={item.text}
-              className="flex items-start gap-3 rounded-2xl bg-surface px-4 py-3"
+              className="flex items-start gap-3 rounded-xl bg-surface px-4 py-3"
             >
               <span className="mt-1 rounded-full bg-danger/15 p-1 text-danger">
                 <XCircle className="h-4 w-4" />

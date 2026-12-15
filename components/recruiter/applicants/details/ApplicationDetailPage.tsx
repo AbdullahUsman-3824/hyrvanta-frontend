@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
   ArrowLeft,
-  Loader2,
   User,
   Briefcase,
   FileText,
@@ -22,7 +21,9 @@ import {
   XCircle,
   Clock,
   AlertCircle,
+  RefreshCw,
 } from "lucide-react";
+import PageLoader from "@/components/ui/PageLoader";
 import { getApplicationDetail } from "@/repositories/job.repository";
 import type {
   ApplicationDetail,
@@ -159,7 +160,7 @@ function SectionCard({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-xl border border-slate/20 bg-white p-5 shadow-sm">
+    <section className="rounded-xl border border-slate/10 bg-white p-5">
       <div className="flex items-center gap-2 mb-4">
         <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary-dark">
           {icon}
@@ -251,6 +252,7 @@ export default function ApplicationDetailPage() {
   const [detail, setDetail] = useState<ApplicationDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let isMounted = true;
@@ -279,18 +281,11 @@ export default function ApplicationDetailPage() {
     return () => {
       isMounted = false;
     };
-  }, [applicationId]);
+  }, [applicationId, reloadKey]);
 
   /* ── Loading state ── */
   if (loading) {
-    return (
-      <div className="flex min-h-screen items-center justify-center">
-        <div className="flex flex-col items-center gap-3">
-          <Loader2 className="h-8 w-8 animate-spin text-primary-dark" />
-          <p className="text-sm text-slate">Loading application details...</p>
-        </div>
-      </div>
-    );
+    return <PageLoader label="Loading application details..." />;
   }
 
   /* ── Error state ── */
@@ -310,6 +305,14 @@ export default function ApplicationDetailPage() {
             <p className="mt-1 text-sm text-danger/80">
               {error || "Application not found."}
             </p>
+            <button
+              type="button"
+              onClick={() => setReloadKey((key) => key + 1)}
+              className="mt-4 inline-flex items-center gap-2 rounded-lg border border-danger/30 bg-white px-3 py-1.5 text-xs font-medium text-red-700"
+            >
+              <RefreshCw className="h-3.5 w-3.5" />
+              Try again
+            </button>
           </section>
         </div>
       </div>
@@ -749,8 +752,8 @@ export default function ApplicationDetailPage() {
           title="Processing Status"
           icon={<Settings2 className="h-4 w-4" />}
         >
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="flex items-center gap-3 rounded-lg border border-slate/15 bg-surface p-3">
+          <div className="grid gap-3 divide-y divide-slate/10 sm:grid-cols-2 sm:divide-y-0">
+            <div className="flex items-center gap-3 sm:border-b sm:border-slate/10 sm:pb-3">
               {processingIcon(processing.resumeParse)}
               <div>
                 <p className="text-xs text-slate">Resume Parse</p>
@@ -759,7 +762,7 @@ export default function ApplicationDetailPage() {
                 </p>
               </div>
             </div>
-            <div className="flex items-center gap-3 rounded-lg border border-slate/15 bg-surface p-3">
+            <div className="flex items-center gap-3 pt-3 sm:border-b sm:border-slate/10 sm:pt-0 sm:pb-3 sm:pl-3">
               {processingIcon(processing.resumeAnalysis)}
               <div>
                 <p className="text-xs text-slate">Resume Analysis</p>

@@ -15,6 +15,7 @@ import KeywordAnalysis from "@/components/candidate/resume/analysis/KeywordAnaly
 import Suggestions from "@/components/candidate/resume/analysis/Suggestions";
 import ATSReport from "@/components/candidate/resume/analysis/ATSReport";
 import ImprovementHistory from "@/components/candidate/resume/analysis/ImprovementHistory";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 
 export default function ResumeAnalysisPage() {
   const [isReanalyzing, setIsReanalyzing] = useState(false);
@@ -248,12 +249,14 @@ export default function ResumeAnalysisPage() {
           </div>
           <button
             onClick={handleReanalyze}
-            className="inline-flex items-center gap-2 rounded-full border border-cyan/40 px-5 py-3 text-sm font-semibold text-cyan transition hover:bg-cyan/10"
+            disabled={isReanalyzing}
+            className="inline-flex items-center gap-2 rounded-full border border-cyan/40 px-5 py-3 text-sm font-semibold text-cyan transition hover:bg-cyan/10 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isReanalyzing && (
-              <span className="h-4 w-4 animate-spin rounded-full border-2 border-cyan border-b-transparent" />
+            {isReanalyzing ? (
+              <ButtonLoader label="Re-analyzing..." />
+            ) : (
+              "Re-analyze"
             )}
-            Re-analyze
           </button>
         </div>
       </section>

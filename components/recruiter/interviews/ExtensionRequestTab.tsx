@@ -1,7 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
-import { Check, Loader2, X } from "lucide-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Check, X } from "lucide-react";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
+import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
+import { TableSkeleton } from "@/components/ui/TableSkeleton";
 import { interviewService } from "@/services/interview.service";
 import type {
   ExtensionRequest,
@@ -12,7 +15,6 @@ import {
   JobCell,
   StatusFilter,
   TableEmpty,
-  TableLoading,
   tableWrapperClass,
   tdClass,
   thClass,
@@ -114,11 +116,17 @@ export default function ExtensionRequestsTab({
 }: ExtensionRequestsTabProps) {
   const [requests, setRequests] = useState<ExtensionRequest[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [isRefetching, setIsRefetching] = useState(false);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
   const [filter, setFilter] = useState<RequestFilter>("ALL");
-  const [busyIds, setBusyIds] = useState<Record<string, boolean>>({});
+  const [busyActions, setBusyActions] = useState<
+    Record<string, "approve" | "reject" | undefined>
+  >({});
   const [reasonRequest, setReasonRequest] = useState<ExtensionRequest | null>(
     null,
   );
+  const hasLoadedRef = useRef(false);
 
   const fetchRequests = useCallback(async (status: RequestFilter) => {
     const result = await interviewService.listExtensionRequests(
@@ -132,34 +140,56 @@ export default function ExtensionRequestsTab({
 
     fetchRequests(filter)
       .then((items) => {
-        if (active) setRequests(items);
+        if (active) {
+          setRequests(items);
+          setLoadError(null);
+        }
       })
       .catch((error: unknown) => {
         if (active) {
-          onToast(
-            error instanceof Error ? error.message : "Unable to load requests.",
-            "error",
-          );
+          const message =
+            error instanceof Error ? error.message : "Unable to load requests.";
+          setLoadError(message);
+          onToast(message, "error");
         }
       })
       .finally(() => {
-        if (active) setIsLoading(false);
+        if (active) {
+          hasLoadedRef.current = true;
+          setIsLoading(false);
+          setIsRefetching(false);
+        }
       });
 
     return () => {
       active = false;
     };
-  }, [filter, fetchRequests, onToast]);
+  }, [filter, fetchRequests, onToast, reloadKey]);
 
   function handleFilterChange(next: RequestFilter) {
-    setIsLoading(true);
+    if (hasLoadedRef.current) {
+      setIsRefetching(true);
+    } else {
+      setIsLoading(true);
+    }
+    setLoadError(null);
     setFilter(next);
   }
 
-  async function decide(request: ExtensionRequest, action: "approve" | "reject") {
-    if (busyIds[request.id]) return;
+  function retryLoad() {
+    if (hasLoadedRef.current) {
+      setIsRefetching(true);
+    } else {
+      setIsLoading(true);
+    }
+    setLoadError(null);
+    setReloadKey((prev) => prev + 1);
+  }
 
-    setBusyIds((prev) => ({ ...prev, [request.id]: true }));
+  async function decide(request: ExtensionRequest, action: "approve" | "reject") {
+    if (busyActions[request.id]) return;
+
+    setBusyActions((prev) => ({ ...prev, [request.id]: action }));
     try {
       // decisionNote is intentionally not sent (it's optional)
       if (action === "approve") {
@@ -186,7 +216,7 @@ export default function ExtensionRequestsTab({
         "error",
       );
     } finally {
-      setBusyIds((prev) => ({ ...prev, [request.id]: false }));
+      setBusyActions((prev) => ({ ...prev, [request.id]: undefined }));
     }
   }
 
@@ -198,13 +228,42 @@ export default function ExtensionRequestsTab({
         onChange={handleFilterChange}
       />
 
-      {isLoading ? (
-        <TableLoading label="Loading extension requests…" />
+      {isLoading || (isRefetching && requests.length === 0) ? (
+        <TableSkeleton rows={5} columns={4} label="Loading extension requests…" />
+      ) : loadError && requests.length === 0 ? (
+        <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-[#E63946]/30 bg-white px-5 py-10 text-center">
+          <p className="text-sm font-medium text-[#B42332]">{loadError}</p>
+          <button
+            type="button"
+            onClick={retryLoad}
+            className="rounded-lg border border-slate/20 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Retry
+          </button>
+        </div>
       ) : requests.length === 0 ? (
         <TableEmpty label="No extension requests match this status." />
       ) : (
-        <div className={tableWrapperClass}>
-          <table className="w-full min-w-[720px] text-sm">
+        <>
+          {loadError && (
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#E63946]/30 bg-white px-4 py-3 text-sm text-[#B42332]">
+              <span>{loadError}</span>
+              <button
+                type="button"
+                onClick={retryLoad}
+                className="rounded-lg border border-slate/20 bg-white px-3 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+              >
+                Retry
+              </button>
+            </div>
+          )}
+          <LoadingOverlay
+            loading={isRefetching}
+            label="Updating request list..."
+            className="rounded-xl"
+          >
+            <div className={tableWrapperClass}>
+              <table className="w-full min-w-[720px] text-sm">
             <thead className="border-b border-slate/15 bg-slate-50">
               <tr>
                 <th className={thClass}>Candidate</th>
@@ -215,7 +274,8 @@ export default function ExtensionRequestsTab({
             </thead>
             <tbody className="divide-y divide-slate/10">
               {requests.map((request) => {
-                const isBusy = Boolean(busyIds[request.id]);
+                const busyAction = busyActions[request.id];
+                const isBusy = Boolean(busyAction);
 
                 return (
                   <tr key={request.id} className="hover:bg-slate-50/60">
@@ -245,12 +305,14 @@ export default function ExtensionRequestsTab({
                             title="Approve and send invite"
                             className="inline-flex items-center gap-1.5 rounded-lg bg-[#16A34A] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#15803D] disabled:cursor-not-allowed disabled:opacity-60"
                           >
-                            {isBusy ? (
-                              <Loader2 className="h-4 w-4 animate-spin" />
+                            {busyAction === "approve" ? (
+                              <ButtonLoader label="Approving..." />
                             ) : (
-                              <Check className="h-4 w-4" />
+                              <>
+                                <Check className="h-4 w-4" />
+                                Approve
+                              </>
                             )}
-                            Approve
                           </button>
                           <button
                             type="button"
@@ -259,8 +321,14 @@ export default function ExtensionRequestsTab({
                             title="Reject"
                             className="inline-flex items-center gap-1.5 rounded-lg bg-[#DC2626] px-3 py-2 text-sm font-semibold text-white transition hover:bg-[#B91C1C] disabled:cursor-not-allowed disabled:opacity-60"
                           >
-                            <X className="h-4 w-4" />
-                            Reject
+                            {busyAction === "reject" ? (
+                              <ButtonLoader label="Rejecting..." />
+                            ) : (
+                              <>
+                                <X className="h-4 w-4" />
+                                Reject
+                              </>
+                            )}
                           </button>
                         </div>
                       ) : request.status === "APPROVED" ? (
@@ -276,9 +344,11 @@ export default function ExtensionRequestsTab({
                   </tr>
                 );
               })}
-            </tbody>
-          </table>
-        </div>
+              </tbody>
+              </table>
+            </div>
+          </LoadingOverlay>
+        </>
       )}
 
       {reasonRequest && (

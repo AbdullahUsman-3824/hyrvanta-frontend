@@ -67,7 +67,7 @@ export default function Suggestions({
   return (
     <section
       id="suggestions"
-      className="rounded-3xl border border-slate/15 bg-white p-6 shadow-sm"
+      className="rounded-xl border border-slate/10 bg-white p-6"
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
@@ -90,7 +90,7 @@ export default function Suggestions({
           return (
             <motion.div
               key={suggestion.id}
-              className="rounded-3xl border border-slate/10 bg-surface px-5 py-4"
+              className="rounded-xl bg-surface px-5 py-4"
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.4 }}
@@ -143,7 +143,7 @@ export default function Suggestions({
         })}
       </div>
 
-      <div className="mt-6 space-y-3 rounded-2xl border border-slate/10 bg-white px-5 py-4">
+      <div className="mt-6 space-y-3 rounded-xl border border-slate/10 bg-white px-5 py-4">
         <div className="flex flex-wrap items-center justify-between gap-3 text-sm font-semibold text-midnight">
           <p>
             {progressCount}/{totalImprovements} improvements completed

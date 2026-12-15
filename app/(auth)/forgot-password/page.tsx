@@ -10,6 +10,7 @@ import StepCheckEmail from "@/components/auth/forgot-password/StepCheckEmail";
 import StepResetPassword from "@/components/auth/forgot-password/StepResetPassword";
 import StepSuccess from "@/components/auth/forgot-password/StepSuccess";
 import Toast from "@/components/ui/Toast";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { authService } from "@/services/auth.service";
 
 function ForgotPasswordContent() {
@@ -54,8 +55,17 @@ function ForgotPasswordContent() {
       return;
     }
 
-    await authService.forgotPassword({ email });
-    showToast("OTP resent successfully.", "success");
+    try {
+      await authService.forgotPassword({ email });
+      showToast("OTP resent successfully.", "success");
+    } catch (requestError) {
+      const message =
+        requestError instanceof Error
+          ? requestError.message
+          : "Failed to resend OTP. Please try again.";
+      showToast(message, "error");
+      throw requestError;
+    }
   };
 
   const handleContinueToReset = () => {
@@ -133,13 +143,7 @@ function ForgotPasswordContent() {
 
 export default function ForgotPasswordPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center">
-          Loading...
-        </div>
-      }
-    >
+    <Suspense fallback={<PageLoader label="Loading..." />}>
       <ForgotPasswordContent />
     </Suspense>
   );

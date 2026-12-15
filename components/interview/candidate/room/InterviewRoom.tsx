@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Camera, Clock3, Info, LoaderCircle } from "lucide-react";
+import { Camera, Clock3, Info } from "lucide-react";
+import { Spinner } from "@/components/ui/Spinner";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Dialog,
@@ -417,9 +418,9 @@ export default function InterviewRoom({
 
   const infoDetails = useMemo(
     () => [
-      { label: "Position", value: info?.jobTitle ?? "Loading…" },
-      { label: "Company", value: info?.companyName ?? "Loading…" },
-      { label: "Candidate", value: info?.candidateName ?? "Loading…" },
+      { label: "Position", value: info?.jobTitle ?? null },
+      { label: "Company", value: info?.companyName ?? null },
+      { label: "Candidate", value: info?.candidateName ?? null },
       { label: "Interview", value: "AI-assisted video interview" },
     ],
     [info],
@@ -525,7 +526,12 @@ export default function InterviewRoom({
             </>
           ) : (
             <div className="flex items-center gap-3 text-sm text-slate-200">
-              <LoaderCircle className="h-4 w-4 animate-spin text-cyan-300" />
+              <Spinner
+                size="md"
+                decorative
+                label="Preparing your next question"
+                className="text-cyan-300"
+              />
               Preparing your next question…
             </div>
           )}
@@ -643,7 +649,14 @@ export default function InterviewRoom({
                       {detail.label}
                     </span>
                     <span className="text-sm font-medium text-slate-100">
-                      {detail.value}
+                      {detail.value ?? (
+                        <Spinner
+                          size="sm"
+                          decorative
+                          label="Loading interview details"
+                          className="text-slate-300"
+                        />
+                      )}
                     </span>
                   </div>
                 ))}

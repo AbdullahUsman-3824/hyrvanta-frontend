@@ -7,11 +7,13 @@ import {
   ArrowLeft,
   CheckCircle2,
   FileText,
-  Loader2,
   UploadCloud,
   XCircle,
   AlertCircle,
 } from "lucide-react";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
+import { ProgressBar } from "@/components/ui/ProgressBar";
+import { Spinner } from "@/components/ui/Spinner";
 import {
   bulkUploadApplicantsForJob,
   getJobTitles,
@@ -34,6 +36,7 @@ export default function BulkUploadPage() {
   const [selectedJobId, setSelectedJobId] = useState("");
   const [loadingTitles, setLoadingTitles] = useState(true);
   const [titlesError, setTitlesError] = useState<string | null>(null);
+  const [titlesReloadKey, setTitlesReloadKey] = useState(0);
 
   // ── File selection ──
   const [files, setFiles] = useState<File[]>([]);
@@ -83,7 +86,7 @@ export default function BulkUploadPage() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [titlesReloadKey]);
 
   // ── Countdown timer — starts after successful upload ──
   useEffect(() => {
@@ -193,23 +196,31 @@ export default function BulkUploadPage() {
           </Link>
         </div>
 
-        <section className="rounded-xl border border-secondary/20 bg-white p-6 shadow-sm">
+        <div className="space-y-6">
           {/* ── Page heading ── */}
-          <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
-            <div>
-              <p className="text-xs font-semibold tracking-[0.2em] text-slate">
-                Recruiter Workflow
-              </p>
-              <h1 className="mt-2 font-syne text-2xl font-bold text-midnight">
-                Bulk Upload Applicants
-              </h1>
-            </div>
+          <div>
+            <p className="text-xs font-semibold tracking-[0.2em] text-slate">
+              Recruiter Workflow
+            </p>
+            <h1 className="mt-2 font-syne text-2xl font-bold text-midnight">
+              Bulk Upload Applicants
+            </h1>
           </div>
 
           {/* ── Titles error ── */}
           {titlesError && (
-            <div className="mt-4 rounded-lg border border-danger/20 bg-danger/10 p-3 text-sm text-red-700">
-              {titlesError}
+            <div
+              role="alert"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-danger/20 bg-danger/10 p-3 text-sm text-red-700"
+            >
+              <span>{titlesError}</span>
+              <button
+                type="button"
+                onClick={() => setTitlesReloadKey((key) => key + 1)}
+                className="text-xs font-semibold text-red-700 hover:underline"
+              >
+                Try again
+              </button>
             </div>
           )}
 
@@ -309,19 +320,13 @@ export default function BulkUploadPage() {
 
           {/* ── Upload progress bar ── */}
           {phase === "uploading" && (
-            <div className="mt-4 rounded-lg border border-primary/20 bg-primary/5 p-4 space-y-2">
-              <div className="flex items-center justify-between text-sm">
-                <span className="font-medium text-primary-dark">Uploading…</span>
-                <span className="tabular-nums font-semibold text-primary-dark">
-                  {uploadPercent}%
-                </span>
-              </div>
-              <div className="h-2.5 w-full overflow-hidden rounded-full bg-primary/15">
-                <div
-                  className="h-2.5 rounded-full bg-primary transition duration-300"
-                  style={{ width: `${uploadPercent}%` }}
-                />
-              </div>
+            <div className="space-y-2 rounded-lg border border-primary/20 bg-primary/5 p-4">
+              <ProgressBar
+                value={uploadPercent}
+                label="Uploading…"
+                showValue
+                size="md"
+              />
               <p className="text-xs text-slate">
                 Please keep this page open until the upload completes.
               </p>
@@ -330,27 +335,40 @@ export default function BulkUploadPage() {
 
           {/* ── Main form grid ── */}
           {phase !== "success" && (
-            <div className="mt-6 grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+            <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
               {/* Left: job selector + drop zone */}
-              <div className="rounded-xl border border-secondary/20 bg-surface/80 p-4">
+              <div>
                 <label className="mb-2 block text-sm font-medium text-midnight">
                   Select active job
                 </label>
 
-                <select
-            aria-label="Select active job"
-                  value={selectedJobId}
-                  onChange={(e) => setSelectedJobId(e.target.value)}
-                  disabled={loadingTitles || isUploading || jobTitles.length === 0}
-                  className="h-11 w-full rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  <option value="">Select a job</option>
-                  {jobTitles.map((job) => (
-                    <option key={job.id} value={job.id}>
-                      {job.title}
+                <div className="relative">
+                  <select
+                    aria-label="Select active job"
+                    value={selectedJobId}
+                    onChange={(e) => setSelectedJobId(e.target.value)}
+                    disabled={
+                      loadingTitles || isUploading || jobTitles.length === 0
+                    }
+                    className="h-11 w-full rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20 disabled:cursor-not-allowed disabled:opacity-60"
+                  >
+                    <option value="">
+                      {loadingTitles ? "Loading jobs..." : "Select a job"}
                     </option>
-                  ))}
-                </select>
+                    {jobTitles.map((job) => (
+                      <option key={job.id} value={job.id}>
+                        {job.title}
+                      </option>
+                    ))}
+                  </select>
+                  {loadingTitles && (
+                    <Spinner
+                      size="sm"
+                      className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-primary-dark"
+                      label="Loading jobs..."
+                    />
+                  )}
+                </div>
 
                 <div className="mt-5 rounded-xl border-2 border-dashed border-secondary/30 bg-white p-6 text-center">
                   <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary-dark">
@@ -378,7 +396,7 @@ export default function BulkUploadPage() {
               </div>
 
               {/* Right: summary + upload button */}
-              <aside className="rounded-xl border border-secondary/20 bg-white p-4">
+              <aside className="border-t border-secondary/20 pt-5 lg:border-l lg:border-t-0 lg:pl-6 lg:pt-0">
                 <h2 className="text-sm font-semibold tracking-[0.18em] text-slate">
                   Summary
                 </h2>
@@ -413,10 +431,7 @@ export default function BulkUploadPage() {
                   className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-sm font-semibold text-midnight transition hover:bg-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {isUploading ? (
-                    <>
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                      Uploading…
-                    </>
+                    <ButtonLoader label="Uploading…" />
                   ) : (
                     <>
                       <CheckCircle2 className="h-4 w-4" />
@@ -430,16 +445,16 @@ export default function BulkUploadPage() {
 
           {/* ── File list ── */}
           {files.length > 0 && phase !== "success" && (
-            <div className="mt-6 rounded-xl border border-secondary/20 bg-surface/80 p-4">
+            <div className="border-t border-secondary/20 pt-4">
               <h3 className="text-sm font-semibold tracking-[0.18em] text-slate">
                 Selected files ({files.length})
               </h3>
 
-              <div className="mt-3 space-y-2">
+              <div className="mt-3 divide-y divide-secondary/15">
                 {files.map((file, index) => (
                   <div
                     key={`${file.name}-${index}`}
-                    className="flex items-center justify-between gap-3 rounded-lg border border-secondary/20 bg-white px-3 py-2"
+                    className="flex items-center justify-between gap-3 py-2.5"
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary-dark">
@@ -468,7 +483,7 @@ export default function BulkUploadPage() {
               </div>
             </div>
           )}
-        </section>
+        </div>
       </div>
     </div>
   );

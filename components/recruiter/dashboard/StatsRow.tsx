@@ -2,6 +2,8 @@
 
 import { Briefcase, Users, Star, CalendarCheck, UserCheck } from "lucide-react";
 import { useRecruiterDashboard } from "@/components/recruiter/dashboard/RecruiterDashboardData";
+import { CardSkeleton } from "@/components/ui/CardSkeleton";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 interface StatCardProps {
   icon: React.ReactNode;
@@ -20,10 +22,7 @@ function StatCard({ icon, value, label, subText }: StatCardProps) {
       <div className="space-y-1">
         <p className="font-syne text-3xl font-semibold text-midnight tabular-nums">
           {value === null ? (
-            <span
-              className="inline-block h-8 w-12 motion-safe:animate-pulse rounded bg-surface align-middle"
-              aria-label="Loading"
-            />
+            <Skeleton className="inline-block h-8 w-12 align-middle" />
           ) : (
             value
           )}
@@ -60,6 +59,16 @@ export default function StatsRow() {
           Try again
         </button>
       </div>
+    );
+  }
+
+  if (isLoading && !data) {
+    return (
+      <CardSkeleton
+        count={5}
+        className="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5"
+        label="Loading hiring numbers..."
+      />
     );
   }
 

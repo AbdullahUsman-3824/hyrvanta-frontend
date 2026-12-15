@@ -279,11 +279,11 @@ export default function CompanyInfoTab({
 
         {/* Uploaded list */}
         {verificationDocuments.length > 0 && (
-          <ul className="space-y-2 mb-3">
+          <ul className="mb-3 divide-y divide-gray-200 border-y border-gray-200">
             {verificationDocuments.map((file, i) => (
               <li
                 key={i}
-                className="flex items-center justify-between bg-surface border border-gray-200 rounded-lg px-4 py-2.5 text-sm"
+                className="flex items-center justify-between px-1 py-2.5 text-sm"
               >
                 <span className="text-midnight truncate">{file.name}</span>
                 <div className="flex items-center gap-3 ml-3 shrink-0">

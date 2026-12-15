@@ -128,7 +128,7 @@ function SettingCard({
 
   return (
     <div
-      className={`flex h-full flex-col rounded-2xl border bg-white p-5 shadow-sm transition ${enabled ? `ring-1 ${accentRing}` : "border-slate/15 opacity-95"
+      className={`flex h-full flex-col rounded-xl border bg-white p-5 transition ${enabled ? `ring-1 ${accentRing}` : "border-slate/10 opacity-95"
         }`}
     >
       {/* Header */}
@@ -177,19 +177,17 @@ export default function Step3AISettings({
   return (
     <div className="space-y-6 text-midnight">
       {/* Page intro */}
-      <div className="rounded-2xl border border-slate/10 bg-linear-to-br from-white via-white to-surface/80 p-5 shadow-sm">
-        <div className="flex items-center gap-4">
-          <div className="rounded-2xl bg-primary/10 p-3 text-primary-dark">
-            <ScanSearch className="h-6 w-6" />
-          </div>
-          <div>
-            <h2 className="font-syne text-xl font-semibold text-midnight">
-              AI configuration
-            </h2>
-            <p className="mt-0.5 text-sm text-slate">
-              Ranking, shortlisting, and interview limits for this job.
-            </p>
-          </div>
+      <div className="flex items-center gap-4 border-b border-slate/10 pb-5">
+        <div className="rounded-2xl bg-primary/10 p-3 text-primary-dark">
+          <ScanSearch className="h-6 w-6" />
+        </div>
+        <div>
+          <h2 className="font-syne text-xl font-semibold text-midnight">
+            AI configuration
+          </h2>
+          <p className="mt-0.5 text-sm text-slate">
+            Ranking, shortlisting, and interview limits for this job.
+          </p>
         </div>
       </div>
 

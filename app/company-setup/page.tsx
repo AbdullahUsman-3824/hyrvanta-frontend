@@ -6,6 +6,9 @@ import { useCreateCompanyMutation } from "@/store/api/companyApi";
 import type { CompanySize, CompanyType } from "@/types/company.types";
 import FormInput from "@/components/ui/FormInput";
 import Toast from "@/components/ui/Toast";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
+import { PageLoader } from "@/components/ui/PageLoader";
+import { ProgressBar } from "@/components/ui/ProgressBar";
 import { useAppSelector } from "@/store/hooks";
 import { authRepository } from "@/repositories/auth.repository";
 
@@ -120,6 +123,7 @@ export default function CompanySetupPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (loading) return;
 
     if (!user?.id) {
       setToast({
@@ -185,6 +189,17 @@ export default function CompanySetupPage() {
 
   const selectClass =
     "w-full rounded-xl border border-slate/30 bg-surface/50 px-4 py-3 text-sm text-midnight outline-none transition-all placeholder:text-slate/50 focus:border-primary focus:bg-white focus:ring-4 focus:ring-primary/10";
+
+  if (!user || user.companyId) {
+    return (
+      <div className="min-h-screen bg-surface">
+        <PageLoader
+          label="Preparing your workspace..."
+          description="Redirecting you to the right place."
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-screen bg-surface items-center justify-center p-6">
@@ -418,21 +433,40 @@ export default function CompanySetupPage() {
             )}
           </div>
 
-          <div className="pt-6 flex flex-col sm:flex-row items-center gap-4 justify-between">
-            <button
-              type="button"
-              onClick={() => router.push("/recruiter/dashboard")}
-              className="w-full sm:w-auto text-slate hover:text-midnight font-medium transition-colors text-sm py-2 px-4"
-            >
-              Skip for now
-            </button>
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full sm:w-auto rounded-xl bg-primary px-8 py-3 text-sm font-bold text-white shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/40 disabled:pointer-events-none disabled:opacity-50"
-            >
-              {loading ? "Creating..." : "Complete Setup"}
-            </button>
+          <div className="pt-6">
+            {loading && (
+              <div className="mb-4">
+                <ProgressBar
+                  label="Creating your company profile…"
+                  size="sm"
+                />
+                <p className="mt-1.5 text-xs text-slate">
+                  Uploading your details and documents. Please keep this page
+                  open.
+                </p>
+              </div>
+            )}
+            <div className="flex flex-col sm:flex-row items-center gap-4 justify-between">
+              <button
+                type="button"
+                onClick={() => router.push("/recruiter/dashboard")}
+                disabled={loading}
+                className="w-full sm:w-auto text-slate hover:text-midnight font-medium transition-colors text-sm py-2 px-4 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                Skip for now
+              </button>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full sm:w-auto inline-flex items-center justify-center rounded-xl bg-primary px-8 py-3 text-sm font-bold text-white shadow-lg shadow-primary/30 transition-all hover:-translate-y-0.5 hover:bg-primary/90 hover:shadow-xl hover:shadow-primary/40 disabled:pointer-events-none disabled:opacity-50"
+              >
+                {loading ? (
+                  <ButtonLoader label="Creating..." />
+                ) : (
+                  "Complete Setup"
+                )}
+              </button>
+            </div>
           </div>
         </form>
       </div>

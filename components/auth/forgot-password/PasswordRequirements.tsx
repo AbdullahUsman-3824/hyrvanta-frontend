@@ -76,13 +76,3 @@ export default function PasswordRequirements({
   );
 }
 
-export function validatePasswordRequirements(password: string): boolean {
-  const requirements = [
-    password.length >= 8,
-    /[A-Z]/.test(password),
-    /\d/.test(password),
-    /[!@#$%^&*(),.?":{}|<>]/.test(password),
-  ];
-
-  return requirements.every((req) => req === true);
-}

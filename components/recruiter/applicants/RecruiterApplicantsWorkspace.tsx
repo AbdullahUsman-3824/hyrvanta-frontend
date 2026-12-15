@@ -1,6 +1,9 @@
 "use client";
 
-import { Loader2, RefreshCw, Search } from "lucide-react";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
+import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
+import { TableSkeleton } from "@/components/ui/TableSkeleton";
+import { RefreshCw, Search } from "lucide-react";
 import ApplicantTable from "@/components/recruiter/applicants/ApplicantTable";
 import type {
   Application,
@@ -112,7 +115,7 @@ export default function RecruiterApplicantsWorkspace({
 
   if (!selectedJobId) {
     return (
-      <section className="rounded-xl border border-slate/20 bg-white p-8 text-center shadow-sm">
+      <section className="rounded-xl border border-dashed border-slate/20 bg-white/60 p-8 text-center">
         <h2 className="font-syne text-xl font-semibold text-midnight">
           Choose a job to view applications
         </h2>
@@ -124,17 +127,12 @@ export default function RecruiterApplicantsWorkspace({
   }
 
   if (loadingApplications && applications.length === 0 && !applicationsError) {
-    return (
-      <section className="rounded-xl border border-secondary/20 bg-white p-8 text-center shadow-sm">
-        <Loader2 className="mx-auto h-8 w-8 animate-spin text-primary-dark" />
-        <p className="mt-3 text-sm text-slate">Loading applications...</p>
-      </section>
-    );
+    return <TableSkeleton rows={8} columns={6} label="Loading applications..." />;
   }
 
   return (
-    <div className="space-y-5">
-      <section className="rounded-xl border border-secondary/20 bg-white p-5 shadow-sm">
+    <div className="space-y-6">
+      <section className="space-y-4 border-b border-secondary/20 pb-5">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="font-syne text-xl font-semibold text-midnight">
@@ -151,11 +149,15 @@ export default function RecruiterApplicantsWorkspace({
               disabled={failedCount === 0 || retryingFailed}
             >
               {retryingFailed ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <ButtonLoader label="Retrying..." />
               ) : (
-                <RefreshCw className="h-4 w-4" />
+                <>
+                  <RefreshCw className="h-4 w-4" />
+                  {failedCount > 0
+                    ? `Retry ${failedCount} failed`
+                    : "Retry failed"}
+                </>
               )}
-              {failedCount > 0 ? `Retry ${failedCount} failed` : "Retry failed"}
             </button>
             {retryCount > 0 && (
               <span className="text-xs text-slate">
@@ -170,97 +172,95 @@ export default function RecruiterApplicantsWorkspace({
           </div>
         </div>
 
-        <div className="mt-4 grid grid-cols-3 gap-2 sm:gap-3">
-          <div className="rounded-lg border border-success/20 bg-success/5 p-2 sm:p-3">
-            <p className="text-xs text-slate">
-              Completed
-            </p>
-            <p className="mt-1 text-xl font-bold sm:mt-2 sm:text-2xl text-green-800">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+          <div className="flex items-baseline gap-2">
+            <span className="text-xs text-slate">Completed</span>
+            <span className="text-xl font-bold text-green-800 tabular-nums">
               {completedCount}
-            </p>
+            </span>
           </div>
-          <div className="rounded-lg border border-warning/20 bg-warning/5 p-2 sm:p-3">
-            <p className="text-xs text-slate">
-              Processing
-            </p>
-            <p className="mt-1 text-xl font-bold sm:mt-2 sm:text-2xl text-amber-800">
+          <span className="hidden h-8 w-px bg-secondary/20 sm:block" />
+          <div className="flex items-baseline gap-2">
+            <span className="text-xs text-slate">Processing</span>
+            <span className="text-xl font-bold text-amber-800 tabular-nums">
               {processingCount}
-            </p>
+            </span>
           </div>
-          <div className="rounded-lg border border-danger/20 bg-danger/5 p-2 sm:p-3">
-            <p className="text-xs text-slate">Failed</p>
-            <p className="mt-1 text-xl font-bold sm:mt-2 sm:text-2xl text-red-700">{failedCount}</p>
+          <span className="hidden h-8 w-px bg-secondary/20 sm:block" />
+          <div className="flex items-baseline gap-2">
+            <span className="text-xs text-slate">Failed</span>
+            <span className="text-xl font-bold text-red-700 tabular-nums">
+              {failedCount}
+            </span>
           </div>
         </div>
 
-        <div className="mt-3 text-sm text-slate">
+        <div className="text-sm text-slate">
           <span className="font-medium text-midnight">Current task:</span>{" "}
           {currentTaskLabel}
         </div>
       </section>
 
-      <section className="rounded-xl border border-secondary/20 bg-white p-4 shadow-sm">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="relative flex-1 lg:max-w-md">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate" />
-            <input
-              type="search"
-              aria-label="Search applicants by name or email"
-              value={search}
-              onChange={(event) => onSearchChange(event.target.value)}
-              placeholder="Search candidate name or email..."
-              className="h-10 w-full rounded-lg border border-secondary/30 bg-white pl-10 pr-3 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
-            />
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <select
-              aria-label="Filter by status"
-              value={activeStatus}
-              onChange={(event) =>
-                onStatusChange(event.target.value as StatusFilter)
-              }
-              className="h-10 rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
-            >
-              <option value="All">Status: All</option>
-              <option value="APPLIED">Applied</option>
-              <option value="SHORTLISTED">Shortlisted</option>
-              <option value="INTERVIEW">Interview</option>
-              <option value="OFFER">Offer</option>
-              <option value="HIRED">Hired</option>
-              <option value="REJECTED">Rejected</option>
-              <option value="WITHDRAWN">Withdrawn</option>
-            </select>
-
-            <select
-              aria-label="Sort by"
-              value={sortBy}
-              onChange={(event) =>
-                onSortByChange(event.target.value as TableSortKey)
-              }
-              className="h-10 rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
-            >
-              <option value="rankPosition">Sort: Rank</option>
-              <option value="matchScore">Sort: Match Score</option>
-              <option value="appliedAt">Sort: Applied</option>
-            </select>
-
-            <button
-              type="button"
-              onClick={() =>
-                onSortOrderChange(sortOrder === "asc" ? "desc" : "asc")
-              }
-              className="inline-flex h-10 items-center justify-center rounded-lg border border-secondary/30 bg-white px-3 text-sm font-medium text-midnight transition hover:border-primary/40 hover:bg-surface"
-              aria-label={`Sort order: ${sortOrder === "asc" ? "ascending" : "descending"}. Switch order`}
-            >
-              {sortOrder === "asc" ? "Asc" : "Desc"}
-            </button>
-          </div>
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="relative flex-1 lg:max-w-md">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate" />
+          <input
+            type="search"
+            aria-label="Search applicants by name or email"
+            value={search}
+            onChange={(event) => onSearchChange(event.target.value)}
+            placeholder="Search candidate name or email..."
+            className="h-10 w-full rounded-lg border border-secondary/30 bg-white pl-10 pr-3 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
+          />
         </div>
-      </section>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <select
+            aria-label="Filter by status"
+            value={activeStatus}
+            onChange={(event) =>
+              onStatusChange(event.target.value as StatusFilter)
+            }
+            className="h-10 rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
+          >
+            <option value="All">Status: All</option>
+            <option value="APPLIED">Applied</option>
+            <option value="SHORTLISTED">Shortlisted</option>
+            <option value="INTERVIEW">Interview</option>
+            <option value="OFFER">Offer</option>
+            <option value="HIRED">Hired</option>
+            <option value="REJECTED">Rejected</option>
+            <option value="WITHDRAWN">Withdrawn</option>
+          </select>
+
+          <select
+            aria-label="Sort by"
+            value={sortBy}
+            onChange={(event) =>
+              onSortByChange(event.target.value as TableSortKey)
+            }
+            className="h-10 rounded-lg border border-secondary/30 bg-white px-3 text-sm text-midnight outline-none transition hover:border-primary/40 focus:border-primary focus:ring-2 focus:ring-primary/20"
+          >
+            <option value="rankPosition">Sort: Rank</option>
+            <option value="matchScore">Sort: Match Score</option>
+            <option value="appliedAt">Sort: Applied</option>
+          </select>
+
+          <button
+            type="button"
+            onClick={() =>
+              onSortOrderChange(sortOrder === "asc" ? "desc" : "asc")
+            }
+            className="inline-flex h-10 items-center justify-center rounded-lg border border-secondary/30 bg-white px-3 text-sm font-medium text-midnight transition hover:border-primary/40 hover:bg-surface"
+            aria-label={`Sort order: ${sortOrder === "asc" ? "ascending" : "descending"}. Switch order`}
+          >
+            {sortOrder === "asc" ? "Asc" : "Desc"}
+          </button>
+        </div>
+      </div>
 
       <div>
-        <div className="px-1 pb-3">
+        <div className="pb-3">
           <h2 className="font-syne text-xl font-semibold text-midnight">
             Applications
           </h2>
@@ -288,25 +288,30 @@ export default function RecruiterApplicantsWorkspace({
               className="inline-flex items-center gap-2 rounded-lg border border-danger/30 bg-white px-3 py-2 text-sm font-medium text-red-700 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {loadingApplications ? (
-                <Loader2 className="h-4 w-4 animate-spin" />
+                <ButtonLoader label="Retrying..." />
               ) : (
-                <RefreshCw className="h-4 w-4" />
+                <>
+                  <RefreshCw className="h-4 w-4" />
+                  Try again
+                </>
               )}
-              Try again
             </button>
           </section>
         ) : (
-        <ApplicantTable
-          applications={applications}
-          total={applicationsMeta.total}
-          totalPages={applicationsMeta.totalPages}
-          pageSize={applicationsMeta.limit}
-          page={page}
-          onPageChange={onPageChange}
-          sortKey={sortBy}
-          sortDirection={sortOrder}
-          onSortChange={onSortByChange}
-        />
+          <LoadingOverlay loading={loadingApplications} label="Updating applicants...">
+            <ApplicantTable
+              applications={applications}
+              total={applicationsMeta.total}
+              totalPages={applicationsMeta.totalPages}
+              pageSize={applicationsMeta.limit}
+              page={page}
+              onPageChange={onPageChange}
+              sortKey={sortBy}
+              sortDirection={sortOrder}
+              onSortChange={onSortByChange}
+              loading={loadingApplications}
+            />
+          </LoadingOverlay>
         )}
       </div>
     </div>

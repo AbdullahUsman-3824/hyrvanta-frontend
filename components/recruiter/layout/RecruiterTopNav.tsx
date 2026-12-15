@@ -8,6 +8,7 @@ import {
   Menu,
   Bell,
   ChevronDown,
+  ChevronRight,
   Building2,
   Settings,
   LogOut,
@@ -17,31 +18,49 @@ import {
 import { authRepository } from "@/repositories/auth.repository";
 import { useAppSelector } from "@/store/hooks";
 import { useGetCompaniesQuery } from "@/store/api/companyApi";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 interface RecruiterTopNavProps {
   onMenuClick: () => void;
 }
 
-const pageTitles: Record<string, string> = {
-  "/recruiter/dashboard": "Dashboard",
-  "/recruiter/jobs/post": "Post a Job",
+const sectionLabels: Record<string, string> = {
   "/recruiter/jobs": "My Job Posts",
+  "/recruiter/jobs/post": "Post a Job",
   "/recruiter/applicants": "Applicants",
+  "/recruiter/applicants/bulk-upload": "Bulk Upload",
   "/recruiter/shortlisted": "Shortlisted",
   "/recruiter/interviews": "Interviews",
+  "/recruiter/interviews/invites": "Send Invites",
+  "/recruiter/interviews/schedule": "Schedule Interviews",
+  "/recruiter/hired": "Hired Candidates",
   "/recruiter/profile": "Company Profile",
+  "/recruiter/profile/edit": "Edit Company Profile",
   "/recruiter/settings": "Settings",
 };
 
+function getSectionLabel(pathname: string): string {
+  if (sectionLabels[pathname]) return sectionLabels[pathname];
+  if (pathname.startsWith("/recruiter/jobs/")) {
+    return pathname.endsWith("/edit")
+      ? "Edit Job"
+      : pathname.endsWith("/ranking")
+        ? "Job Ranking"
+        : "Job Details";
+  }
+  if (pathname.startsWith("/recruiter/applicants/")) return "Application Details";
+  if (pathname.endsWith("/report")) return "Interview Report";
+  return "Recruiter Portal";
+}
+
 export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
-  const pathname = usePathname();
   const router = useRouter();
+  const pathname = usePathname();
+  const isDashboard = pathname === "/recruiter/dashboard" || pathname === "/recruiter";
   const { user: accountUser } = useAppSelector((state) => state.auth);
   const [showProfileDropdown, setShowProfileDropdown] = useState(false);
   const [showNotifications, setShowNotifications] = useState(false);
   const [logoErrorSrc, setLogoErrorSrc] = useState<string | null>(null);
-
-  const pageTitle = pageTitles[pathname] ?? "Recruiter Portal";
 
   // Close either menu with Escape, matching the click-outside backdrop.
   useEffect(() => {
@@ -56,7 +75,7 @@ export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [showNotifications, showProfileDropdown]);
 
-  const { data: companies } = useGetCompaniesQuery();
+  const { data: companies, isLoading: companiesLoading } = useGetCompaniesQuery();
   const company = companies?.[0] ?? null;
 
   const accountName = useMemo(() => {
@@ -87,9 +106,27 @@ export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
           >
             <Menu className="w-5 h-5 text-gray-700" />
           </button>
-          <h2 className="font-syne text-lg font-semibold text-midnight">
-            {pageTitle}
-          </h2>
+          {isDashboard ? (
+            <h2 className="font-syne text-lg font-semibold text-midnight">
+              Dashboard
+            </h2>
+          ) : (
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-1.5 text-sm"
+            >
+              <Link
+                href="/recruiter/dashboard"
+                className="text-slate/70 transition-colors hover:text-midnight"
+              >
+                Recruiter
+              </Link>
+              <ChevronRight className="h-3.5 w-3.5 text-slate/40" />
+              <span className="font-medium text-midnight/80">
+                {getSectionLabel(pathname)}
+              </span>
+            </nav>
+          )}
         </div>
 
         {/* Right */}
@@ -141,7 +178,9 @@ export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
             >
               {/* Avatar: company logo or user fallback */}
               <div className="w-8 h-8 rounded-full overflow-hidden shrink-0">
-                {showLogo ? (
+                {companiesLoading ? (
+                  <Skeleton className="h-full w-full rounded-full" />
+                ) : showLogo ? (
                   <Image
                     src={logoSrc!}
                     alt={company!.name}
@@ -164,7 +203,12 @@ export default function RecruiterTopNav({ onMenuClick }: RecruiterTopNavProps) {
 
               {/* Name area */}
               <div className="hidden md:flex flex-col items-start leading-tight">
-                {company ? (
+                {companiesLoading ? (
+                  <div className="space-y-1.5">
+                    <Skeleton className="h-3.5 w-24" />
+                    <Skeleton className="h-2.5 w-16" />
+                  </div>
+                ) : company ? (
                   <>
                     <span className="text-sm font-semibold text-midnight">
                       {company.name}

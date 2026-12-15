@@ -2,7 +2,8 @@
 
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
-import { Lock, Loader2, Mail } from "lucide-react";
+import { Lock, Mail } from "lucide-react";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 
 interface PINStepProps {
   pin: string;
@@ -107,10 +108,7 @@ export function PINStep({
           className="mt-5 w-full h-11 bg-primary rounded-xl text-white font-semibold hover:bg-primary/90 transition disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
         >
           {isSendingCode ? (
-            <>
-              <Loader2 className="w-4 h-4 animate-spin" />
-              Sending...
-            </>
+            <ButtonLoader label="Sending..." />
           ) : (
             "Send Code"
           )}
@@ -170,9 +168,13 @@ export function PINStep({
         type="button"
         onClick={onVerify}
         disabled={pin.length < LENGTH || isVerifying}
-        className="mt-5 w-full h-11 bg-primary rounded-xl text-white font-semibold hover:bg-primary/90 transition disabled:opacity-50 disabled:cursor-not-allowed"
+        className="mt-5 w-full h-11 bg-primary rounded-xl text-white font-semibold hover:bg-primary/90 transition disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
       >
-        {isVerifying ? "Verifying..." : "Verify Code"}
+        {isVerifying ? (
+          <ButtonLoader label="Verifying..." />
+        ) : (
+          "Verify Code"
+        )}
       </button>
 
       <div className="mt-3 text-center">
@@ -185,9 +187,13 @@ export function PINStep({
             type="button"
             onClick={onSendCode}
             disabled={isSendingCode}
-            className="text-cyan text-xs hover:text-cyan/80 disabled:opacity-50"
+            className="text-cyan text-xs hover:text-cyan/80 disabled:opacity-50 inline-flex items-center gap-1.5"
           >
-            Resend code
+            {isSendingCode ? (
+              <ButtonLoader label="Sending..." />
+            ) : (
+              "Resend code"
+            )}
           </button>
         )}
       </div>

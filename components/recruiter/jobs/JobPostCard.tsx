@@ -28,7 +28,7 @@ export default function JobPostCard({ job }: JobPostCardProps) {
   const status = formatJobStatus(job.status);
 
   return (
-    <article className="rounded-2xl border border-slate/20 bg-white p-5 shadow-sm">
+    <article className="rounded-xl border border-slate/10 bg-white p-5">
       <div className="flex items-start justify-between gap-4">
         <div>
           <h3 className="font-syne text-lg font-semibold text-midnight">

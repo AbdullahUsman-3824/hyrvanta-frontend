@@ -5,10 +5,11 @@ import { motion } from "framer-motion";
 import {
   UploadCloud,
   CheckCircle2,
-  Loader2,
   FileText,
   Shield,
 } from "lucide-react";
+import { Spinner } from "@/components/ui/Spinner";
+import { ProgressBar } from "@/components/ui/ProgressBar";
 
 interface FileMeta {
   name: string;
@@ -53,7 +54,7 @@ export default function UploadZone({
     setIsDragging(false);
 
     const file = event.dataTransfer.files?.[0];
-    if (file) {
+    if (file && !isUploading) {
       onFileDrop(file);
     }
   };
@@ -72,7 +73,7 @@ export default function UploadZone({
         </div>
         {isUploading && (
           <span className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-primary">
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <Spinner size="sm" decorative />
             Uploading...
           </span>
         )}
@@ -89,7 +90,7 @@ export default function UploadZone({
   return (
     <div className="space-y-4">
       {hasResume && currentResume && (
-        <div className="rounded-2xl border border-slate/15 bg-white p-4 text-sm text-slate">
+        <div className="border-b border-slate/10 pb-4 text-sm text-slate">
           <div className="flex items-start gap-3">
             <FileText className="mt-0.5 h-5 w-5 text-primary" />
             <div>
@@ -108,7 +109,9 @@ export default function UploadZone({
 
       <motion.div
         className={zoneClasses}
-        onClick={onBrowseClick}
+        onClick={() => {
+          if (!isUploading) onBrowseClick();
+        }}
         onDragOver={handleDragOver}
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
@@ -150,25 +153,18 @@ export default function UploadZone({
 
           {isUploading && (
             <div className="mt-6 w-full max-w-lg">
-              <div className="flex items-center justify-between text-xs text-slate">
-                <span className="font-semibold text-primary">Uploading...</span>
-                <span className="text-midnight font-medium">
-                  {uploadProgress}%
-                </span>
-              </div>
-              <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate/10">
-                <motion.div
-                  className="h-full rounded-full bg-primary"
-                  animate={{ width: `${uploadProgress}%` }}
-                  transition={{ ease: "easeOut", duration: 0.3 }}
-                />
-              </div>
+              <ProgressBar
+                value={uploadProgress}
+                label="Uploading..."
+                showValue
+                barClassName="bg-primary"
+              />
             </div>
           )}
 
           {isAnalyzing && (
             <div className="mt-6 flex items-center gap-2 rounded-full bg-cyan/10 px-4 py-2 text-sm font-medium text-cyan">
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Spinner size="sm" decorative />
               Analyzing resume with AI...
             </div>
           )}

@@ -4,6 +4,7 @@ import { useCallback, useId, useMemo, useState } from "react";
 import { useAppSelector } from "@/store/hooks";
 import { userService } from "@/services/user.service";
 import Toast from "@/components/ui/Toast";
+import ButtonLoader from "@/components/ui/ButtonLoader";
 
 type ToastState = {
   message: string;
@@ -45,6 +46,7 @@ export default function SecurityTab() {
   }, [passwords.next]);
 
   const handleChangePassword = async () => {
+    if (saving) return;
     setError(null);
     if (passwords.next.length < 8) {
       setError("The new password must be at least 8 characters.");
@@ -90,7 +92,7 @@ export default function SecurityTab() {
       )}
 
       <form
-        className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5"
+        className="pb-2"
         onSubmit={(event) => {
           event.preventDefault();
           void handleChangePassword();
@@ -150,9 +152,10 @@ export default function SecurityTab() {
             disabled={
               saving || !passwords.current || !passwords.next || !passwords.confirm
             }
-            className="rounded-lg bg-primary px-6 py-2 text-sm font-semibold text-midnight transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+            aria-busy={saving}
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-2 text-sm font-semibold text-midnight transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {saving ? "Updating…" : "Update password"}
+            {saving ? <ButtonLoader label="Updating..." /> : "Update password"}
           </button>
         </div>
       </form>

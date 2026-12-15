@@ -12,9 +12,11 @@ import {
   RefreshCw,
 } from "lucide-react";
 import Toast from "@/components/ui/Toast";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
+import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
+import { TableSkeleton } from "@/components/ui/TableSkeleton";
 import {
   TableEmpty,
-  TableLoading,
   tableWrapperClass,
   tdClass,
   thClass,
@@ -202,14 +204,15 @@ export default function HiredCandidatesPage() {
   }, []);
 
   const handleJobChange = (value: string) => {
-    setIsLoading(true);
+    if (value === jobId) return;
+    setIsRefreshing(true);
     setJobId(value);
     setPage(1);
   };
 
   const goToPage = (next: number) => {
     if (next === page) return;
-    setIsLoading(true);
+    setIsRefreshing(true);
     setPage(next);
   };
 
@@ -273,24 +276,31 @@ export default function HiredCandidatesPage() {
             disabled={isRefreshing || isLoading}
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate/20 bg-white px-3.5 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            <RefreshCw
-              className={`h-4 w-4 ${isRefreshing ? "animate-spin" : ""}`}
-            />
-            Refresh
+            {isRefreshing ? (
+              <ButtonLoader label="Refreshing..." />
+            ) : (
+              <>
+                <RefreshCw className="h-4 w-4" />
+                Refresh
+              </>
+            )}
           </button>
         </div>
 
         {isLoading ? (
-          <TableLoading label="Loading hired candidates…" />
+          <TableSkeleton rows={6} columns={5} label="Loading hired candidates…" />
         ) : items.length === 0 ? (
-          <TableEmpty
-            label={
-              jobId
-                ? "No hired candidates for this job yet."
-                : "No candidates have been hired yet."
-            }
-          />
+          <LoadingOverlay loading={isRefreshing} label="Refreshing candidates...">
+            <TableEmpty
+              label={
+                jobId
+                  ? "No hired candidates for this job yet."
+                  : "No candidates have been hired yet."
+              }
+            />
+          </LoadingOverlay>
         ) : (
+          <LoadingOverlay loading={isRefreshing} label="Refreshing candidates...">
           <div className={tableWrapperClass}>
             <table className="w-full min-w-[820px] text-sm">
               <thead className="border-b border-slate/15 bg-slate-50">
@@ -368,7 +378,7 @@ export default function HiredCandidatesPage() {
                 <button
                   type="button"
                   onClick={() => goToPage(Math.max(1, page - 1))}
-                  disabled={currentPage <= 1}
+                  disabled={isRefreshing || currentPage <= 1}
                   aria-label="Previous page"
                   className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate/20 bg-white text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
                 >
@@ -380,7 +390,7 @@ export default function HiredCandidatesPage() {
                 <button
                   type="button"
                   onClick={() => goToPage(Math.min(totalPages, page + 1))}
-                  disabled={currentPage >= totalPages}
+                  disabled={isRefreshing || currentPage >= totalPages}
                   aria-label="Next page"
                   className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-slate/20 bg-white text-slate-600 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
                 >
@@ -389,6 +399,7 @@ export default function HiredCandidatesPage() {
               </div>
             </div>
           </div>
+          </LoadingOverlay>
         )}
       </div>
 

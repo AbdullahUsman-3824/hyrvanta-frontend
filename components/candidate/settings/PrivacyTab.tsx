@@ -27,7 +27,7 @@ export default function PrivacyTab() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5 space-y-4">
+      <section className="space-y-4 border-b border-slate/10 pb-6">
         <div>
           <p className="text-lg font-semibold text-midnight">
             Profile Visibility
@@ -69,7 +69,7 @@ export default function PrivacyTab() {
         </div>
       </section>
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5 space-y-5">
+      <section className="space-y-5">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-lg font-semibold text-midnight">

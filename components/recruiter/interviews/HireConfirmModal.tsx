@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Loader2, UserCheck, X } from "lucide-react";
+import { UserCheck, X } from "lucide-react";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 
 interface HireConfirmModalProps {
   candidateName: string;
@@ -46,7 +47,7 @@ export default function HireConfirmModal({
         role="dialog"
         aria-modal="true"
         aria-labelledby="hire-confirm-title"
-        className="w-full max-w-md rounded-xl bg-white p-5 shadow-2xl"
+        className="w-full max-w-md rounded-xl border border-slate/10 bg-white p-5 shadow-xl"
         onClick={(event) => event.stopPropagation()}
       >
         <div className="mb-4 flex items-center justify-between">
@@ -114,8 +115,11 @@ export default function HireConfirmModal({
             disabled={isSubmitting}
             className="inline-flex h-10 items-center gap-2 rounded-lg bg-[#0F8F5F] px-4 text-sm font-semibold text-white hover:bg-[#0B7A50] disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
-            Confirm Hire
+            {isSubmitting ? (
+              <ButtonLoader label="Hiring..." />
+            ) : (
+              "Confirm Hire"
+            )}
           </button>
         </div>
       </div>

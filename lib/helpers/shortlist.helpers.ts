@@ -4,7 +4,6 @@ import type {
   ShortlistedCandidateApi,
   RejectedCandidateApi,
   ShortlistStats,
-  SortOption,
   CandidateSource,
   ShortlistStatsApi,
   ShortlistJobInfo,
@@ -112,113 +111,6 @@ export function statsApiToStats(stats: ShortlistStatsApi): ShortlistStats {
 }
 
 /**
- * Stats used as a fallback when the endpoint payload is unavailable.
- */
-export function calculateStats(
-  shortlisted: ShortlistedCandidate[],
-  rejected: RejectedCandidate[],
-): ShortlistStats {
-  return {
-    totalShortlisted: shortlisted.length,
-    aiSelected: shortlisted.filter((c) => c.source === "ai_shortlisted").length,
-    manuallyAdded: shortlisted.filter(
-      (c) => c.source === "manually_shortlisted",
-    ).length,
-    totalRejected: rejected.length,
-    isFinalized: false,
-    finalizedAt: null,
-  };
-}
-
-/**
- * Sort shortlisted candidates by given option (client-side fallback).
- */
-export function sortShortlisted(
-  candidates: ShortlistedCandidate[],
-  sortBy: SortOption,
-): ShortlistedCandidate[] {
-  return [...candidates].sort((a, b) => {
-    switch (sortBy) {
-      case "match_score":
-        return b.matchScore - a.matchScore;
-      case "name":
-        return a.name.localeCompare(b.name);
-      case "source":
-        return a.source.localeCompare(b.source);
-      default:
-        return 0;
-    }
-  });
-}
-
-/**
- * Get top N rejected candidates by match score (client-side fallback).
- */
-export function getTopNRejected(
-  rejected: RejectedCandidate[],
-  n: number,
-): RejectedCandidate[] {
-  return [...rejected].sort((a, b) => b.matchScore - a.matchScore).slice(0, n);
-}
-
-/**
- * Pick a sensible default sort order per sort key.
- */
-export function defaultOrderForSort(sortBy: SortOption): "asc" | "desc" {
-  switch (sortBy) {
-    case "match_score":
-      return "desc";
-    case "name":
-      return "asc";
-    case "source":
-      return "asc";
-    default:
-      return "asc";
-  }
-}
-
-/**
- * Convert rejected candidate to shortlisted (client-side optimistic helper).
- */
-export function toShortlisted(
-  candidate: RejectedCandidate,
-): ShortlistedCandidate {
-  return {
-    id: candidate.id,
-    candidateId: candidate.candidateId,
-    name: candidate.name,
-    role: candidate.role,
-    avatarColor: candidate.avatarColor,
-    avatarUrl: candidate.avatarUrl,
-    matchScore: candidate.matchScore,
-    skills: candidate.skills,
-    experience: candidate.experience,
-    source: "manually_shortlisted" as CandidateSource,
-    shortlistedAt: new Date().toISOString(),
-    overriddenAt: null,
-  };
-}
-
-/**
- * Convert shortlisted candidate back to the pool (client-side optimistic helper).
- */
-export function toRejected(candidate: ShortlistedCandidate): RejectedCandidate {
-  return {
-    id: candidate.id,
-    candidateId: candidate.candidateId,
-    name: candidate.name,
-    role: candidate.role,
-    avatarColor: candidate.avatarColor,
-    avatarUrl: candidate.avatarUrl,
-    matchScore: candidate.matchScore,
-    skills: candidate.skills,
-    experience: candidate.experience,
-    rejectedSource: "not_shortlisted",
-    rejectedAt: new Date().toISOString(),
-  };
-}
-
-/**
  * Get match score badge color classes based on score value
  */
 export function getScoreBadgeClasses(score: number): string {
@@ -282,21 +174,4 @@ export function getCandidateName(
 ): string {
   if (!id) return "";
   return shortlisted.find((c) => c.id === id)?.name ?? "";
-}
-
-/**
- * Filter rejected candidates by search query (client-side fallback)
- */
-export function filterRejected(
-  rejected: RejectedCandidate[],
-  query: string,
-): RejectedCandidate[] {
-  if (!query.trim()) return rejected;
-  const q = query.toLowerCase();
-  return rejected.filter(
-    (c) =>
-      c.name.toLowerCase().includes(q) ||
-      c.role.toLowerCase().includes(q) ||
-      c.skills.some((s) => s.toLowerCase().includes(q)),
-  );
 }

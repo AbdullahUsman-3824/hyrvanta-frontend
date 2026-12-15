@@ -32,7 +32,7 @@ export default function ImprovementHistory({
     .join(" ");
 
   return (
-    <section className="rounded-3xl border border-slate/15 bg-white p-6 shadow-sm">
+    <section className="rounded-xl border border-slate/10 bg-white p-6">
       <button
         type="button"
         onClick={() => setIsOpen((previous) => !previous)}

@@ -7,6 +7,8 @@ import RecruiterApplicantsWorkspace, {
   type StatusFilter,
   type TableSortKey,
 } from "@/components/recruiter/applicants/RecruiterApplicantsWorkspace";
+import { TableSkeleton } from "@/components/ui/TableSkeleton";
+import { RefreshCw } from "lucide-react";
 import {
   getApplicationsForJob,
   getJobSummary,
@@ -113,7 +115,7 @@ export default function RecruiterApplicantsPage() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [reloadKey]);
 
   // Clear the previous job's data as soon as no job is selected.
   const [shownJobId, setShownJobId] = useState(selectedJobId);
@@ -330,10 +332,16 @@ export default function RecruiterApplicantsPage() {
   if (loadingTitles && jobTitles.length === 0) {
     return (
       <div className="min-h-screen bg-surface p-6">
-        <div className="mx-auto max-w-7xl">
-          <div className="rounded-xl border border-slate/20 bg-white p-12 text-center text-sm text-slate shadow-sm">
-            Loading job titles...
-          </div>
+        <div className="mx-auto max-w-7xl space-y-5">
+          <header>
+            <h1 className="font-syne text-2xl font-bold text-midnight">
+              Applicants
+            </h1>
+            <p className="mt-1 text-sm text-slate">
+              Pick a job to see its applicants
+            </p>
+          </header>
+          <TableSkeleton rows={8} columns={6} label="Loading applicants..." />
         </div>
       </div>
     );
@@ -343,11 +351,24 @@ export default function RecruiterApplicantsPage() {
     return (
       <div className="min-h-screen bg-surface p-6">
         <div className="mx-auto max-w-7xl">
-          <div className="rounded-xl border border-danger/20 bg-danger/10 p-6">
-            <h2 className="font-semibold text-red-700">
-              Error loading job titles
-            </h2>
-            <p className="mt-1 text-sm text-danger/80">{titlesError}</p>
+          <div
+            role="alert"
+            className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/20 bg-danger/10 p-6"
+          >
+            <div>
+              <h2 className="font-semibold text-red-700">
+                Error loading job titles
+              </h2>
+              <p className="mt-1 text-sm text-danger/80">{titlesError}</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setReloadKey((key) => key + 1)}
+              className="inline-flex items-center gap-2 rounded-lg border border-danger/30 bg-white px-3 py-2 text-sm font-medium text-red-700"
+            >
+              <RefreshCw className="h-4 w-4" />
+              Try again
+            </button>
           </div>
         </div>
       </div>

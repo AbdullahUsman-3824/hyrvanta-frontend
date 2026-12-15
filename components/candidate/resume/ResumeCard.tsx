@@ -35,7 +35,7 @@ export default function ResumeCard({
   onDelete,
 }: ResumeCardProps) {
   return (
-    <div className="rounded-3xl border border-slate/15 bg-white shadow-sm">
+    <div className="rounded-xl border border-slate/10 bg-white">
       <div className="flex flex-col gap-6 p-6 lg:flex-row lg:items-center">
         <div className="flex items-center gap-4">
           <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-danger/10">
@@ -113,7 +113,7 @@ export default function ResumeCard({
             </Link>
           </div>
 
-          <div className="rounded-2xl border border-slate/15 bg-surface p-4">
+          <div className="rounded-xl bg-surface p-4">
             <p className="text-sm font-semibold text-midnight">
               AI highlights
             </p>

@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Plus, Building2, Mail } from "lucide-react";
 import { useRouter } from "next/navigation";
 import type { Company } from "@/types/company.types";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 export default function AboutSection({
   isLoading,
@@ -16,7 +17,24 @@ export default function AboutSection({
 
   if (isLoading) {
     return (
-      <div className="h-48 rounded-xl bg-white border border-gray-200 motion-safe:animate-pulse"></div>
+      <div
+        role="status"
+        aria-busy="true"
+        aria-live="polite"
+        className="space-y-4 rounded-xl border border-slate/10 bg-white p-6"
+      >
+        <span className="sr-only">Loading company details...</span>
+        <div aria-hidden="true" className="space-y-4">
+          <Skeleton className="h-5 w-44" />
+          <Skeleton className="h-3 w-full" />
+          <Skeleton className="h-3 w-11/12" />
+          <Skeleton className="h-3 w-3/4" />
+          <div className="grid grid-cols-1 gap-4 border-t border-slate/10 pt-4 sm:grid-cols-2">
+            <Skeleton className="h-10 w-full" />
+            <Skeleton className="h-10 w-full" />
+          </div>
+        </div>
+      </div>
     );
   }
   const getCompanyType = (type?: string) =>

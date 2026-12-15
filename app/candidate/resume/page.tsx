@@ -189,6 +189,7 @@ export default function ResumePage() {
   };
 
   const handleFileSelection = (file: File) => {
+    if (isUploading) return;
     if (file.size > MAX_FILE_SIZE) {
       triggerToast("File exceeds 5MB limit. Please upload a smaller file.", "error");
       return;
@@ -266,6 +267,7 @@ export default function ResumePage() {
   };
 
   const openFileDialog = () => {
+    if (isUploading) return;
     fileInputRef.current?.click();
   };
 
@@ -349,7 +351,7 @@ export default function ResumePage() {
 
   return (
     <div className="space-y-8">
-      <div className="flex flex-wrap items-center justify-between gap-6 rounded-3xl border border-slate/15 bg-white px-6 py-6">
+      <div className="flex flex-wrap items-center justify-between gap-6 border-b border-slate/10 pb-6">
         <div>
           <p className="font-display text-3xl text-midnight">My Resume</p>
           <p className="mt-1 text-slate">
@@ -365,7 +367,7 @@ export default function ResumePage() {
         </Link>
       </div>
 
-      <section className="rounded-3xl border border-slate/15 bg-white p-6">
+      <section>
         <UploadZone
           hasResume={Boolean(currentResume)}
           currentResume={uploadZoneCurrentMeta}

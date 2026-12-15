@@ -9,10 +9,10 @@ import {
   // Phone,
   Lock,
   ShieldCheck,
-  Loader2,
   CheckCircle2,
 } from "lucide-react";
 import Link from "next/link";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 import PhoneInput, {
   COUNTRIES,
   DEFAULT_COUNTRY_ISO,
@@ -406,10 +406,7 @@ export default function SignupForm() {
             flex items-center justify-center space-x-2"
         >
           {isLoading ? (
-            <>
-              <Loader2 className="w-5 h-5 animate-spin" />
-              <span>Creating account...</span>
-            </>
+            <ButtonLoader label="Creating account..." size="sm" />
           ) : (
             <span>Create Account</span>
           )}

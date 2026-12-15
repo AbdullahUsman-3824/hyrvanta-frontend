@@ -1,6 +1,7 @@
 'use client'
 
-import { CheckCircle, Loader2 } from 'lucide-react'
+import { CheckCircle } from 'lucide-react'
+import { ButtonLoader } from '@/components/ui/ButtonLoader'
 
 interface ReadyStepProps {
   isResume?: boolean
@@ -55,10 +56,10 @@ export function ReadyStep({
         className="mt-6 w-full h-14 rounded-xl font-display font-bold text-white text-base bg-success shadow-[0_0_20px_rgba(22,163,74,0.4)] hover:shadow-[0_0_28px_rgba(22,163,74,0.6)] transition-all disabled:opacity-60 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
       >
         {isStarting ? (
-          <>
-            <Loader2 className="w-5 h-5 animate-spin" />
-            Starting...
-          </>
+          <ButtonLoader
+            label={isResume ? 'Resuming...' : 'Starting...'}
+            size="md"
+          />
         ) : isResume ? (
           '⚡ Resume Interview'
         ) : (

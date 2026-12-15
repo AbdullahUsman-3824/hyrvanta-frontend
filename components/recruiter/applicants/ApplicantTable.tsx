@@ -33,6 +33,7 @@ interface ApplicantTableProps {
   sortKey: ApplicationListSortBy;
   sortDirection: ApplicationListSortOrder;
   onSortChange: (key: ApplicationListSortBy) => void;
+  loading?: boolean;
 }
 
 function sortIcon(active: boolean, direction: ApplicationListSortOrder) {
@@ -62,6 +63,7 @@ export default function ApplicantTable({
   sortKey,
   sortDirection,
   onSortChange,
+  loading = false,
 }: ApplicantTableProps) {
   const currentPage = Math.min(page, totalPages);
   const start = total === 0 ? 0 : (currentPage - 1) * pageSize;
@@ -71,7 +73,7 @@ export default function ApplicantTable({
     total === 0 ? 0 : Math.min(start + applications.length, total);
 
   return (
-    <section className="overflow-hidden rounded-xl border border-secondary/20 bg-white shadow-sm">
+    <section className="overflow-hidden rounded-lg border border-slate/10 bg-white">
       <div className="max-h-140 overflow-auto">
         <table className="min-w-full text-sm">
           <thead className="sticky top-0 z-10 bg-white border-b border-secondary/20">
@@ -216,7 +218,7 @@ export default function ApplicantTable({
           <div className="flex items-center gap-2 order-1 sm:order-2">
             <button
               type="button"
-              disabled={currentPage <= 1}
+              disabled={loading || currentPage <= 1}
               onClick={() => onPageChange(currentPage - 1)}
               className="inline-flex items-center gap-1 rounded-lg border border-secondary/30 px-3 py-1.5 text-midnight transition hover:bg-surface hover:border-primary/40 disabled:cursor-not-allowed disabled:opacity-40 text-sm"
             >
@@ -242,6 +244,7 @@ export default function ApplicantTable({
                   <button
                     key={pageNumber}
                     type="button"
+                    disabled={loading}
                     onClick={() => onPageChange(pageNumber)}
                     aria-label={`Page ${pageNumber}`}
                     aria-current={pageNumber === currentPage ? "page" : undefined}
@@ -254,7 +257,7 @@ export default function ApplicantTable({
             </div>
             <button
               type="button"
-              disabled={currentPage >= totalPages}
+              disabled={loading || currentPage >= totalPages}
               onClick={() => onPageChange(currentPage + 1)}
               className="inline-flex items-center gap-1 rounded-lg border border-secondary/30 px-3 py-1.5 text-midnight transition hover:bg-surface hover:border-primary/40 disabled:cursor-not-allowed disabled:opacity-40 text-sm"
             >

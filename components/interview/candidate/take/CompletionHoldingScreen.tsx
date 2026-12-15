@@ -1,6 +1,6 @@
 "use client";
 
-import { LoaderCircle } from "lucide-react";
+import { Spinner } from "@/components/ui/Spinner";
 
 interface CompletionHoldingScreenProps {
   /** true once every answer (incl. the last) is saved and the interview is completed */
@@ -39,7 +39,12 @@ export default function CompletionHoldingScreen({
 
         {!isReady && !hasFailed && (
           <p className="mt-4 inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] text-slate-300">
-            <LoaderCircle className="h-3.5 w-3.5 animate-spin text-cyan-300" />
+            <Spinner
+              size="sm"
+              decorative
+              label="Saving your answers"
+              className="text-cyan-300"
+            />
             Saving your answers…
           </p>
         )}

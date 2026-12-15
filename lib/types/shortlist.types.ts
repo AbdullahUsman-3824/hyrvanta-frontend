@@ -248,11 +248,6 @@ export interface FinalizeBarProps {
   onScheduleInterviews?: () => void;
 }
 
-export interface SummaryBannerProps {
-  stats: ShortlistStats;
-  isFinalized: boolean;
-}
-
 export interface BulkSelectorProps {
   topNValue: number;
   selectedCount: number;
@@ -260,12 +255,4 @@ export interface BulkSelectorProps {
   onApplyTopN: () => void;
   onBulkShortlist: () => void;
   onClearSelection: () => void;
-}
-
-export interface JobContextBarProps {
-  job: JobContext;
-  stats: ShortlistStats;
-  rejectedCount: number;
-  showRejectedPanel: boolean;
-  onViewRejected: () => void;
 }

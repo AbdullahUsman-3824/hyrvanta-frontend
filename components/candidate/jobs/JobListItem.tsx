@@ -39,7 +39,7 @@ export default function JobListItem({
 
   return (
     <motion.div
-      className="group flex items-center gap-4 rounded-xl border border-slate/15 bg-white p-4 transition-all hover:border-primary hover:shadow-md"
+      className="group flex items-center gap-4 rounded-xl border border-slate/10 bg-white p-4 transition-all hover:border-primary hover:shadow-md"
       initial={{ opacity: 0, x: -20 }}
       animate={{ opacity: 1, x: 0 }}
       whileHover={{ x: 4 }}

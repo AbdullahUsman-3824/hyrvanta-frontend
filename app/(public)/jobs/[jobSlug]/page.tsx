@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import JobApplyHeader from "@/components/public/jobs/apply/JobApplyHeader";
 import JobOverviewSection from "@/components/public/jobs/apply/JobOverviewSection";
+import { ProfileSkeleton } from "@/components/ui/ProfileSkeleton";
 import { getPublicJobBySlug } from "@/repositories/job.repository";
 import { type PublicJob } from "@/types/job.types";
 import {
@@ -38,6 +39,8 @@ export default function JobDetailPage() {
   const [job, setJob] = useState<PublicJob | null>(null);
   const [jobData, setJobData] = useState<JobDetailData | null>(null);
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [reloadKey, setReloadKey] = useState(0);
 
   const hasJobSlug = Boolean(jobSlug);
 
@@ -46,6 +49,8 @@ export default function JobDetailPage() {
     let isMounted = true;
 
     const loadJob = async () => {
+      setLoading(true);
+      setError("");
       try {
         const fetched = (await getPublicJobBySlug(jobSlug)) as unknown as PublicJob;
         if (!isMounted) return;
@@ -60,12 +65,14 @@ export default function JobDetailPage() {
       } catch (err: unknown) {
         if (!isMounted) return;
         setError(err instanceof Error ? err.message : "Failed to load job.");
+      } finally {
+        if (isMounted) setLoading(false);
       }
     };
 
     void loadJob();
     return () => { isMounted = false; };
-  }, [jobSlug]);
+  }, [jobSlug, reloadKey]);
 
   if (!hasJobSlug) {
     return (
@@ -80,19 +87,24 @@ export default function JobDetailPage() {
   if (error) {
     return (
       <div className="px-4 py-10">
-        <div className="rounded-[14px] border border-[#E8ECF4] bg-white p-7 text-center shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
-          {error}
+        <div className="mx-auto max-w-6xl rounded-[14px] border border-[#E8ECF4] bg-white p-7 text-center shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
+          <p>{error}</p>
+          <button
+            type="button"
+            onClick={() => setReloadKey((current) => current + 1)}
+            className="mt-4 rounded-xl border border-[#E8ECF4] px-4 py-2 text-sm font-semibold text-[#1E6FFF] transition hover:bg-[#EEF3FF]"
+          >
+            Try again
+          </button>
         </div>
       </div>
     );
   }
 
-  if (!job || !jobData) {
+  if (loading || !job || !jobData) {
     return (
-      <div className="px-4 py-10">
-        <div className="rounded-[14px] border border-[#E8ECF4] bg-white p-7 text-center shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
-          Loading job details...
-        </div>
+      <div className="mx-auto max-w-6xl px-6 py-10">
+        <ProfileSkeleton sections={3} label="Loading job details..." />
       </div>
     );
   }
@@ -165,7 +177,7 @@ export default function JobDetailPage() {
       {/* Content */}
       <main className="mx-auto max-w-6xl px-6 pb-12 pt-7">
         {activeTab === "overview" ? (
-          <div className="space-y-4">
+          <div className="space-y-6">
 
             {/* Top grid: About this role + Skills (left) | Job details (right) */}
             <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_300px] lg:items-start">
@@ -177,7 +189,7 @@ export default function JobDetailPage() {
               />
 
               {/* Right: Job details card */}
-              <div className="flex flex-col gap-4">
+              <div className="flex flex-col gap-5">
                 <button
                   type="button"
                   onClick={() => setActiveTab("application")}
@@ -186,8 +198,8 @@ export default function JobDetailPage() {
                   Apply now
                 </button>
 
-                <div className="rounded-[14px] border border-[#E8ECF4] bg-white p-6 shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
-                  <p className="mb-3 text-[15px] font-bold text-[#0D1B2A]">
+                <section>
+                  <p className="mb-1 border-l-4 border-[#1E6FFF] pl-3 text-[15px] font-bold text-[#0D1B2A]">
                     Job details
                   </p>
                   <ul>
@@ -206,12 +218,12 @@ export default function JobDetailPage() {
                       </li>
                     ))}
                   </ul>
-                </div>
+                </section>
               </div>
             </div>
 
             {/* Full-width: About the company */}
-            <div className="rounded-[14px] border border-[#E8ECF4] bg-white p-7 shadow-[0_2px_8px_rgba(0,0,0,0.06)]">
+            <section className="border-t border-[#F0F0F0] pt-7">
               <h2 className="mb-5 border-l-4 border-[#1E6FFF] pl-3 text-[20px] font-semibold text-[#0D1B2A]">
                 About the company
               </h2>
@@ -265,7 +277,7 @@ export default function JobDetailPage() {
                   </Link>
                 )}
               </div>
-            </div>
+            </section>
 
           </div>
         ) : (

@@ -12,7 +12,7 @@ export default function AccountTab() {
 
   return (
     <div className="space-y-6">
-      <section className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5">
+      <section className="border-b border-slate/10 pb-6">
         <div className="flex flex-col gap-6 md:flex-row md:items-center">
           <div className="relative">
             <Image
@@ -48,8 +48,7 @@ export default function AccountTab() {
         </div>
       </section>
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5">
-        <div className="space-y-4">
+      <section className="space-y-4">
           <SettingRow
             label="Phone number"
             description="Used for interview reminders and two-factor prompts."
@@ -104,9 +103,8 @@ export default function AccountTab() {
               </select>
             </div>
           </SettingRow>
-        </div>
 
-        <div className="mt-6 flex justify-end">
+        <div className="flex justify-end">
           <button className="rounded-lg bg-primary px-6 py-2 text-sm font-semibold text-white shadow-sm shadow-primary/40 transition hover:bg-primary/90">
             Save changes
           </button>

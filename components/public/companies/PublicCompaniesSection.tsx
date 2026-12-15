@@ -4,6 +4,8 @@ import Link from "next/link";
 import BackButton from "@/components/public/BackButton";
 import { useState } from "react";
 import { Building2, MapPin, Users } from "lucide-react";
+import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { useGetPublicCompaniesQuery } from "@/store/api/companyApi";
 import type {
   PublicCompaniesPagination,
@@ -47,6 +49,42 @@ function formatSortLabel(
   }
 }
 
+function CompaniesGridSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      aria-live="polite"
+      className="grid gap-4 md:grid-cols-2 lg:grid-cols-3"
+    >
+      <span className="sr-only">Loading companies...</span>
+      {Array.from({ length: 6 }).map((_, index) => (
+        <div
+          key={index}
+          aria-hidden="true"
+          className="rounded-xl border border-slate/10 bg-white p-5"
+        >
+          <div className="flex items-center gap-3">
+            <Skeleton className="h-12 w-12 shrink-0 rounded-lg" />
+            <div className="flex-1 space-y-2">
+              <Skeleton className="h-4 w-2/3" />
+              <Skeleton className="h-3 w-1/3" />
+            </div>
+          </div>
+          <div className="mt-4 space-y-2">
+            <Skeleton className="h-3 w-full" />
+            <Skeleton className="h-3 w-4/5" />
+          </div>
+          <div className="mt-5 space-y-2 border-t border-slate/10 pt-3">
+            <Skeleton className="h-3 w-1/2" />
+            <Skeleton className="h-3 w-2/5" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function PublicCompaniesSection() {
   const [search, setSearch] = useState("");
   const [industry, setIndustry] = useState("");
@@ -59,6 +97,7 @@ export default function PublicCompaniesSection() {
     data,
     isFetching,
     error: queryError,
+    refetch,
   } = useGetPublicCompaniesQuery({
     page,
     limit,
@@ -70,6 +109,7 @@ export default function PublicCompaniesSection() {
   const items = data?.items ?? [];
   const pagination = data?.pagination ?? initialPagination;
   const loading = isFetching;
+  const isInitialLoading = loading && !data;
   const error = queryError
     ? ((queryError as { message?: string }).message ??
       "Unable to load companies.")
@@ -104,99 +144,99 @@ export default function PublicCompaniesSection() {
         </div>
 
         {/* Filters Section */}
-        <div className="rounded-xl border border-slate/20 bg-white p-4 shadow-sm">
-          <div className="grid gap-3 lg:grid-cols-[1.6fr_1fr_1fr_auto]">
-            <label className="block">
-              <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate">
-                Search
-              </span>
-              <input
-                type="search"
-                value={search}
-                onChange={(event) =>
-                  handleFilterChange(() => setSearch(event.target.value))
-                }
-                placeholder="Company name, location, or description"
-                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-midnight outline-none transition placeholder:text-slate/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
-              />
-            </label>
+        <div className="grid gap-3 lg:grid-cols-[1.6fr_1fr_1fr_auto]">
+          <label className="block">
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate">
+              Search
+            </span>
+            <input
+              type="search"
+              value={search}
+              onChange={(event) =>
+                handleFilterChange(() => setSearch(event.target.value))
+              }
+              placeholder="Company name, location, or description"
+              className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-midnight outline-none transition placeholder:text-slate/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
+            />
+          </label>
 
-            <label className="block">
-              <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate">
-                Industry
-              </span>
-              <input
-                type="text"
-                value={industry}
-                onChange={(event) =>
-                  handleFilterChange(() => setIndustry(event.target.value))
-                }
-                placeholder="Software, Design, AI/ML"
-                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-midnight outline-none transition placeholder:text-slate/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
-              />
-            </label>
+          <label className="block">
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate">
+              Industry
+            </span>
+            <input
+              type="text"
+              value={industry}
+              onChange={(event) =>
+                handleFilterChange(() => setIndustry(event.target.value))
+              }
+              placeholder="Software, Design, AI/ML"
+              className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-midnight outline-none transition placeholder:text-slate/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
+            />
+          </label>
 
-            <label className="block">
-              <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate">
-                Sort
-              </span>
-              <select
-                value={sort}
-                onChange={(event) =>
-                  handleFilterChange(() =>
-                    setSort(
-                      event.target.value as NonNullable<
-                        PublicCompaniesQuery["sort"]
-                      >,
-                    ),
-                  )
-                }
-                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-midnight outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-              >
-                {sortOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {formatSortLabel(option)}
-                  </option>
-                ))}
-              </select>
-            </label>
+          <label className="block">
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate">
+              Sort
+            </span>
+            <select
+              value={sort}
+              onChange={(event) =>
+                handleFilterChange(() =>
+                  setSort(
+                    event.target.value as NonNullable<
+                      PublicCompaniesQuery["sort"]
+                    >,
+                  ),
+                )
+              }
+              className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-midnight outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            >
+              {sortOptions.map((option) => (
+                <option key={option} value={option}>
+                  {formatSortLabel(option)}
+                </option>
+              ))}
+            </select>
+          </label>
 
-            <label className="block">
-              <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate">
-                Per Page
-              </span>
-              <select
-                value={limit}
-                onChange={(event) =>
-                  handleFilterChange(() => setLimit(Number(event.target.value)))
-                }
-                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-midnight outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-              >
-                {[12, 24, 36, 50].map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
+          <label className="block">
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate">
+              Per Page
+            </span>
+            <select
+              value={limit}
+              onChange={(event) =>
+                handleFilterChange(() => setLimit(Number(event.target.value)))
+              }
+              className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-midnight outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            >
+              {[12, 24, 36, 50].map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
 
         {error ? (
-          <div className="rounded-xl border border-danger/20 bg-danger/5 px-4 py-3 text-sm text-danger">
-            <strong>Error:</strong> {error}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/20 bg-danger/5 px-4 py-3 text-sm text-danger">
+            <span>
+              <strong>Error:</strong> {error}
+            </span>
+            <button
+              type="button"
+              onClick={() => void refetch()}
+              className="rounded-lg border border-danger/30 px-3 py-1.5 text-xs font-medium text-danger transition hover:bg-danger/10"
+            >
+              Try again
+            </button>
           </div>
         ) : null}
 
-        {loading ? (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, index) => (
-              <div
-                key={index}
-                className="h-50 animate-pulse rounded-xl border border-slate-200 bg-white p-4"
-              />
-            ))}
-          </div>
+        {isInitialLoading ? (
+          <CompaniesGridSkeleton />
         ) : items.length === 0 ? (
           <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
             <h2 className="text-lg font-semibold text-midnight">
@@ -207,7 +247,7 @@ export default function PublicCompaniesSection() {
             </p>
           </div>
         ) : (
-          <>
+          <LoadingOverlay loading={loading} label="Refreshing companies...">
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {items.map((company) => (
                 <Link
@@ -265,7 +305,7 @@ export default function PublicCompaniesSection() {
               ))}
             </div>
 
-            <div className="mt-6 flex flex-col gap-4 rounded-xl border border-slate/20 bg-white px-4 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-6 flex flex-col gap-4 border-t border-slate/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs font-medium text-slate">
                 Showing{" "}
                 <span className="text-midnight font-semibold">
@@ -281,7 +321,7 @@ export default function PublicCompaniesSection() {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  disabled={!pagination.hasPreviousPage}
+                  disabled={loading || !pagination.hasPreviousPage}
                   onClick={() =>
                     setPage((currentPage) => Math.max(currentPage - 1, 1))
                   }
@@ -301,7 +341,7 @@ export default function PublicCompaniesSection() {
                 </span>
                 <button
                   type="button"
-                  disabled={!pagination.hasNextPage}
+                  disabled={loading || !pagination.hasNextPage}
                   onClick={() => setPage((currentPage) => currentPage + 1)}
                   className="inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-midnight transition hover:border-primary hover:bg-primary/5 hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
                 >
@@ -309,7 +349,7 @@ export default function PublicCompaniesSection() {
                 </button>
               </div>
             </div>
-          </>
+          </LoadingOverlay>
         )}
       </div>
     </main>

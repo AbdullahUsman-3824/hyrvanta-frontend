@@ -6,11 +6,13 @@ import {
   Star,
   CheckCircle,
   ChevronDown,
-  Loader2,
   ScanSearch,
   Users,
   XCircle,
 } from "lucide-react";
+import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { Spinner } from "@/components/ui/Spinner";
 import { useRouter } from "next/navigation";
 import { useShortlist } from "@/hooks/useShortlist";
 import { SORT_OPTIONS } from "@/lib/constants/shortlist.constants";
@@ -54,6 +56,8 @@ export default function ShortlistedPage() {
     rejectedSearch,
     setRejectedSearch,
     shortlistedError,
+    actionState,
+    refresh,
     handleRemoveFromShortlist,
     handleManualShortlist,
     handleTopNShortlist,
@@ -131,7 +135,10 @@ export default function ShortlistedPage() {
                 {job.applicantsCount === 1 ? "applicant" : "applicants"}
               </p>
             ) : (
-              <p className="mt-0.5 text-[13px] text-[#4A5568]">Loading job…</p>
+              <p className="mt-0.5 inline-flex items-center gap-1.5 text-[13px] text-[#4A5568]">
+                <Spinner size="sm" decorative className="h-3.5 w-3.5" />
+                Loading job…
+              </p>
             )}
           </div>
 
@@ -162,10 +169,18 @@ export default function ShortlistedPage() {
                   </option>
                 ))}
               </select>
-              <ChevronDown
-                size={15}
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#4A5568]"
-              />
+              {isJobsLoading && jobs.length === 0 ? (
+                <Spinner
+                  size="sm"
+                  decorative
+                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#4A5568]"
+                />
+              ) : (
+                <ChevronDown
+                  size={15}
+                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#4A5568]"
+                />
+              )}
             </div>
           </label>
         </div>
@@ -232,21 +247,51 @@ export default function ShortlistedPage() {
           <div className="flex flex-1 flex-col gap-4 lg:flex-row lg:items-start">
             {/* ── Candidate list ──────────────────────────────────────────── */}
             <section className="flex min-w-0 flex-1 flex-col self-stretch">
-              {isLoadingShortlisted ? (
-                <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-[#E2E8F0] bg-white p-8">
-                  <Loader2 className="h-6 w-6 animate-spin text-[#1557D8]" />
-                  <p className="mt-3 text-[13px] text-[#4A5568]">
+              {isLoadingShortlisted && shortlisted.length === 0 ? (
+                <div
+                  role="status"
+                  aria-busy="true"
+                  aria-live="polite"
+                  className="space-y-2.5"
+                >
+                  <span className="sr-only">
                     Loading shortlisted candidates…
-                  </p>
+                  </span>
+                  {Array.from({ length: 4 }).map((_, index) => (
+                    <div
+                      key={index}
+                      aria-hidden="true"
+                      className="flex items-center gap-4 rounded-xl border border-[#E2E8F0] bg-white px-4 py-3.5"
+                    >
+                      <Skeleton className="h-10 w-10 shrink-0 rounded-full" />
+                      <div className="min-w-0 flex-1 space-y-2">
+                        <Skeleton className="h-3.5 w-1/3" />
+                        <Skeleton className="h-3 w-1/2" />
+                        <div className="flex gap-1.5">
+                          <Skeleton className="h-4 w-12 rounded-md" />
+                          <Skeleton className="h-4 w-14 rounded-md" />
+                          <Skeleton className="h-4 w-10 rounded-md" />
+                        </div>
+                      </div>
+                      <Skeleton className="h-7 w-14 shrink-0 rounded-lg" />
+                    </div>
+                  ))}
                 </div>
               ) : shortlistedError ? (
-                <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-[#E63946]/30 bg-white p-8 text-center">
+                <div className="flex flex-1 flex-col items-center justify-center gap-3 rounded-xl border border-[#E63946]/30 bg-white p-8 text-center">
                   <p className="font-syne text-[15px] font-semibold text-[#E63946]">
                     Failed to load shortlisted candidates
                   </p>
-                  <p className="mt-1.5 text-[13px] text-[#4A5568]">
+                  <p className="text-[13px] text-[#4A5568]">
                     {shortlistedError}
                   </p>
+                  <button
+                    type="button"
+                    onClick={refresh}
+                    className="mt-1 rounded-lg border border-[#E2E8F0] bg-white px-4 py-2 text-[13px] font-medium text-[#4A5568] transition-colors hover:border-[#1E6FFF] hover:text-[#1E6FFF]"
+                  >
+                    Retry
+                  </button>
                 </div>
               ) : shortlisted.length === 0 ? (
                 <div className="flex flex-1 flex-col items-center justify-center rounded-xl border border-[#E2E8F0] bg-white p-8 text-center">
@@ -268,17 +313,27 @@ export default function ShortlistedPage() {
                   </button>
                 </div>
               ) : (
-                <div className="space-y-2.5">
-                  {shortlisted.map((candidate, i) => (
-                    <ShortlistedCard
-                      key={candidate.id}
-                      candidate={candidate}
-                      onRemove={setRemoveConfirmId}
-                      isFinalized={isFinalized}
-                      index={i}
-                    />
-                  ))}
-                </div>
+                <LoadingOverlay
+                  loading={isLoadingShortlisted}
+                  label="Updating shortlist..."
+                  className="rounded-xl"
+                >
+                  <div className="space-y-2.5">
+                    {shortlisted.map((candidate, i) => (
+                      <ShortlistedCard
+                        key={candidate.id}
+                        candidate={candidate}
+                        onRemove={setRemoveConfirmId}
+                        isFinalized={isFinalized}
+                        index={i}
+                        isRemoving={
+                          actionState?.action === "remove" &&
+                          actionState.targetId === candidate.id
+                        }
+                      />
+                    ))}
+                  </div>
+                </LoadingOverlay>
               )}
             </section>
 
@@ -299,6 +354,7 @@ export default function ShortlistedPage() {
                   onClearSelection={clearSelectedRejected}
                   onManualShortlist={handleManualShortlist}
                   onSearchChange={setRejectedSearch}
+                  activeAction={actionState}
                 />
               )}
             </AnimatePresence>
@@ -310,6 +366,7 @@ export default function ShortlistedPage() {
       <RemoveConfirmModal
         candidateId={removeConfirmId}
         candidateName={removeConfirmName}
+        isLoading={actionState?.action === "remove"}
         onConfirm={handleRemoveFromShortlist}
         onCancel={() => setRemoveConfirmId(null)}
       />

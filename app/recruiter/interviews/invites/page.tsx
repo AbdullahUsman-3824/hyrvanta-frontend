@@ -7,13 +7,16 @@ import {
   ArrowLeft,
   CheckCircle2,
   ChevronDown,
-  Loader2,
   RefreshCcw,
   Send,
   ScanSearch,
   User,
   Users,
 } from "lucide-react";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
+import { ProgressBar } from "@/components/ui/ProgressBar";
+import { Spinner } from "@/components/ui/Spinner";
+import { TableSkeleton } from "@/components/ui/TableSkeleton";
 import { interviewService } from "@/services/interview.service";
 import { getJob, getJobs } from "@/services/job.service";
 import type { EligibleCandidate } from "@/types/interview.types";
@@ -35,10 +38,15 @@ export default function InterviewInvitesPage() {
   const [selectedJob, setSelectedJob] = useState<JobRecord | null>(null);
   const [candidates, setCandidates] = useState<EligibleCandidate[]>([]);
   const [isLoadingJobs, setIsLoadingJobs] = useState(true);
+  const [isLoadingJob, setIsLoadingJob] = useState(false);
   const [isLoadingCandidates, setIsLoadingCandidates] = useState(false);
   const [sendingIds, setSendingIds] = useState<Record<string, boolean>>({});
   const [failedIds, setFailedIds] = useState<Record<string, string>>({});
   const [showConfirm, setShowConfirm] = useState(false);
+  const [bulkProgress, setBulkProgress] = useState<{
+    completed: number;
+    total: number;
+  } | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
@@ -79,6 +87,7 @@ export default function InterviewInvitesPage() {
     let mounted = true;
 
     async function loadSelectedJob() {
+      setIsLoadingJob(true);
       try {
         const nextJob = await getJob(selectedJobId);
         if (mounted) {
@@ -91,6 +100,10 @@ export default function InterviewInvitesPage() {
               ? error.message
               : "Unable to load the selected job details.",
           );
+        }
+      } finally {
+        if (mounted) {
+          setIsLoadingJob(false);
         }
       }
     }
@@ -244,6 +257,10 @@ export default function InterviewInvitesPage() {
   }
 
   async function sendAllReadyInvites() {
+    if (bulkProgress) {
+      return;
+    }
+
     if (!readyCandidates.length) {
       setNotice("No eligible candidates are ready to invite.");
       return;
@@ -264,10 +281,17 @@ export default function InterviewInvitesPage() {
       return;
     }
 
-    setShowConfirm(false);
-
-    for (const candidate of readyCandidates) {
-      await sendInvite(candidate);
+    setBulkProgress({ completed: 0, total: readyCandidates.length });
+    try {
+      for (const candidate of readyCandidates) {
+        await sendInvite(candidate);
+        setBulkProgress((prev) =>
+          prev ? { ...prev, completed: prev.completed + 1 } : prev,
+        );
+      }
+    } finally {
+      setBulkProgress(null);
+      setShowConfirm(false);
     }
   }
 
@@ -275,11 +299,12 @@ export default function InterviewInvitesPage() {
     selectedJob?.title ??
     jobs.find((job) => job.id === selectedJobId)?.title ??
     "Select a job";
+  const isBulkSending = bulkProgress !== null;
 
   return (
     <div className="min-h-screen bg-[#F4F7FF] p-6">
       <div className="mx-auto max-w-6xl space-y-6">
-        <header className="flex flex-col gap-4 rounded-2xl border border-slate/15 bg-white p-5 shadow-sm md:flex-row md:items-center md:justify-between">
+        <header className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="flex items-start gap-3">
             <button
               type="button"
@@ -323,42 +348,42 @@ export default function InterviewInvitesPage() {
           </div>
         )}
 
-        <section className="grid gap-4 md:grid-cols-4">
-          <div className="rounded-2xl border border-slate/15 bg-white p-4 shadow-sm">
+        <section className="grid grid-cols-2 gap-4 rounded-xl border border-slate/10 bg-white px-5 py-4 sm:grid-cols-4 sm:divide-x sm:divide-slate/10">
+          <div className="sm:px-4 sm:first:pl-0">
             <p className="text-xs tracking-[0.2em] text-slate-500">
               Ready
             </p>
-            <p className="mt-3 font-syne text-3xl font-bold text-midnight">
+            <p className="mt-2 font-syne text-3xl font-bold text-midnight">
               {summary.ready}
             </p>
           </div>
-          <div className="rounded-2xl border border-slate/15 bg-white p-4 shadow-sm">
+          <div className="sm:px-4">
             <p className="text-xs tracking-[0.2em] text-slate-500">
               Sent
             </p>
-            <p className="mt-3 font-syne text-3xl font-bold text-midnight">
+            <p className="mt-2 font-syne text-3xl font-bold text-midnight">
               {summary.sent}
             </p>
           </div>
-          <div className="rounded-2xl border border-slate/15 bg-white p-4 shadow-sm">
+          <div className="sm:px-4">
             <p className="text-xs tracking-[0.2em] text-slate-500">
               Started
             </p>
-            <p className="mt-3 font-syne text-3xl font-bold text-midnight">
+            <p className="mt-2 font-syne text-3xl font-bold text-midnight">
               {summary.inProgress}
             </p>
           </div>
-          <div className="rounded-2xl border border-slate/15 bg-white p-4 shadow-sm">
+          <div className="sm:px-4 sm:last:pr-0">
             <p className="text-xs tracking-[0.2em] text-slate-500">
               Completed
             </p>
-            <p className="mt-3 font-syne text-3xl font-bold text-midnight">
+            <p className="mt-2 font-syne text-3xl font-bold text-midnight">
               {summary.completed}
             </p>
           </div>
         </section>
 
-        <section className="rounded-2xl border border-slate/15 bg-white p-5 shadow-sm">
+        <section className="space-y-4">
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="w-full md:max-w-sm">
               <label className="block text-xs font-semibold tracking-[0.2em] text-slate-500">
@@ -381,11 +406,25 @@ export default function InterviewInvitesPage() {
                     ))
                   )}
                 </select>
-                <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                {isLoadingJobs && jobs.length === 0 ? (
+                  <Spinner
+                    size="sm"
+                    decorative
+                    className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-500"
+                  />
+                ) : (
+                  <ChevronDown className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                )}
               </div>
             </div>
 
             <div className="flex flex-wrap items-center gap-2 text-sm">
+              {isLoadingJob && (
+                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500">
+                  <Spinner size="sm" decorative className="h-3.5 w-3.5" />
+                  Loading job details…
+                </span>
+              )}
               {enableAiInterview ? (
                 <span className="rounded-full bg-success/10 px-3 py-1.5 font-medium text-green-800">
                   AI interviews enabled
@@ -414,8 +453,8 @@ export default function InterviewInvitesPage() {
           )}
         </section>
 
-        <section className="rounded-2xl border border-slate/15 bg-white p-5 shadow-sm">
-          <div className="mb-4 flex items-center justify-between gap-3">
+        <section className="space-y-4">
+          <div className="flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-midnight">
               <Users className="h-5 w-5 text-primary-dark" />
               <h2 className="font-syne text-lg font-semibold">
@@ -428,16 +467,17 @@ export default function InterviewInvitesPage() {
           </div>
 
           {isLoadingCandidates ? (
-            <div className="flex items-center justify-center gap-3 rounded-xl border border-dashed border-slate/25 bg-slate-50 py-12 text-sm text-slate-600">
-              <Loader2 className="h-4 w-4 animate-spin" />
-              Loading eligible candidates...
-            </div>
+            <TableSkeleton
+              rows={5}
+              columns={3}
+              label="Loading eligible candidates…"
+            />
           ) : candidates.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-slate/25 bg-slate-50 py-10 text-center text-sm text-slate-600">
+            <div className="rounded-xl border border-dashed border-slate/25 bg-white py-10 text-center text-sm text-slate-600">
               No eligible candidates for this job yet.
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="divide-y divide-slate/10 overflow-hidden rounded-xl border border-slate/10 bg-white">
               {candidates.map((candidate) => {
                 const isSending = Boolean(sendingIds[candidate.applicationId]);
                 const failedMessage = failedIds[candidate.applicationId];
@@ -453,7 +493,7 @@ export default function InterviewInvitesPage() {
                 return (
                   <div
                     key={candidate.applicationId}
-                    className="flex flex-col gap-3 rounded-xl border border-slate/15 bg-slate-50 p-3 md:flex-row md:items-center md:justify-between"
+                    className="flex flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between"
                   >
                     <div className="flex items-center gap-3">
                       <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary-dark">
@@ -492,10 +532,7 @@ export default function InterviewInvitesPage() {
                         className="inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-white px-3 py-2 text-sm font-semibold text-primary-dark hover:bg-primary/5 disabled:cursor-not-allowed disabled:border-slate-200 disabled:text-slate-400"
                       >
                         {isSending ? (
-                          <>
-                            <Loader2 className="h-4 w-4 animate-spin" />
-                            Sending...
-                          </>
+                          <ButtonLoader label="Sending..." />
                         ) : failedMessage ? (
                           <>
                             <RefreshCcw className="h-4 w-4" />
@@ -525,7 +562,7 @@ export default function InterviewInvitesPage() {
 
       {showConfirm && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/35 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-slate/15 bg-white p-5 shadow-xl">
+          <div className="w-full max-w-md rounded-xl border border-slate/10 bg-white p-5 shadow-xl">
             <div className="flex items-center gap-3 text-midnight">
               <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary/10 text-primary-dark">
                 <ScanSearch className="h-5 w-5" />
@@ -546,20 +583,40 @@ export default function InterviewInvitesPage() {
               This action will notify each candidate by the active mock service.
             </p>
 
+            {bulkProgress && (
+              <div className="mt-4">
+                <ProgressBar
+                  value={bulkProgress.completed}
+                  max={bulkProgress.total}
+                  label={`Sending invites (${bulkProgress.completed} of ${bulkProgress.total})`}
+                  showValue
+                  size="sm"
+                />
+              </div>
+            )}
+
             <div className="mt-5 flex items-center justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setShowConfirm(false)}
-                className="rounded-lg border border-slate/20 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                disabled={isBulkSending}
+                className="rounded-lg border border-slate/20 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={sendAllReadyInvites}
-                className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-midnight hover:bg-primary/90"
+                disabled={isBulkSending}
+                className="rounded-lg bg-primary px-3 py-2 text-sm font-semibold text-midnight hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
               >
-                Confirm send
+                {isBulkSending && bulkProgress ? (
+                  <ButtonLoader
+                    label={`Sending ${bulkProgress.completed}/${bulkProgress.total}...`}
+                  />
+                ) : (
+                  "Confirm send"
+                )}
               </button>
             </div>
           </div>

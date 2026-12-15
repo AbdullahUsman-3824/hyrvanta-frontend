@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { PageLoader } from "@/components/ui/PageLoader";
 import StepIndicator from "@/components/recruiter/jobs/management/StepIndicator";
 import Step1BasicInfo from "@/components/recruiter/jobs/management/Step1BasicInfo";
 import Step2Requirements from "@/components/recruiter/jobs/management/Step2Requirements";
@@ -218,6 +219,9 @@ export default function JobForm({ mode, data }: JobFormProps) {
     buildFormData(data),
   );
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submittingAction, setSubmittingAction] = useState<
+    "publish" | "draft" | null
+  >(null);
   const [isCheckingAccess, setIsCheckingAccess] = useState(true);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -307,6 +311,7 @@ export default function JobForm({ mode, data }: JobFormProps) {
   /* ── Submit ──────────────────────────────────────────────────────────── */
 
   const submitJob = async (status: CreateJobPayload["status"]) => {
+    if (isSubmitting) return;
     setSubmitError(null);
 
     if (!formData.title.trim()) {
@@ -337,6 +342,7 @@ export default function JobForm({ mode, data }: JobFormProps) {
     }
 
     setIsSubmitting(true);
+    setSubmittingAction(status === "OPEN" ? "publish" : "draft");
 
     try {
       const payload = buildPayload(status);
@@ -352,6 +358,7 @@ export default function JobForm({ mode, data }: JobFormProps) {
       );
     } finally {
       setIsSubmitting(false);
+      setSubmittingAction(null);
     }
   };
 
@@ -368,16 +375,19 @@ export default function JobForm({ mode, data }: JobFormProps) {
 
   if (isCheckingAccess) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-surface p-6 text-midnight">
-        Checking job access...
+      <div className="min-h-screen bg-surface p-6">
+        <PageLoader
+          label="Checking access..."
+          description="Verifying your recruiter account and company setup."
+        />
       </div>
     );
   }
 
   if (mode === "edit" && !data) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-surface p-6 text-midnight">
-        Loading job details...
+      <div className="min-h-screen bg-surface p-6">
+        <PageLoader label="Loading job details..." />
       </div>
     );
   }
@@ -398,6 +408,7 @@ export default function JobForm({ mode, data }: JobFormProps) {
         onPublish={() => void submitJob("OPEN")}
         onSaveDraft={() => void submitJob("DRAFT")}
         isSubmitting={isSubmitting}
+        submittingAction={submittingAction}
         error={submitError}
       />
     );
@@ -448,7 +459,7 @@ export default function JobForm({ mode, data }: JobFormProps) {
           <div className="flex w-full items-center gap-2 sm:w-auto">
             <button
               type="button"
-              disabled={currentStep === 1}
+              disabled={currentStep === 1 || isSubmitting}
               onClick={() =>
                 setCurrentStep((prev) => Math.max(1, prev - 1) as 1 | 2 | 3 | 4)
               }
@@ -460,7 +471,7 @@ export default function JobForm({ mode, data }: JobFormProps) {
 
             <button
               type="button"
-              disabled={currentStep === 4}
+              disabled={currentStep === 4 || isSubmitting}
               onClick={() =>
                 setCurrentStep((prev) => Math.min(4, prev + 1) as 1 | 2 | 3 | 4)
               }

@@ -105,7 +105,7 @@ export default function BrandingTab({
           </label>
 
           {/* Preview */}
-          <div className="flex flex-col items-center justify-center p-8 bg-surface rounded-xl border border-gray-200">
+          <div className="flex flex-col items-center justify-center p-4">
             <p className="text-xs font-medium text-slate mb-4">
               Preview
             </p>

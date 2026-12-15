@@ -3,7 +3,8 @@
 import { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import NotificationGroup from "@/components/candidate/notifications/NotificationGroup";
-import { Bell, ChevronDown, Loader2 } from "lucide-react";
+import { Bell, ChevronDown } from "lucide-react";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 import { Notification } from "@/components/candidate/notifications/NotificationItem";
 
 type NotificationCategory =
@@ -169,6 +170,7 @@ export default function NotificationsPage() {
   };
 
   const handleLoadMore = () => {
+    if (isLoadingMore) return;
     setIsLoadingMore(true);
     setTimeout(() => {
       setNotifications((prev) => [
@@ -194,7 +196,7 @@ export default function NotificationsPage() {
 
   return (
     <section className="space-y-6">
-      <header className="flex flex-col gap-4 rounded-2xl bg-white/80 p-6 shadow-sm shadow-midnight/5 lg:flex-row lg:items-center lg:justify-between">
+      <header className="flex flex-col gap-4 border-b border-slate/10 pb-5 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <p className="font-heading text-2xl text-midnight">Notifications</p>
           <p className="mt-1 text-sm text-slate">
@@ -214,7 +216,7 @@ export default function NotificationsPage() {
         </div>
       </header>
 
-      <div className="rounded-2xl bg-white/80 p-4 shadow-sm shadow-midnight/5">
+      <div>
         <div className="flex flex-wrap items-center gap-3">
           {filters.map((filter) => (
             <button
@@ -271,13 +273,11 @@ export default function NotificationsPage() {
           <div className="pt-2 text-center">
             <button
               onClick={handleLoadMore}
-              className="inline-flex items-center gap-2 rounded-full border border-slate/30 bg-white px-5 py-2 text-sm font-semibold text-midnight hover:border-primary hover:text-primary"
+              disabled={isLoadingMore}
+              className="inline-flex items-center gap-2 rounded-full border border-slate/30 bg-white px-5 py-2 text-sm font-semibold text-midnight hover:border-primary hover:text-primary disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isLoadingMore ? (
-                <>
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                  Loading
-                </>
+                <ButtonLoader label="Loading..." />
               ) : (
                 <>
                   <ChevronDown className="h-4 w-4" />

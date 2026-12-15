@@ -66,8 +66,8 @@ export default function InterviewInfo({
   return (
     <div className="space-y-6">
       {/* Mode & Location Card */}
-      <motion.div
-        className="rounded-xl border border-slate/15 bg-white p-6 shadow-sm"
+      <motion.section
+        className="border-b border-slate/10 pb-6"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
       >
@@ -200,12 +200,11 @@ export default function InterviewInfo({
             </a>
           </div>
         )}
-      </motion.div>
+      </motion.section>
 
       {/* Instructions Card */}
       {instructions && instructions.length > 0 && (
-        <motion.div
-          className="rounded-xl border border-slate/15 bg-white p-6 shadow-sm"
+        <motion.section
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
@@ -223,13 +222,12 @@ export default function InterviewInfo({
               </li>
             ))}
           </ul>
-        </motion.div>
+        </motion.section>
       )}
 
       {!instructions ||
         (instructions.length === 0 && (
-          <motion.div
-            className="rounded-xl border border-slate/15 bg-white p-6 shadow-sm"
+          <motion.section
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
@@ -240,7 +238,7 @@ export default function InterviewInfo({
             <p className="text-sm text-slate">
               No special instructions provided by the recruiter.
             </p>
-          </motion.div>
+          </motion.section>
         ))}
     </div>
   );

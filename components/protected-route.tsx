@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAppSelector } from "@/store/hooks";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 export function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAppSelector((state) => state.auth);
@@ -16,9 +17,7 @@ export function ProtectedRoute({ children }: { children: React.ReactNode }) {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
-        <span className="text-sm text-muted-foreground">Loading...</span>
-      </div>
+      <PageLoader label="Checking your session..." description="Please wait a moment." />
     );
   }
 

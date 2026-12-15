@@ -50,7 +50,7 @@ export default function SettingsPage() {
 
   return (
     <section className="space-y-6 bg-surface p-4 md:p-6">
-      <header className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5">
+      <header className="border-b border-slate/10 pb-5">
         <p className="font-syne text-2xl font-semibold text-midnight">
           Candidate Settings
         </p>
@@ -59,7 +59,7 @@ export default function SettingsPage() {
         </p>
       </header>
 
-      <div className="rounded-2xl bg-white p-4 shadow-sm shadow-midnight/5 lg:hidden">
+      <div className="lg:hidden">
         <label
           htmlFor="candidate-settings-section-select"
           className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate"
@@ -81,7 +81,7 @@ export default function SettingsPage() {
       </div>
 
       <div className="space-y-4">
-        <aside className="hidden rounded-2xl bg-white p-4 shadow-sm shadow-midnight/5 lg:block">
+        <aside className="hidden border-b border-slate/10 pb-4 lg:block">
           <p className="text-xs uppercase tracking-[0.2em] text-slate">Settings</p>
           <div className="mt-3 flex flex-wrap gap-2">
             {tabs.map((tab) => {
@@ -106,7 +106,7 @@ export default function SettingsPage() {
           </div>
         </aside>
 
-        <div className="rounded-2xl">
+        <div>
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}

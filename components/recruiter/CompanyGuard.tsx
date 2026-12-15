@@ -6,6 +6,7 @@ import { Building2, ArrowRight } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { authRepository } from "@/repositories/auth.repository";
 import { useAppSelector } from "@/store/hooks";
+import { PageLoader } from "@/components/ui/PageLoader";
 
 interface CompanyGuardProps {
   children: React.ReactNode;
@@ -36,9 +37,12 @@ const companyId = user?.companyId ? String(user.companyId) : null;
   // Don't flash children or the gate until we have a confirmed answer
   if (!ready) {
     return (
-      <div className="flex items-center justify-center py-24">
-        <div className="w-6 h-6 rounded-full border-2 border-primary border-t-transparent animate-spin" />
-      </div>
+      <PageLoader
+        fullScreen={false}
+        className="py-24"
+        label="Loading your workspace..."
+        description="Checking your company profile."
+      />
     );
   }
 

@@ -184,7 +184,7 @@ export default function RecommendedJobsPage() {
 
       {/* AI Match Explanation Banner */}
       <motion.div
-        className="rounded-xl border-l-4 border-cyan bg-white p-5 shadow-sm"
+        className="border-l-4 border-cyan pl-5"
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
       >
@@ -257,7 +257,7 @@ export default function RecommendedJobsPage() {
       </motion.div>
 
       {/* Filter and Sort Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate/10 pb-4">
         <div className="flex flex-wrap items-center gap-2">
           {FILTER_OPTIONS.map((filter) => (
             <button
@@ -313,7 +313,7 @@ export default function RecommendedJobsPage() {
       )}
 
       {/* Stats Footer */}
-      <div className="rounded-xl bg-gradient-to-r from-primary/10 via-cyan/10 to-primary/10 p-6 text-center">
+      <div className="border-t border-slate/10 pt-5 text-center">
         <div className="flex items-center justify-center gap-2">
           <TrendingUp className="h-5 w-5 text-primary" />
           <p className="text-sm font-medium text-midnight">

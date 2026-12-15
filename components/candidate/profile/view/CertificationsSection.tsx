@@ -41,7 +41,7 @@ function CertificationCard({
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: index * 0.1 }}
-      className="p-4 border border-slate/10 rounded-lg hover:border-primary/50 hover:shadow-md transition-all"
+      className="p-4 rounded-lg bg-surface hover:bg-surface/80 transition-colors"
     >
       <div className="flex items-start gap-3">
         <div className="w-10 h-10 rounded-lg bg-warning/15 flex items-center justify-center flex-shrink-0">
@@ -78,7 +78,7 @@ export default function CertificationsSection() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.5 }}
-      className="bg-white rounded-xl p-6 border border-slate/10"
+      className="border-b border-slate/10 pb-6"
     >
       <div className="flex items-center justify-between mb-6">
         <h2 className="font-display text-lg font-semibold text-midnight">

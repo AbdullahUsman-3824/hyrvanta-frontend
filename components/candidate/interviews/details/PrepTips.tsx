@@ -10,7 +10,7 @@ interface PrepTipsProps {
 export default function PrepTips({ tips }: PrepTipsProps) {
   return (
     <motion.div
-      className="rounded-xl border-l-4 border-cyan bg-white p-6 shadow-sm"
+      className="border-l-4 border-cyan pl-5"
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2 }}
@@ -31,7 +31,7 @@ export default function PrepTips({ tips }: PrepTipsProps) {
         {tips.map((tip, index) => (
           <motion.li
             key={index}
-            className="flex gap-3 rounded-lg border border-slate/10 bg-surface p-3 text-sm text-midnight"
+            className="flex gap-3 rounded-lg bg-surface p-3 text-sm text-midnight"
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.3 + index * 0.1 }}

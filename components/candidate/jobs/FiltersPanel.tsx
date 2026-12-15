@@ -119,7 +119,7 @@ export default function FiltersPanel({
         isMobile
           ? "fixed inset-x-0 bottom-0 top-16 z-50 bg-white"
           : "sticky top-24 h-fit"
-      } overflow-y-auto rounded-xl border border-slate/15 bg-white p-5 shadow-sm`}
+      } overflow-y-auto rounded-xl border border-slate/10 bg-white p-5`}
     >
       {/* Header */}
       <div className="flex items-center justify-between border-b border-slate/10 pb-4">

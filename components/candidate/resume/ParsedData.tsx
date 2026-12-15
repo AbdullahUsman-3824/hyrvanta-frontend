@@ -128,14 +128,14 @@ export default function ParsedData({
       )}
 
       <motion.div
-        className="grid gap-6 lg:grid-cols-2"
+        className="space-y-8"
         variants={containerVariants}
         initial="hidden"
         animate="visible"
       >
-        <motion.div
+        <motion.section
           variants={cardVariants}
-          className="rounded-2xl border border-slate/15 bg-white p-5 shadow-sm"
+          className="border-t border-slate/10 pt-6"
         >
           <div className="flex items-center justify-between gap-4">
             <p className="font-semibold text-midnight">Contact Info</p>
@@ -147,7 +147,7 @@ export default function ParsedData({
               Edit
             </Link>
           </div>
-          <div className="mt-4 space-y-3 text-sm text-midnight">
+          <div className="mt-4 grid gap-3 text-sm text-midnight md:grid-cols-2">
             <div className="flex items-center gap-3 rounded-xl bg-surface px-4 py-3">
               <User className="h-4 w-4 text-primary" />
               <div>
@@ -177,11 +177,11 @@ export default function ParsedData({
               </div>
             </div>
           </div>
-        </motion.div>
+        </motion.section>
 
-        <motion.div
+        <motion.section
           variants={cardVariants}
-          className="rounded-2xl border border-slate/15 bg-white p-5 shadow-sm"
+          className="border-t border-slate/10 pt-6"
         >
           <p className="font-semibold text-midnight">Skills Detected</p>
           <p className="mt-1 text-sm text-slate">
@@ -198,18 +198,11 @@ export default function ParsedData({
               </span>
             ))}
           </div>
-        </motion.div>
-      </motion.div>
+        </motion.section>
 
-      <motion.div
-        className="grid gap-6 lg:grid-cols-2"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        <motion.div
+        <motion.section
           variants={cardVariants}
-          className="rounded-2xl border border-slate/15 bg-white p-5 shadow-sm"
+          className="border-t border-slate/10 pt-6"
         >
           <p className="font-semibold text-midnight">Work Experience</p>
           <div className="mt-4 space-y-5 text-sm text-midnight">
@@ -235,50 +228,54 @@ export default function ParsedData({
               </div>
             ))}
           </div>
-        </motion.div>
+        </motion.section>
 
-        <motion.div variants={cardVariants} className="space-y-5 rounded-2xl">
-          <div className="rounded-2xl border border-slate/15 bg-white p-5 shadow-sm">
-            <p className="font-semibold text-midnight">Education</p>
-            <div className="mt-4 space-y-4 text-sm text-midnight">
-              {education.map((item) => (
+        <motion.section
+          variants={cardVariants}
+          className="border-t border-slate/10 pt-6"
+        >
+          <p className="font-semibold text-midnight">Education</p>
+          <div className="mt-4 space-y-4 text-sm text-midnight">
+            {education.map((item) => (
+              <div
+                key={item.degree}
+                className="rounded-xl bg-surface px-4 py-3"
+              >
+                <p className="font-semibold">{item.degree}</p>
+                <p className="text-slate">{item.institution}</p>
+                <p className="text-xs font-semibold text-primary">
+                  Class of {item.year}
+                </p>
+              </div>
+            ))}
+          </div>
+        </motion.section>
+
+        {certifications && certifications.length > 0 && (
+          <motion.section
+            variants={cardVariants}
+            className="border-t border-slate/10 pt-6"
+          >
+            <p className="font-semibold text-midnight">Certifications</p>
+            <div className="mt-4 space-y-3 text-sm text-midnight">
+              {certifications.map((cert) => (
                 <div
-                  key={item.degree}
-                  className="rounded-xl bg-surface px-4 py-3"
+                  key={cert.name}
+                  className="flex items-center justify-between rounded-xl bg-surface px-4 py-3"
                 >
-                  <p className="font-semibold">{item.degree}</p>
-                  <p className="text-slate">{item.institution}</p>
-                  <p className="text-xs font-semibold text-primary">
-                    Class of {item.year}
-                  </p>
+                  <div>
+                    <p className="font-semibold">{cert.name}</p>
+                    <p className="text-slate text-xs">{cert.issuer}</p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-3 py-1 text-xs font-semibold text-success">
+                    <CheckCircle2 className="h-4 w-4" />
+                    {cert.year}
+                  </span>
                 </div>
               ))}
             </div>
-          </div>
-
-          {certifications && certifications.length > 0 && (
-            <div className="rounded-2xl border border-slate/15 bg-white p-5 shadow-sm">
-              <p className="font-semibold text-midnight">Certifications</p>
-              <div className="mt-4 space-y-3 text-sm text-midnight">
-                {certifications.map((cert) => (
-                  <div
-                    key={cert.name}
-                    className="flex items-center justify-between rounded-xl bg-surface px-4 py-3"
-                  >
-                    <div>
-                      <p className="font-semibold">{cert.name}</p>
-                      <p className="text-slate text-xs">{cert.issuer}</p>
-                    </div>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-success/10 px-3 py-1 text-xs font-semibold text-success">
-                      <CheckCircle2 className="h-4 w-4" />
-                      {cert.year}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-        </motion.div>
+          </motion.section>
+        )}
       </motion.div>
     </div>
   );

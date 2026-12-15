@@ -2,12 +2,12 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
-  Loader2,
   MessageSquareQuote,
   SkipForward,
   ScanSearch,
   TrendingUp,
 } from "lucide-react";
+import { Spinner } from "@/components/ui/Spinner";
 import type { InterviewReportQuestion } from "@/types/interview.types";
 import { formatDuration, humanize, scoreTone } from "./reportUtils";
 
@@ -34,7 +34,7 @@ function AnswerBody({ item }: { item: InterviewReportQuestion }) {
   if (status && status !== "COMPLETED" && status !== "NOT_ANSWERED") {
     return (
       <p className="inline-flex items-center gap-1.5 text-sm text-[#854F0B]">
-        <Loader2 className="h-4 w-4 animate-spin" />
+        <Spinner size="sm" decorative className="h-4 w-4" />
         Answer is still being processed ({humanize(status)})
       </p>
     );
@@ -82,7 +82,7 @@ export default function QuestionAnswerCard({
           </div>
         ) : evaluating ? (
           <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-[#FFF3E0] px-3 py-1 text-xs font-semibold text-[#854F0B]">
-            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+            <Spinner size="sm" decorative className="h-3.5 w-3.5" />
             Evaluating
           </span>
         ) : null}

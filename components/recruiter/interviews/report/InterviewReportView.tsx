@@ -8,11 +8,12 @@ import {
   Clock,
   ExternalLink,
   Globe,
-  Loader2,
   MapPin,
   Phone,
   UserCheck,
 } from "lucide-react";
+import { ProgressBar } from "@/components/ui/ProgressBar";
+import { Spinner } from "@/components/ui/Spinner";
 import type { InterviewReport } from "@/types/interview.types";
 import QuestionAnswerCard from "./QuestionAnswerCard";
 import ScoreRing from "./ScoreRing";
@@ -161,22 +162,35 @@ export default function InterviewReportView({
       {/* Evaluation still running / failed */}
       {(state === "processing" || state === "failed") && (
         <section
-          className={`flex items-center gap-3 rounded-xl border p-5 text-sm ${
+          className={`flex items-start gap-3 rounded-xl border p-5 text-sm ${
             state === "failed"
               ? "border-[#E63946]/30 bg-[#FDECEE] text-[#B42332]"
               : "border-[#FF9500]/30 bg-[#FFF3E0] text-[#854F0B]"
           }`}
         >
           {state === "failed" ? (
-            <AlertTriangle className="h-5 w-5 shrink-0" />
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0" />
           ) : (
-            <Loader2 className="h-5 w-5 shrink-0 animate-spin" />
+            <Spinner
+              size="md"
+              decorative
+              className="mt-0.5 h-5 w-5 shrink-0"
+            />
           )}
-          <p className="font-medium">
-            {state === "failed"
-              ? "Evaluation failed, so scores and a recommendation are not available for this interview."
-              : "Answers are still being transcribed and evaluated. Scores and the recommendation will appear once evaluation finishes. Refresh this page in a moment."}
-          </p>
+          <div className="min-w-0 flex-1 space-y-2.5">
+            <p className="font-medium">
+              {state === "failed"
+                ? "Evaluation failed, so scores and a recommendation are not available for this interview."
+                : "Answers are still being transcribed and evaluated. Scores and the recommendation will appear once evaluation finishes. Refresh this page in a moment."}
+            </p>
+            {state === "processing" && (
+              <ProgressBar
+                size="sm"
+                label="Evaluation in progress"
+                barClassName="bg-[#FF9500]"
+              />
+            )}
+          </div>
         </section>
       )}
 
@@ -208,7 +222,7 @@ export default function InterviewReportView({
 
       {/* Recommendation + hire */}
       {canHire && (
-        <section className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate/15 bg-white p-4 shadow-lg">
+        <section className="sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate/10 bg-white p-4 shadow-sm">
           <div>
             <p className="text-xs text-slate-600">Recommendation</p>
             <span

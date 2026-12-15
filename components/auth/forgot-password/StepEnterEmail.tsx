@@ -2,9 +2,10 @@
 
 import { useState, FormEvent } from "react";
 import { motion } from "framer-motion";
-import { Mail, ArrowLeft, Loader2 } from "lucide-react";
+import { Mail, ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import FormInput from "@/components/ui/FormInput";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 
 interface StepEnterEmailProps {
   onSubmitEmail: (email: string) => Promise<void>;
@@ -111,10 +112,7 @@ export default function StepEnterEmail({ onSubmitEmail }: StepEnterEmailProps) {
             flex items-center justify-center space-x-2"
         >
           {isLoading ? (
-            <>
-              <Loader2 className="w-5 h-5 animate-spin" />
-              <span>Sending...</span>
-            </>
+            <ButtonLoader label="Sending..." size="sm" />
           ) : (
             <span>Send Reset Link</span>
           )}

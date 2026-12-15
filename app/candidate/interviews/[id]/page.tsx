@@ -150,8 +150,8 @@ export default function InterviewDetailsPage() {
 
       {/* Interviewer Card */}
       {INTERVIEW_DATA.interviewer && (
-        <motion.div
-          className="rounded-xl border border-slate/15 bg-white p-6 shadow-sm"
+        <motion.section
+          className="border-b border-slate/10 pb-6"
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.15 }}
@@ -173,15 +173,14 @@ export default function InterviewDetailsPage() {
               <p className="text-xs text-slate">{INTERVIEW_DATA.company}</p>
             </div>
           </div>
-        </motion.div>
+        </motion.section>
       )}
 
       {/* AI Prep Tips */}
       <PrepTips tips={INTERVIEW_DATA.prepTips} />
 
       {/* Documents Checklist */}
-      <motion.div
-        className="rounded-xl border border-slate/15 bg-white p-6 shadow-sm"
+      <motion.section
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.25 }}
@@ -196,7 +195,7 @@ export default function InterviewDetailsPage() {
           {INTERVIEW_DATA.documents.map((doc, index) => (
             <li
               key={index}
-              className="flex items-center gap-3 rounded-lg border border-slate/10 bg-surface p-3"
+              className="flex items-center gap-3 rounded-lg bg-surface p-3"
             >
               <input
                 type="checkbox"
@@ -206,7 +205,7 @@ export default function InterviewDetailsPage() {
             </li>
           ))}
         </ul>
-      </motion.div>
+      </motion.section>
 
       {/* Action Buttons */}
       {INTERVIEW_DATA.status === "Confirmed" && (
@@ -230,8 +229,7 @@ export default function InterviewDetailsPage() {
 
       {/* Completed - Rating Section */}
       {INTERVIEW_DATA.status === "Completed" && (
-        <motion.div
-          className="rounded-xl border border-slate/15 bg-white p-6 shadow-sm"
+        <motion.section
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.3 }}
@@ -254,7 +252,7 @@ export default function InterviewDetailsPage() {
           <button className="mt-3 rounded-lg bg-primary px-6 py-2 font-semibold text-white transition hover:bg-primary/90">
             Submit Feedback
           </button>
-        </motion.div>
+        </motion.section>
       )}
     </div>
   );

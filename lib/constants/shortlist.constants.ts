@@ -43,7 +43,5 @@ export const MOCK_JOB: JobContext = {
 
 export const TOAST_DURATION = 3000
 
-export const PANEL_ANIMATION_DURATION = 300
-
 /** Debounce window (ms) for the rejected-panel search input. */
 export const REJECTED_SEARCH_DEBOUNCE = 350

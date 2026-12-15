@@ -32,7 +32,7 @@ export default function KeywordAnalysis({
   topMissing,
 }: KeywordAnalysisProps) {
   return (
-    <section className="rounded-3xl border border-cyan/40 bg-white p-6 shadow-sm">
+    <section className="rounded-xl border border-slate/10 bg-white p-6">
       <div className="flex flex-wrap items-center gap-3 border-l-4 border-cyan pl-4">
         <p className="font-display text-2xl text-midnight">Keyword Analysis</p>
         <button

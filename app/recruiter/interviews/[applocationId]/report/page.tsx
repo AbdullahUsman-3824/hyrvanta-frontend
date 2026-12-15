@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
-import { Loader2 } from "lucide-react";
 import Toast from "@/components/ui/Toast";
+import { PageLoader } from "@/components/ui/PageLoader";
 import HireConfirmModal from "@/components/recruiter/interviews/HireConfirmModal";
 import InterviewReportView from "@/components/recruiter/interviews/report/InterviewReportView";
 import { InterviewApiError } from "@/lib/interview-client";
@@ -38,6 +38,7 @@ export default function InterviewReportPage() {
     ? "Missing application id in the URL."
     : (current?.error ?? null);
   const isLoading = Boolean(applicationId) && !current;
+  const [reloadKey, setReloadKey] = useState(0);
   const [isHired, setIsHired] = useState(false);
   const [showHireModal, setShowHireModal] = useState(false);
   const [isHiring, setIsHiring] = useState(false);
@@ -103,7 +104,12 @@ export default function InterviewReportPage() {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [applicationId]);
+  }, [applicationId, reloadKey]);
+
+  const retryLoad = useCallback(() => {
+    setResult(null);
+    setReloadKey((prev) => prev + 1);
+  }, []);
 
   const handleConfirmHire = useCallback(
     async (sendEmail: boolean) => {
@@ -134,13 +140,24 @@ export default function InterviewReportPage() {
     <div className="min-h-screen bg-[#F4F7FF] p-6">
       <div className="mx-auto max-w-4xl">
         {isLoading ? (
-          <div className="flex items-center justify-center gap-2 py-24 text-sm text-slate-500">
-            <Loader2 className="h-5 w-5 animate-spin" />
-            Loading report…
-          </div>
+          <PageLoader
+            fullScreen={false}
+            label="Preparing interview report…"
+            description="Report generation can take a moment while answers and evaluation scores are gathered."
+            className="py-24"
+          />
         ) : error || !report ? (
-          <div className="rounded-xl border border-[#E63946]/30 bg-[#FDECEE] p-6 text-sm font-medium text-[#B42332]">
-            {error ?? "Report not found."}
+          <div className="flex flex-col items-center gap-4 rounded-xl border border-[#E63946]/30 bg-[#FDECEE] p-6 text-center text-sm font-medium text-[#B42332]">
+            <p>{error ?? "Report not found."}</p>
+            {applicationId && (
+              <button
+                type="button"
+                onClick={retryLoad}
+                className="rounded-lg border border-[#E63946]/30 bg-white px-4 py-2 text-sm font-semibold text-[#B42332] hover:bg-[#FDECEE]"
+              >
+                Retry
+              </button>
+            )}
           </div>
         ) : (
           <InterviewReportView

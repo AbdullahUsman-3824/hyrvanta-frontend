@@ -8,6 +8,7 @@ import { useAppSelector } from "@/store/hooks";
 import { logout } from "@/repositories/auth.repository";
 import { useRouter } from "next/navigation";
 import Toast from "@/components/ui/Toast";
+import ButtonLoader from "@/components/ui/ButtonLoader";
 
 type ToastState = {
   message: string;
@@ -18,7 +19,10 @@ export default function DangerZoneTab() {
   const [deleteText, setDeleteText] = useState("");
   const [confirmAccountDelete, setConfirmAccountDelete] = useState(false);
   const [toast, setToast] = useState<ToastState>(null);
-  const [loading, setLoading] = useState(false);
+  const [pendingAction, setPendingAction] = useState<
+    "deactivate" | "delete" | null
+  >(null);
+  const loading = pendingAction !== null;
   const router = useRouter();
 
   const { user } = useAppSelector((state) => state.auth);
@@ -28,8 +32,8 @@ export default function DangerZoneTab() {
   const closeToast = () => setToast(null);
 
   const handleDeactivate = async () => {
-    if (!user?.id) return;
-    setLoading(true);
+    if (!user?.id || loading) return;
+    setPendingAction("deactivate");
     try {
       await userService.updateUser(user.id, { isActive: false });
       setToast({
@@ -41,13 +45,13 @@ export default function DangerZoneTab() {
         err instanceof Error ? err.message : "Failed to deactivate account.";
       setToast({ message, type: "error" });
     } finally {
-      setLoading(false);
+      setPendingAction(null);
     }
   };
 
   const handleDeleteAccount = async () => {
-    if (!user?.id) return;
-    setLoading(true);
+    if (!user?.id || loading) return;
+    setPendingAction("delete");
     try {
       await userService.deleteUser(user.id);
       logout();
@@ -58,7 +62,7 @@ export default function DangerZoneTab() {
       setToast({ message, type: "error" });
       setConfirmAccountDelete(false);
     } finally {
-      setLoading(false);
+      setPendingAction(null);
     }
   };
 
@@ -86,9 +90,14 @@ export default function DangerZoneTab() {
           type="button"
           onClick={() => void handleDeactivate()}
           disabled={loading}
-          className="rounded-lg border border-warning/70 px-4 py-2 text-sm font-semibold text-amber-800 hover:bg-warning/10 disabled:opacity-50 disabled:cursor-not-allowed"
+          aria-busy={pendingAction === "deactivate"}
+          className="inline-flex items-center justify-center gap-2 rounded-lg border border-warning/70 px-4 py-2 text-sm font-semibold text-amber-800 hover:bg-warning/10 disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {loading ? "Processing..." : "Deactivate Account"}
+          {pendingAction === "deactivate" ? (
+            <ButtonLoader label="Processing..." />
+          ) : (
+            "Deactivate Account"
+          )}
         </button>
       </DangerCard>
 
@@ -114,7 +123,7 @@ export default function DangerZoneTab() {
         </div>
         <button
           type="button"
-          disabled={!canDeleteJobs}
+          disabled={!canDeleteJobs || loading}
           className="rounded-lg bg-danger px-4 py-2 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-50"
         >
           Delete All Job Posts
@@ -133,7 +142,8 @@ export default function DangerZoneTab() {
         <button
           type="button"
           onClick={() => setConfirmAccountDelete(true)}
-          className="rounded-lg bg-danger px-4 py-2 text-sm font-semibold text-white hover:bg-danger/90"
+          disabled={loading}
+          className="rounded-lg bg-danger px-4 py-2 text-sm font-semibold text-white hover:bg-danger/90 disabled:cursor-not-allowed disabled:opacity-50"
         >
           Delete Account
         </button>
@@ -164,7 +174,8 @@ export default function DangerZoneTab() {
                 <button
                   type="button"
                   onClick={() => setConfirmAccountDelete(false)}
-                  className="rounded-lg border border-slate/25 px-4 py-2 text-sm font-semibold text-midnight hover:bg-surface"
+                  disabled={loading}
+                  className="rounded-lg border border-slate/25 px-4 py-2 text-sm font-semibold text-midnight hover:bg-surface disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Cancel
                 </button>
@@ -172,9 +183,14 @@ export default function DangerZoneTab() {
                   type="button"
                   onClick={() => void handleDeleteAccount()}
                   disabled={loading}
-                  className="rounded-lg bg-danger px-4 py-2 text-sm font-semibold text-white hover:bg-danger/90 disabled:opacity-50 disabled:cursor-not-allowed"
+                  aria-busy={pendingAction === "delete"}
+                  className="inline-flex items-center justify-center gap-2 rounded-lg bg-danger px-4 py-2 text-sm font-semibold text-white hover:bg-danger/90 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  {loading ? "Deleting..." : "I understand, delete everything"}
+                  {pendingAction === "delete" ? (
+                    <ButtonLoader label="Deleting..." />
+                  ) : (
+                    "I understand, delete everything"
+                  )}
                 </button>
               </div>
             </motion.div>

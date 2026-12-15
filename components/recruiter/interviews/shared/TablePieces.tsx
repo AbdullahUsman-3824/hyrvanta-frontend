@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { ChevronDown, Loader2 } from "lucide-react";
+import { ChevronDown } from "lucide-react";
+import { TableSkeleton } from "@/components/ui/TableSkeleton";
 
 export function CandidateCell({
   name,
@@ -81,24 +82,19 @@ export function StatusFilter<T extends string>({
 }
 
 export function TableLoading({ label }: { label: string }) {
-  return (
-    <div className="flex items-center justify-center gap-2 rounded-2xl border border-slate/15 bg-white py-14 text-sm text-slate-600 shadow-sm">
-      <Loader2 className="h-4 w-4 animate-spin" />
-      {label}
-    </div>
-  );
+  return <TableSkeleton rows={5} columns={4} label={label} />;
 }
 
 export function TableEmpty({ label }: { label: string }) {
   return (
-    <div className="rounded-2xl border border-dashed border-slate/25 bg-white py-12 text-center text-sm text-slate-600">
+    <div className="rounded-xl border border-dashed border-slate/25 bg-white py-12 text-center text-sm text-slate-600">
       {label}
     </div>
   );
 }
 
 export const tableWrapperClass =
-  "overflow-x-auto rounded-2xl border border-slate/15 bg-white shadow-sm";
+  "overflow-x-auto rounded-xl border border-slate/10 bg-white";
 export const thClass =
   "px-5 py-3 text-left text-xs font-semibold text-slate-600";
 export const tdClass = "px-5 py-4 align-middle";

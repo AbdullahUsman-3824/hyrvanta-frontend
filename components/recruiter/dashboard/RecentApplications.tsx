@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowRight, FileText, Loader2, User } from "lucide-react";
+import { ArrowRight, FileText, User } from "lucide-react";
 import { useRecruiterDashboard } from "@/components/recruiter/dashboard/RecruiterDashboardData";
+import { Skeleton } from "@/components/ui/Skeleton";
 import type { ApplicationStatus } from "@/types/job.types";
 
 const STATUS_LABELS: Record<ApplicationStatus, string> = {
@@ -77,9 +78,27 @@ export default function RecentApplications() {
       </div>
 
       {isLoading ? (
-        <div className="flex items-center gap-2 text-sm text-slate">
-          <Loader2 className="h-4 w-4 animate-spin text-primary-dark" />
-          Loading recent applications...
+        <div
+          role="status"
+          aria-busy="true"
+          aria-live="polite"
+          className="space-y-3"
+        >
+          <span className="sr-only">Loading recent applications...</span>
+          {Array.from({ length: 4 }).map((_, index) => (
+            <div
+              key={index}
+              aria-hidden="true"
+              className="flex items-center gap-4 rounded-lg border border-gray-200 p-3"
+            >
+              <Skeleton className="h-11 w-11 shrink-0 rounded-full" />
+              <div className="min-w-0 flex-1 space-y-2">
+                <Skeleton className="h-4 w-2/5" />
+                <Skeleton className="h-3 w-3/5" />
+              </div>
+              <Skeleton className="h-9 w-20 shrink-0 rounded-lg" />
+            </div>
+          ))}
         </div>
       ) : error ? (
         <div

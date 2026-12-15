@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AlertCircle, CheckCircle2, Loader2 } from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 
 interface ExpiredInvitationStepProps {
   jobTitle: string;
@@ -87,10 +88,7 @@ export function ExpiredInvitationStep({
             className="mt-5 w-full h-12 bg-primary rounded-xl font-display font-semibold text-white hover:bg-primary/90 transition disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
           >
             {isSubmitting ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                Submitting...
-              </>
+              <ButtonLoader label="Submitting..." />
             ) : (
               "Request New Invitation"
             )}

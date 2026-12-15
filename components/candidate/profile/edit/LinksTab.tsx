@@ -165,7 +165,7 @@ export default function LinksTab() {
           return (
             <div
               key={link.id}
-              className="p-4 border border-slate/20 rounded-xl"
+              className="border-b border-slate/10 pb-4 last:border-b-0 last:pb-0"
             >
               <div className="flex items-start gap-4">
                 {/* Icon */}

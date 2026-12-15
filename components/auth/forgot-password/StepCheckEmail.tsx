@@ -4,10 +4,11 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { MailCheck, ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 
 interface StepCheckEmailProps {
   email: string;
-  onResend: () => void;
+  onResend: () => void | Promise<void>;
   onContinue: () => void;
 }
 
@@ -17,7 +18,9 @@ export default function StepCheckEmail({
   onContinue,
 }: StepCheckEmailProps) {
   const [countdown, setCountdown] = useState(60);
+  const [isResending, setIsResending] = useState(false);
   const canResend = countdown === 0;
+  const isResendDisabled = !canResend || isResending;
 
   useEffect(() => {
     if (countdown > 0) {
@@ -28,10 +31,17 @@ export default function StepCheckEmail({
     }
   }, [countdown]);
 
-  const handleResend = () => {
-    if (canResend) {
+  const handleResend = async () => {
+    if (!canResend || isResending) return;
+
+    setIsResending(true);
+    try {
+      await onResend();
       setCountdown(60);
-      onResend();
+    } catch {
+      // The parent surfaces the failure via toast; keep the timer ready to retry.
+    } finally {
+      setIsResending(false);
     }
   };
 
@@ -114,14 +124,21 @@ export default function StepCheckEmail({
         {/* Resend Email Button */}
         <motion.button
           onClick={handleResend}
-          disabled={!canResend}
-          whileHover={{ scale: canResend ? 1.02 : 1 }}
-          whileTap={{ scale: canResend ? 0.98 : 1 }}
+          disabled={isResendDisabled}
+          whileHover={{ scale: isResendDisabled ? 1 : 1.02 }}
+          whileTap={{ scale: isResendDisabled ? 1 : 0.98 }}
           className="w-full h-11 bg-white border-2 border-primary text-primary font-semibold rounded-lg
             hover:bg-primary/5 transition-colors duration-200
-            disabled:opacity-50 disabled:cursor-not-allowed"
+            disabled:opacity-50 disabled:cursor-not-allowed
+            flex items-center justify-center"
         >
-          {canResend ? "Resend Email" : `Resend in ${countdown}s`}
+          {isResending ? (
+            <ButtonLoader label="Sending..." size="sm" />
+          ) : canResend ? (
+            "Resend Email"
+          ) : (
+            `Resend in ${countdown}s`
+          )}
         </motion.button>
       </div>
 

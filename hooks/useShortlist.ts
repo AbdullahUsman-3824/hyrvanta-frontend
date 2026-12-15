@@ -38,6 +38,13 @@ import type {
 } from "@/lib/types/shortlist.types";
 import type { JobListRecord } from "@/types/job.types";
 
+export type ShortlistAction = "remove" | "manual" | "topN" | "bulk";
+
+export interface ActiveShortlistAction {
+  action: ShortlistAction;
+  targetId?: string;
+}
+
 const EMPTY_STATS: ShortlistStats = {
   totalShortlisted: 0,
   aiSelected: 0,
@@ -83,7 +90,9 @@ export function useShortlist() {
   const [showFinalizeModal, setShowFinalizeModal] = useState(false);
   const [removeConfirmId, setRemoveConfirmId] = useState<string | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
-  const [actionLoading, setActionLoading] = useState(false);
+  const [actionState, setActionState] = useState<ActiveShortlistAction | null>(
+    null,
+  );
   const [isFinalizing, setIsFinalizing] = useState(false);
   /**
    * Set right after a successful finalize call so the UI flips immediately.
@@ -284,24 +293,26 @@ export function useShortlist() {
   // ── Actions ────────────────────────────────────────────────────────
   const handleRemoveFromShortlist = useCallback(
     async (id: string) => {
-      setRemoveConfirmId(null);
-      setActionLoading(true);
+      if (actionState) return;
+      setActionState({ action: "remove", targetId: id });
       try {
         await unshortlistCandidate(id);
         showToast("Candidate moved back to the pool");
+        setRemoveConfirmId(null);
         refresh();
       } catch (error) {
         showToast(errMsg(error) || "Failed to remove candidate", "error");
       } finally {
-        setActionLoading(false);
+        setActionState(null);
       }
     },
-    [refresh, showToast],
+    [actionState, refresh, showToast],
   );
 
   const handleManualShortlist = useCallback(
     async (id: string) => {
-      setActionLoading(true);
+      if (actionState) return;
+      setActionState({ action: "manual", targetId: id });
       try {
         await shortlistCandidate(id);
         showToast("Candidate added to shortlist");
@@ -310,14 +321,15 @@ export function useShortlist() {
       } catch (error) {
         showToast(errMsg(error) || "Failed to shortlist candidate", "error");
       } finally {
-        setActionLoading(false);
+        setActionState(null);
       }
     },
-    [refresh, showToast],
+    [actionState, refresh, showToast],
   );
 
   const handleTopNShortlist = useCallback(async () => {
-    setActionLoading(true);
+    if (actionState) return;
+    setActionState({ action: "topN" });
     try {
       const res = await shortlistTopN(selectedJobId, topNValue);
       if (res.shortlisted > 0) {
@@ -333,13 +345,13 @@ export function useShortlist() {
     } catch (error) {
       showToast(errMsg(error) || "Failed to shortlist top candidates", "error");
     } finally {
-      setActionLoading(false);
+      setActionState(null);
     }
-  }, [refresh, selectedJobId, showToast, topNValue]);
+  }, [actionState, refresh, selectedJobId, showToast, topNValue]);
 
   const handleBulkShortlist = useCallback(async () => {
-    if (selectedRejected.length === 0) return;
-    setActionLoading(true);
+    if (selectedRejected.length === 0 || actionState) return;
+    setActionState({ action: "bulk" });
     try {
       const res = await bulkShortlistCandidates(
         selectedJobId,
@@ -351,9 +363,9 @@ export function useShortlist() {
     } catch (error) {
       showToast(errMsg(error) || "Failed to bulk shortlist", "error");
     } finally {
-      setActionLoading(false);
+      setActionState(null);
     }
-  }, [refresh, selectedJobId, selectedRejected, showToast]);
+  }, [actionState, refresh, selectedJobId, selectedRejected, showToast]);
 
   const handleFinalize = useCallback(async () => {
     if (!selectedJobId || isFinalizing) return;
@@ -430,7 +442,9 @@ export function useShortlist() {
     removeConfirmName,
     sortBy,
     setSortBy,
-    actionLoading,
+    actionLoading: actionState !== null,
+    actionState,
+    refresh,
     toast,
 
     // actions

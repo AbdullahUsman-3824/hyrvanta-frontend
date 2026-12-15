@@ -152,7 +152,7 @@ export default function SavedJobsPage() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex flex-wrap items-center gap-2 rounded-xl bg-white p-3 shadow-sm">
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate/10 pb-3">
         {FILTER_TABS.map((tab) => (
           <button
             key={tab}

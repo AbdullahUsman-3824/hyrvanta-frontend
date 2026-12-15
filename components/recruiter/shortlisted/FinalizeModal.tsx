@@ -1,7 +1,8 @@
 'use client'
 
-import { CheckCircle, AlertTriangle, Loader2 } from 'lucide-react'
+import { CheckCircle, AlertTriangle } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { ButtonLoader } from '@/components/ui/ButtonLoader'
 import type { FinalizeModalProps } from '@/lib/types/shortlist.types'
 
 export default function FinalizeModal({
@@ -50,7 +51,7 @@ export default function FinalizeModal({
           </p>
 
           {/* Stats */}
-          <div className="mt-5 grid grid-cols-4 gap-0 bg-[#F8FAFF] rounded-xl overflow-hidden border border-[#EEF2FF]">
+          <div className="mt-5 grid grid-cols-4">
             {[
               { value: stats.totalShortlisted, label: 'Total', color: 'text-[#1557D8]' },
               { value: stats.aiSelected, label: 'AI', color: 'text-[#00C2D1]' },
@@ -92,10 +93,7 @@ export default function FinalizeModal({
               className="flex-1 h-11 bg-[#00B37E] text-white rounded-xl font-syne text-[14px] font-semibold flex items-center justify-center gap-2 hover:bg-[#009E6E] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {isLoading ? (
-                <>
-                  <Loader2 size={15} className="animate-spin" />
-                  Finalizing...
-                </>
+                <ButtonLoader label="Finalizing..." />
               ) : (
                 <>
                   <CheckCircle size={15} />

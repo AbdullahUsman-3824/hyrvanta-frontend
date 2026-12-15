@@ -84,7 +84,7 @@ export default function Step1BasicInfo({
   }
 
   return (
-    <div className="rounded-xl bg-white p-4 sm:p-6 shadow-sm flex flex-col gap-5 text-midnight">
+    <div className="flex flex-col gap-5 text-midnight">
       {/* Job Title */}
       <div className="flex flex-col gap-1.5">
         <div className="flex items-center justify-between">

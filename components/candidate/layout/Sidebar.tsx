@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
@@ -19,6 +20,7 @@ import {
   X,
 } from "lucide-react";
 import { logout } from "@/repositories/auth.repository";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 
 interface SidebarProps {
   isOpen: boolean;
@@ -130,11 +132,20 @@ function Divider() {
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const pathname = usePathname();
   const router = useRouter();
+  const [isSigningOut, setIsSigningOut] = useState(false);
 
   const handleSignOut = async () => {
-    await logout();
-    onClose();
-    router.push("/login");
+    if (isSigningOut) return;
+    setIsSigningOut(true);
+    try {
+      await logout();
+      onClose();
+      router.push("/login");
+    } catch {
+      // If logout fails, restore the button so the user can retry.
+    } finally {
+      setIsSigningOut(false);
+    }
   };
 
   const sidebarContent = (
@@ -272,15 +283,24 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         <div className="mt-4 border-t border-white/[0.07] pt-3">
           <button
             onClick={handleSignOut}
-            className="w-full flex items-center gap-3 px-2 py-2 rounded-lg cursor-pointer group hover:bg-red-500/10 transition-colors"
+            disabled={isSigningOut}
+            className="w-full flex items-center gap-3 px-2 py-2 rounded-lg cursor-pointer group hover:bg-red-500/10 transition-colors disabled:cursor-not-allowed disabled:opacity-70"
           >
-            <LogOut
-              size={16}
-              className="text-[#E63946] opacity-50 group-hover:opacity-100 transition-opacity"
-            />
-            <span className="text-[#5a7a90] text-sm group-hover:text-[#E63946] transition-colors">
-              Logout
-            </span>
+            {isSigningOut ? (
+              <span className="text-[#E63946] text-sm">
+                <ButtonLoader label="Logging out..." />
+              </span>
+            ) : (
+              <>
+                <LogOut
+                  size={16}
+                  className="text-[#E63946] opacity-50 group-hover:opacity-100 transition-opacity"
+                />
+                <span className="text-[#5a7a90] text-sm group-hover:text-[#E63946] transition-colors">
+                  Logout
+                </span>
+              </>
+            )}
           </button>
         </div>
       </nav>

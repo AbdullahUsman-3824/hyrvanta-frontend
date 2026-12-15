@@ -82,7 +82,7 @@ function PortfolioLinkItem({
       initial={{ opacity: 0, x: -10 }}
       animate={{ opacity: 1, x: 0 }}
       transition={{ duration: 0.2, delay: index * 0.05 }}
-      className="flex items-center gap-3 p-3 border border-slate/10 rounded-lg hover:border-primary/50 hover:shadow-sm transition-all group"
+      className="flex items-center gap-3 p-3 rounded-lg hover:bg-surface transition-colors group"
     >
       <div
         className="w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0"
@@ -123,7 +123,7 @@ export default function PortfolioSection() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.6 }}
-      className="bg-white rounded-xl p-6 border border-slate/10"
+      className="border-b border-slate/10 pb-6"
     >
       <div className="flex items-center justify-between mb-4">
         <h2 className="font-display text-lg font-semibold text-midnight">

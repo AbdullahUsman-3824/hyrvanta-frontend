@@ -238,7 +238,7 @@ export default function ExploreJobsPage() {
   return (
     <div className="space-y-6">
       {/* Search Bar */}
-      <div className="rounded-xl bg-gradient-to-r from-primary/5 via-cyan/5 to-primary/5 p-6">
+      <div>
         <SearchBar onSearch={handleSearch} />
       </div>
 
@@ -256,7 +256,7 @@ export default function ExploreJobsPage() {
         {/* Results Area */}
         <div className="space-y-4">
           {/* Results Header */}
-          <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-4 shadow-sm">
+          <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate/10 pb-4">
             <div className="flex items-center gap-3">
               <h2 className="font-display text-lg font-semibold text-midnight">
                 {totalJobs} jobs found
@@ -391,7 +391,7 @@ export default function ExploreJobsPage() {
 
           {/* Pagination */}
           {totalPages > 1 && (
-            <div className="flex flex-col items-center gap-4 rounded-xl bg-white p-4 shadow-sm">
+            <div className="flex flex-col items-center gap-4 border-t border-slate/10 pt-4">
               <p className="text-sm text-slate">
                 Showing {startIndex + 1}–{endIndex} of {totalJobs} jobs
               </p>

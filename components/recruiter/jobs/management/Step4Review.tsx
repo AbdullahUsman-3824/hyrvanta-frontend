@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Edit3, Rocket, Save, Loader2, X } from "lucide-react";
+import { Edit3, Rocket, Save, X } from "lucide-react";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 import type { JobPostFormData } from "@/types/job.types";
 
 interface Step4ReviewProps {
@@ -11,6 +12,7 @@ interface Step4ReviewProps {
   onPublish: () => void;
   onSaveDraft: () => void;
   isSubmitting?: boolean;
+  submittingAction?: "publish" | "draft" | null;
   error?: string | null;
 }
 
@@ -27,9 +29,12 @@ export default function Step4Review({
   onPublish,
   onSaveDraft,
   isSubmitting = false,
+  submittingAction = null,
   error = null,
 }: Step4ReviewProps) {
   const [showPublishConfirm, setShowPublishConfirm] = useState(false);
+  const publishPending = isSubmitting && submittingAction !== "draft";
+  const draftPending = isSubmitting && submittingAction !== "publish";
 
   const selectedSkills = data.skills ?? [];
   const enableAutoShortlist = data.enableAutoShortlisting;
@@ -49,7 +54,7 @@ export default function Step4Review({
 
   return (
     <div className="space-y-6">
-      <div className="rounded-xl bg-white p-6 shadow-sm">
+      <div className="border-b border-slate/10 pb-6">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="font-syne text-lg font-semibold text-midnight">
             Job Overview
@@ -57,7 +62,8 @@ export default function Step4Review({
           <button
             type="button"
             onClick={() => onEditStep(1)}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-primary-dark"
+            disabled={isSubmitting}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Edit3 className="h-4 w-4" /> Edit
           </button>
@@ -88,7 +94,7 @@ export default function Step4Review({
         </div>
       </div>
 
-      <div className="rounded-xl bg-white p-6 shadow-sm">
+      <div className="border-b border-slate/10 pb-6">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="font-syne text-lg font-semibold text-midnight">
             Requirements &amp; Description
@@ -96,7 +102,8 @@ export default function Step4Review({
           <button
             type="button"
             onClick={() => onEditStep(2)}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-primary-dark"
+            disabled={isSubmitting}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Edit3 className="h-4 w-4" /> Edit
           </button>
@@ -170,7 +177,7 @@ export default function Step4Review({
         </div>
       </div>
 
-      <div className="rounded-xl bg-white p-6 shadow-sm">
+      <div className="border-b border-slate/10 pb-6">
         <div className="mb-4 flex items-center justify-between">
           <h3 className="font-syne text-lg font-semibold text-midnight">
             AI Settings
@@ -178,7 +185,8 @@ export default function Step4Review({
           <button
             type="button"
             onClick={() => onEditStep(3)}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-primary-dark"
+            disabled={isSubmitting}
+            className="inline-flex items-center gap-2 text-sm font-semibold text-primary-dark disabled:cursor-not-allowed disabled:opacity-50"
           >
             <Edit3 className="h-4 w-4" /> Edit
           </button>
@@ -213,7 +221,7 @@ export default function Step4Review({
 
       <div className="grid gap-4 md:grid-cols-2">
         {/* Publish Now - primary action */}
-        <div className="rounded-xl bg-primary p-6 text-midnight shadow-sm">
+        <div className="rounded-xl bg-primary p-6 text-midnight">
           <div className="flex items-center gap-2">
             <Rocket className="h-5 w-5" />
             <h4 className="font-syne text-lg font-semibold">Publish Now</h4>
@@ -230,13 +238,16 @@ export default function Step4Review({
             disabled={isSubmitting}
             className="mt-4 inline-flex items-center gap-2 rounded-lg bg-white px-4 py-2 text-sm font-semibold text-primary-dark hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
-            {isSubmitting ? "Publishing..." : "Publish Job Post"}
+            {publishPending ? (
+              <ButtonLoader label="Publishing..." />
+            ) : (
+              "Publish Job Post"
+            )}
           </button>
         </div>
 
         {/* Save as Draft - secondary action */}
-        <div className="rounded-xl border border-slate/20 bg-white p-6 shadow-sm">
+        <div className="rounded-xl border border-slate/10 bg-white p-6">
           <div className="flex items-center gap-2">
             <Save className="h-5 w-5 text-primary-dark" />
             <h4 className="font-syne text-lg font-semibold text-midnight">
@@ -253,8 +264,11 @@ export default function Step4Review({
             disabled={isSubmitting}
             className="mt-4 inline-flex items-center gap-2 rounded-lg border border-primary px-4 py-2 text-sm font-semibold text-primary-dark hover:bg-primary/5 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {isSubmitting && <Loader2 className="h-4 w-4 animate-spin" />}
-            {isSubmitting ? "Saving..." : "Save as Draft"}
+            {draftPending ? (
+              <ButtonLoader label="Saving..." />
+            ) : (
+              "Save as Draft"
+            )}
           </button>
         </div>
       </div>
@@ -314,7 +328,8 @@ export default function Step4Review({
               <button
                 type="button"
                 onClick={handleConfirmPublish}
-                className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-midnight hover:bg-primary/90"
+                disabled={isSubmitting}
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-midnight hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Rocket className="h-4 w-4" /> Yes, publish
               </button>

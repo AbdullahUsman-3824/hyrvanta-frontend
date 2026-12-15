@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 import InterviewRoom from "@/components/interview/candidate/room/InterviewRoom";
+import { PageLoader } from "@/components/ui/PageLoader";
 import { InterviewApiError } from "@/lib/interview-client";
 import { saveInterviewInfo } from "@/lib/interview/infoStore";
 import { interviewSessionService } from "@/services/interview-session.service";
@@ -67,6 +68,7 @@ export function InterviewSetupScreen({
     useState<InvitationExpiredPreview | null>(null);
   const [inviteLoading, setInviteLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+  const [reloadKey, setReloadKey] = useState(0);
 
   // Expired invitation extension request state
   const [extensionSubmitting, setExtensionSubmitting] = useState(false);
@@ -97,6 +99,7 @@ export function InterviewSetupScreen({
 
     async function loadPreview() {
       setInviteLoading(true);
+      setLoadError("");
 
       if (!token) {
         setLoadError("This interview link is invalid. Please use the link from your email.");
@@ -158,7 +161,7 @@ export function InterviewSetupScreen({
       active = false;
       stopStream();
     };
-  }, [interviewId, token, stopStream]);
+  }, [interviewId, token, stopStream, reloadKey]);
 
   // ── Send code (request OTP) ────────────────────────────────────
   const handleSendCode = useCallback(async () => {
@@ -363,12 +366,12 @@ export function InterviewSetupScreen({
   // ── Loading state ───────────────────────────────────────────────
   if (inviteLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#0F172A] px-4 text-white">
-        <div className="rounded-2xl border border-white/10 bg-slate-900/80 px-6 py-5 text-center shadow-2xl">
-          <p className="text-lg font-semibold">
-            Loading your interview invite…
-          </p>
-        </div>
+      <div className="min-h-screen bg-[#0F172A]">
+        <PageLoader
+          label="Loading your interview invite…"
+          description="Checking your invitation and session details."
+          className="[&_p]:text-white [&_p:last-child]:text-white/60"
+        />
       </div>
     );
   }
@@ -420,6 +423,13 @@ export function InterviewSetupScreen({
           <p className="text-white/50 text-sm mt-2">
             If the problem persists, please contact the recruiter.
           </p>
+          <button
+            type="button"
+            onClick={() => setReloadKey((current) => current + 1)}
+            className="mt-5 w-full h-11 bg-primary rounded-xl text-white font-semibold hover:bg-primary/90 transition"
+          >
+            Try again
+          </button>
         </div>
       </div>
     );

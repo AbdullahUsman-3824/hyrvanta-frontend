@@ -23,7 +23,7 @@ export default function NotificationGroup({
   return (
     <motion.section
       layout
-      className="space-y-4 rounded-2xl bg-white/60 p-4 shadow-sm shadow-midnight/5"
+      className="space-y-4"
     >
       <div className="flex items-center gap-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-slate">
         <div className="h-px flex-1 bg-slate/30" />

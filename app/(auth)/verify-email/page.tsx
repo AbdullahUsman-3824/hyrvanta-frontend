@@ -4,9 +4,11 @@ import { FormEvent, Suspense, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { motion } from "framer-motion";
-import { Loader2, MailCheck } from "lucide-react";
+import { MailCheck } from "lucide-react";
 import LeftPanel from "@/components/auth/LeftPanel";
 import FormInput from "@/components/ui/FormInput";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
+import { PageLoader } from "@/components/ui/PageLoader";
 import Toast from "@/components/ui/Toast";
 import { authService } from "@/services/auth.service";
 
@@ -213,10 +215,7 @@ function VerifyEmailContent() {
                   flex items-center justify-center space-x-2"
               >
                 {isVerifying ? (
-                  <>
-                    <Loader2 className="w-5 h-5 animate-spin" />
-                    <span>Verifying...</span>
-                  </>
+                  <ButtonLoader label="Verifying..." size="sm" />
                 ) : (
                   <span>Verify Email</span>
                 )}
@@ -228,11 +227,15 @@ function VerifyEmailContent() {
                 disabled={countdown > 0 || isResending}
                 className="w-full text-sm text-primary font-semibold hover:text-primary/80 disabled:text-slate disabled:cursor-not-allowed transition-colors"
               >
-                {isResending
-                  ? "Resending..."
-                  : countdown > 0
-                    ? `Resend OTP in ${countdown}s`
-                    : "Resend OTP"}
+                {isResending ? (
+                  <span className="inline-flex items-center justify-center gap-2">
+                    <ButtonLoader label="Resending..." size="sm" />
+                  </span>
+                ) : countdown > 0 ? (
+                  `Resend OTP in ${countdown}s`
+                ) : (
+                  "Resend OTP"
+                )}
               </button>
 
               <div className="text-center text-sm text-slate">
@@ -261,13 +264,7 @@ function VerifyEmailContent() {
 
 export default function VerifyEmailPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="flex min-h-screen items-center justify-center">
-          Loading...
-        </div>
-      }
-    >
+    <Suspense fallback={<PageLoader label="Loading..." />}>
       <VerifyEmailContent />
     </Suspense>
   );

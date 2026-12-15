@@ -2,6 +2,7 @@
 
 import { ScanSearch, User, X } from "lucide-react";
 import { motion } from "framer-motion";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 import {
   getCardBorderClass,
   getScoreBadgeClasses,
@@ -10,12 +11,18 @@ import {
 import { SOURCE_LABELS } from "@/lib/constants/shortlist.constants";
 import type { ShortlistedCardProps } from "@/lib/types/shortlist.types";
 
+interface ShortlistedCardExtendedProps extends ShortlistedCardProps {
+  index?: number;
+  isRemoving?: boolean;
+}
+
 export default function ShortlistedCard({
   candidate,
   onRemove,
   isFinalized,
   index = 0,
-}: ShortlistedCardProps & { index?: number }) {
+  isRemoving = false,
+}: ShortlistedCardExtendedProps) {
   const borderClass = getCardBorderClass(candidate.source);
   const scoreBadge = getScoreBadgeClasses(candidate.matchScore);
   const sourceBadge = getSourceBadgeClasses(candidate.source);
@@ -93,11 +100,18 @@ export default function ShortlistedCard({
         {!isFinalized && (
           <button
             onClick={() => onRemove(candidate.id)}
-            className="flex items-center gap-1 text-[#4A5568] text-[11px] px-2 py-1 rounded-lg hover:bg-[#FFF0F0] hover:text-[#E63946] transition duration-150"
+            disabled={isRemoving}
+            className="flex items-center gap-1 text-[#4A5568] text-[11px] px-2 py-1 rounded-lg hover:bg-[#FFF0F0] hover:text-[#E63946] transition duration-150 disabled:cursor-not-allowed disabled:opacity-60"
             aria-label={`Remove ${candidate.name}`}
           >
-            <X size={11} />
-            Remove
+            {isRemoving ? (
+              <ButtonLoader label="Removing..." />
+            ) : (
+              <>
+                <X size={11} />
+                Remove
+              </>
+            )}
           </button>
         )}
       </div>

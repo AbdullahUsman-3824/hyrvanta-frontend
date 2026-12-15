@@ -77,7 +77,7 @@ export default function NotificationsTab() {
       {preferenceGroups.map((group) => (
         <section
           key={group.id}
-          className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5"
+          className="border-b border-slate/10 pb-6 last:border-b-0 last:pb-0"
         >
           <div className="space-y-4">
             <div>
@@ -100,7 +100,7 @@ export default function NotificationsTab() {
               ))}
             </div>
 
-            <div className="rounded-xl border border-slate/20 p-4">
+            <div className="rounded-xl bg-surface p-4">
               <p className="text-sm font-semibold text-midnight">Delivery Method</p>
               <div className="mt-3 grid gap-2 md:grid-cols-4">
                 {deliveryOptions.map((option) => (

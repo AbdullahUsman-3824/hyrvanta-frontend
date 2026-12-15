@@ -2,8 +2,9 @@
 
 import { useState, FormEvent } from "react";
 import { motion } from "framer-motion";
-import { KeyRound, Lock, ShieldCheck, Loader2 } from "lucide-react";
+import { KeyRound, Lock, ShieldCheck } from "lucide-react";
 import FormInput from "@/components/ui/FormInput";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 import PasswordStrength from "./PasswordStrength";
 import PasswordRequirements from "./PasswordRequirements";
 
@@ -226,10 +227,7 @@ export default function StepResetPassword({
             flex items-center justify-center space-x-2"
         >
           {isLoading ? (
-            <>
-              <Loader2 className="w-5 h-5 animate-spin" />
-              <span>Resetting...</span>
-            </>
+            <ButtonLoader label="Resetting..." size="sm" />
           ) : (
             <span>Reset Password</span>
           )}

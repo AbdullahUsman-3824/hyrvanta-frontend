@@ -64,7 +64,7 @@ export default function JobCard({
 
   return (
     <motion.div
-      className="group relative rounded-xl border border-slate/15 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-primary hover:shadow-lg"
+      className="group relative rounded-xl border border-slate/10 bg-white p-5 shadow-sm transition-all hover:-translate-y-1 hover:border-primary hover:shadow-lg"
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -4 }}

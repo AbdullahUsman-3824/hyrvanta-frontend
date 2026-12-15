@@ -2,14 +2,20 @@
 
 import { Trash2 } from 'lucide-react'
 import { motion, AnimatePresence } from 'framer-motion'
+import { ButtonLoader } from '@/components/ui/ButtonLoader'
 import type { RemoveConfirmModalProps } from '@/lib/types/shortlist.types'
+
+interface RemoveConfirmModalExtendedProps extends RemoveConfirmModalProps {
+  isLoading?: boolean
+}
 
 export default function RemoveConfirmModal({
   candidateId,
   candidateName,
   onConfirm,
   onCancel,
-}: RemoveConfirmModalProps) {
+  isLoading = false,
+}: RemoveConfirmModalExtendedProps) {
   if (!candidateId) return null
 
   return (
@@ -20,7 +26,9 @@ export default function RemoveConfirmModal({
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4"
-        onClick={onCancel}
+        onClick={() => {
+          if (!isLoading) onCancel()
+        }}
       >
         <motion.div
           key="remove-card"
@@ -47,15 +55,21 @@ export default function RemoveConfirmModal({
           <div className="mt-5 flex gap-2.5">
             <button
               onClick={onCancel}
-              className="flex-1 h-10 bg-white border border-[#E2E8F0] rounded-xl text-[#4A5568] text-[13px] hover:border-[#CBD5E1] hover:text-[#0D1B2A] transition-colors"
+              disabled={isLoading}
+              className="flex-1 h-10 bg-white border border-[#E2E8F0] rounded-xl text-[#4A5568] text-[13px] hover:border-[#CBD5E1] hover:text-[#0D1B2A] transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Cancel
             </button>
             <button
               onClick={() => onConfirm(candidateId)}
-              className="flex-1 h-10 bg-[#E63946] text-white rounded-xl text-[13px] font-medium hover:bg-[#CC2F3B] transition-colors"
+              disabled={isLoading}
+              className="flex-1 h-10 bg-[#E63946] text-white rounded-xl text-[13px] font-medium hover:bg-[#CC2F3B] transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              Remove
+              {isLoading ? (
+                <ButtonLoader label="Removing..." className="justify-center" />
+              ) : (
+                'Remove'
+              )}
             </button>
           </div>
         </motion.div>

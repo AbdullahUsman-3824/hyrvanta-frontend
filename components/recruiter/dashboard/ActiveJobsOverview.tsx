@@ -1,9 +1,10 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { formatJobStatus } from "@/repositories/job.repository";
 import { useRecruiterDashboard } from "@/components/recruiter/dashboard/RecruiterDashboardData";
+import { Skeleton } from "@/components/ui/Skeleton";
 
 export default function ActiveJobsOverview() {
   const router = useRouter();
@@ -27,9 +28,31 @@ export default function ActiveJobsOverview() {
       </div>
 
       {isLoading ? (
-        <div className="flex items-center gap-2 text-sm text-slate">
-          <Loader2 className="h-4 w-4 animate-spin text-primary-dark" />
-          Loading active jobs...
+        <div
+          role="status"
+          aria-busy="true"
+          aria-live="polite"
+          className="space-y-4"
+        >
+          <span className="sr-only">Loading active jobs...</span>
+          {Array.from({ length: 3 }).map((_, index) => (
+            <div
+              key={index}
+              aria-hidden="true"
+              className="rounded-lg border border-gray-200 p-4"
+            >
+              <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex-1 space-y-2">
+                  <Skeleton className="h-5 w-1/2" />
+                  <Skeleton className="h-3 w-1/3" />
+                </div>
+                <div className="flex gap-2">
+                  <Skeleton className="h-9 w-16 rounded-lg" />
+                  <Skeleton className="h-9 w-20 rounded-lg" />
+                </div>
+              </div>
+            </div>
+          ))}
         </div>
       ) : loadError ? (
         <div
@@ -50,7 +73,7 @@ export default function ActiveJobsOverview() {
           {visibleJobs.map((job) => (
             <div
               key={job.id}
-              className="rounded-lg border border-gray-200 p-4 transition hover:border-primary/30 hover:shadow-md"
+              className="rounded-lg border border-gray-200 p-4 transition hover:border-primary/40"
             >
               <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
                 <div className="flex-1 space-y-2">

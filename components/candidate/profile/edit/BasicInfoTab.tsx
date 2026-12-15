@@ -236,7 +236,7 @@ export default function BasicInfoTab() {
       </div>
 
       {/* Open to Work Toggle */}
-      <div className="flex items-center justify-between p-4 border border-slate/30 rounded-lg">
+      <div className="flex items-center justify-between p-4 bg-surface rounded-lg">
         <div>
           <p className="text-sm font-medium text-midnight">Open to Work</p>
           <p className="text-xs text-slate mt-0.5">

@@ -171,7 +171,7 @@ export default function SkillsTab() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, height: 0 }}
-                className="p-6 border border-slate/20 rounded-xl space-y-4"
+                className="border-b border-slate/10 pb-6 space-y-4 last:border-b-0 last:pb-0"
               >
                 {/* Header */}
                 <div className="flex items-center justify-between">

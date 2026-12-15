@@ -5,6 +5,7 @@ import { useAppSelector } from "@/store/hooks";
 import { authRepository } from "@/repositories/auth.repository";
 import { userService } from "@/services/user.service";
 import Toast from "@/components/ui/Toast";
+import ButtonLoader from "@/components/ui/ButtonLoader";
 
 type ToastState = {
   message: string;
@@ -46,7 +47,7 @@ export default function AccountTab() {
   }, [user]);
 
   const handleSave = async () => {
-    if (!user?.id) return;
+    if (!user?.id || saving) return;
     setSaving(true);
     try {
       await userService.updateUser(user.id, {
@@ -75,7 +76,7 @@ export default function AccountTab() {
         />
       )}
 
-      <section className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5">
+      <section className="border-b border-slate/20 pb-4">
         <div className="flex items-center gap-4">
           <div
             aria-hidden="true"
@@ -95,7 +96,7 @@ export default function AccountTab() {
       </section>
 
       <form
-        className="rounded-2xl bg-white p-6 shadow-sm shadow-midnight/5"
+        className="pb-2"
         onSubmit={(event) => {
           event.preventDefault();
           void handleSave();
@@ -142,9 +143,10 @@ export default function AccountTab() {
           <button
             type="submit"
             disabled={saving}
-            className="rounded-lg bg-primary px-6 py-2 text-sm font-semibold text-midnight transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
+            aria-busy={saving}
+            className="inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-6 py-2 text-sm font-semibold text-midnight transition-colors hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {saving ? "Saving…" : "Save changes"}
+            {saving ? <ButtonLoader label="Saving..." /> : "Save changes"}
           </button>
         </div>
       </form>

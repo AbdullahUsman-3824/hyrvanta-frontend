@@ -20,6 +20,9 @@ import { authRepository } from "@/repositories/auth.repository";
 import { useAppSelector } from "@/store/hooks";
 import { userService } from "@/services/user.service";
 import Toast from "@/components/ui/Toast";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
+import { ProgressBar } from "@/components/ui/ProgressBar";
+import { ProfileSkeleton } from "@/components/ui/ProfileSkeleton";
 
 type TabId = "company" | "recruiter" | "branding";
 
@@ -55,6 +58,9 @@ export default function EditProfileContent() {
     useUpdateCompanyMutation();
 
   const [isSaving, setIsSaving] = useState(false);
+  const [isProfileLoading, setIsProfileLoading] = useState(true);
+  const [profileError, setProfileError] = useState<string | null>(null);
+  const [recruiterReloadKey, setRecruiterReloadKey] = useState(0);
   const [toast, setToast] = useState<{
     message: string;
     type: "success" | "error" | "info";
@@ -92,9 +98,14 @@ export default function EditProfileContent() {
   const [currentBannerUrl, setCurrentBannerUrl] = useState<string | null>(null);
 
   useEffect(() => {
+    let isActive = true;
+
     const fetchProfile = async () => {
+      setIsProfileLoading(true);
+      setProfileError(null);
       try {
         const profile = await authRepository.getProfile();
+        if (!isActive) return;
 
         const nameParts = (profile.fullName ?? "")
           .trim()
@@ -108,13 +119,21 @@ export default function EditProfileContent() {
           email: profile.email ?? "",
         });
       } catch (error) {
+        if (!isActive) return;
         console.error("Failed to fetch data:", error);
+        setProfileError("Failed to load profile data.");
         setToast({ message: "Failed to load profile data.", type: "error" });
+      } finally {
+        if (isActive) setIsProfileLoading(false);
       }
     };
 
     void fetchProfile();
-  }, []);
+
+    return () => {
+      isActive = false;
+    };
+  }, [recruiterReloadKey]);
 
   // Fill the form once from the first company. Done during render so later
   // refetches never overwrite unsaved edits.
@@ -144,6 +163,8 @@ export default function EditProfileContent() {
   }, [companies, router]);
 
   const handleSave = async () => {
+    if (isSaving || isUpdating) return;
+
     if (!companyId) {
       setToast({
         message: "Company not found. Please set up your company first.",
@@ -273,6 +294,9 @@ export default function EditProfileContent() {
             onChange={(patch) =>
               setRecruiterData((prev) => ({ ...prev, ...patch }))
             }
+            isLoading={isProfileLoading}
+            error={profileError}
+            onRetry={() => setRecruiterReloadKey((key) => key + 1)}
           />
         );
       case "branding":
@@ -291,13 +315,24 @@ export default function EditProfileContent() {
     }
   };
 
-  if (isCompanyLoading) {
+  if (isCompanyLoading && !companies) {
     return (
-      <div className="min-h-screen bg-surface flex items-center justify-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary"></div>
+      <div className="min-h-screen bg-surface">
+        <div className="max-w-4xl mx-auto p-6">
+          <div className="rounded-xl border border-slate/10 bg-white p-6">
+            <ProfileSkeleton
+              sections={2}
+              label="Loading company profile..."
+            />
+          </div>
+        </div>
       </div>
     );
   }
+
+  const isPending = isSaving || isUpdating;
+  const hasPendingFiles =
+    !!logoFile || !!bannerFile || verificationDocuments.length > 0;
 
   return (
     <div className="min-h-screen bg-surface">
@@ -320,14 +355,15 @@ export default function EditProfileContent() {
         </div>
 
         {/* Tabs */}
-        <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-          <div className="border-b border-gray-200 bg-surface/50">
+        <div>
+          <div className="border-b border-gray-200">
             <div className="flex overflow-x-auto">
               {TABS.map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`relative px-6 py-4 text-sm font-medium whitespace-nowrap transition-colors ${activeTab === tab.id
+                  disabled={isPending}
+                  className={`relative px-6 py-4 text-sm font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${activeTab === tab.id
                       ? "text-primary-dark"
                       : "text-slate hover:text-midnight"
                     }`}
@@ -349,7 +385,7 @@ export default function EditProfileContent() {
             </div>
           </div>
 
-          <div className="p-8">
+          <div className="py-6">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
@@ -366,44 +402,30 @@ export default function EditProfileContent() {
       </div>
 
       {/* Action Bar */}
-      <div className="max-w-4xl mx-auto mt-6 mb-6 px-6">
-        <div className="rounded-2xl border border-gray-200 bg-white px-6 py-4 shadow-lg">
+      <div className="max-w-4xl mx-auto pb-6 px-6">
+        <div className="border-t border-gray-200 pt-4">
+          {isPending && hasPendingFiles && (
+            <ProgressBar
+              label="Uploading files..."
+              size="sm"
+              className="mb-3"
+            />
+          )}
           <div className="flex items-center justify-between">
             <button
               onClick={handleDiscard}
-              className="px-5 py-2.5 text-red-500 hover:bg-red-50 rounded-lg font-medium text-sm transition-colors"
+              disabled={isPending}
+              className="px-5 py-2.5 text-red-500 hover:bg-red-50 rounded-lg font-medium text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50"
             >
               Discard Changes
             </button>
             <button
               onClick={handleSave}
-              disabled={isSaving || isUpdating}
+              disabled={isPending}
               className="flex items-center gap-2 px-6 py-2.5 bg-primary hover:bg-primary/80 disabled:bg-gray-300 disabled:cursor-not-allowed text-midnight rounded-lg font-medium text-sm transition-colors min-w-32.5 justify-center"
             >
-              {isSaving || isUpdating ? (
-                <>
-                  <svg
-                    className="animate-spin h-4 w-4 text-white"
-                    xmlns="http://www.w3.org/2000/svg"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                  >
-                    <circle
-                      className="opacity-25"
-                      cx="12"
-                      cy="12"
-                      r="10"
-                      stroke="currentColor"
-                      strokeWidth="4"
-                    />
-                    <path
-                      className="opacity-75"
-                      fill="currentColor"
-                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                    />
-                  </svg>
-                  Saving...
-                </>
+              {isPending ? (
+                <ButtonLoader label="Saving..." />
               ) : (
                 "Save Changes"
               )}

@@ -2,6 +2,8 @@
 
 import { useEffect, useRef } from 'react'
 import { Camera, Mic, CheckCircle, XCircle } from 'lucide-react'
+import { ButtonLoader } from '@/components/ui/ButtonLoader'
+import { Spinner } from '@/components/ui/Spinner'
 
 export type CheckStatus = 'pending' | 'ok' | 'fail'
 
@@ -22,9 +24,24 @@ interface DeviceStepProps {
   onContinue: () => void
 }
 
-function StatusIcon({ status }: { status: CheckStatus }) {
+function StatusIcon({
+  status,
+  isChecking,
+}: {
+  status: CheckStatus
+  isChecking?: boolean
+}) {
   if (status === 'ok') return <span className="text-success text-sm">✓</span>
   if (status === 'fail') return <span className="text-red-400 text-sm">✗</span>
+  if (isChecking)
+    return (
+      <Spinner
+        size="sm"
+        decorative
+        label="Checking device"
+        className="text-white/60"
+      />
+    )
   return <span className="text-white/30 text-sm">○</span>
 }
 
@@ -68,7 +85,16 @@ export function DeviceStep({
           />
         ) : (
           <div className="w-full h-44 rounded-xl border-2 border-white/10 bg-gray-900 flex items-center justify-center">
-            <Camera className="text-gray-500 w-10 h-10" />
+            {isChecking ? (
+              <Spinner
+                size="lg"
+                decorative
+                label="Requesting camera access"
+                className="text-white/60"
+              />
+            ) : (
+              <Camera className="text-gray-500 w-10 h-10" />
+            )}
           </div>
         )}
         <p className="text-white/40 text-xs text-center mt-2">Camera Preview</p>
@@ -86,7 +112,7 @@ export function DeviceStep({
                 <Icon className="text-white/60 w-3.5 h-3.5" />
               </span>
               <span className="text-white/80 text-sm flex-1">{label}</span>
-              <StatusIcon status={s} />
+              <StatusIcon status={s} isChecking={isChecking} />
             </li>
           ))}
         </ul>
@@ -98,9 +124,13 @@ export function DeviceStep({
             type="button"
             onClick={onCheck}
             disabled={isChecking}
-            className="mt-4 w-full bg-primary rounded-xl h-10 text-white text-sm hover:bg-primary/90 transition disabled:opacity-50"
+            className="mt-4 w-full inline-flex items-center justify-center gap-2 bg-primary rounded-xl h-10 text-white text-sm hover:bg-primary/90 transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {isChecking ? 'Checking...' : 'Check Camera & Microphone'}
+            {isChecking ? (
+              <ButtonLoader label="Checking..." />
+            ) : (
+              'Check Camera & Microphone'
+            )}
           </button>
         )}
 

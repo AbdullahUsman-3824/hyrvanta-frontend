@@ -1,7 +1,9 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { Check, Info, Loader2, Send } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { Check, Info, Send } from "lucide-react";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
+import { TableSkeleton } from "@/components/ui/TableSkeleton";
 import { interviewService } from "@/services/interview.service";
 import type {
   EligibleCandidate,
@@ -12,7 +14,6 @@ import {
   JobCell,
   StatusFilter,
   TableEmpty,
-  TableLoading,
   tableWrapperClass,
   tdClass,
   thClass,
@@ -90,11 +91,13 @@ function InviteButton({
         className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-semibold text-white transition disabled:cursor-not-allowed disabled:opacity-60 ${tone}`}
       >
         {isSending ? (
-          <Loader2 className="h-4 w-4 animate-spin" />
+          <ButtonLoader label="Sending..." />
         ) : (
-          <Send className="h-4 w-4" />
+          <>
+            <Send className="h-4 w-4" />
+            {isResend ? "Resend" : "Send"}
+          </>
         )}
-        {isSending ? "Sending…" : isResend ? "Resend" : "Send"}
       </button>
 
       {isResend && (
@@ -118,6 +121,8 @@ export default function PendingInterviewsTab({
 }: PendingInterviewsTabProps) {
   const [candidates, setCandidates] = useState<EligibleCandidate[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
   const [filter, setFilter] = useState<PendingFilter>("ALL");
   const [sendingIds, setSendingIds] = useState<Record<string, boolean>>({});
 
@@ -127,16 +132,19 @@ export default function PendingInterviewsTab({
     interviewService
       .listEligibleCandidates()
       .then((items) => {
-        if (active) setCandidates(items);
+        if (active) {
+          setCandidates(items);
+          setLoadError(null);
+        }
       })
       .catch((error: unknown) => {
         if (active) {
-          onToast(
+          const message =
             error instanceof Error
               ? error.message
-              : "Unable to load interviews.",
-            "error",
-          );
+              : "Unable to load interviews.";
+          setLoadError(message);
+          onToast(message, "error");
         }
       })
       .finally(() => {
@@ -146,7 +154,13 @@ export default function PendingInterviewsTab({
     return () => {
       active = false;
     };
-  }, [onToast]);
+  }, [onToast, reloadKey]);
+
+  const retryLoad = useCallback(() => {
+    setIsLoading(true);
+    setLoadError(null);
+    setReloadKey((prev) => prev + 1);
+  }, []);
 
   const rows = useMemo(
     () =>
@@ -207,7 +221,18 @@ export default function PendingInterviewsTab({
       </div>
 
       {isLoading ? (
-        <TableLoading label="Loading interviews…" />
+        <TableSkeleton rows={6} columns={3} label="Loading interviews…" />
+      ) : loadError && candidates.length === 0 ? (
+        <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-[#E63946]/30 bg-white px-5 py-10 text-center">
+          <p className="text-sm font-medium text-[#B42332]">{loadError}</p>
+          <button
+            type="button"
+            onClick={retryLoad}
+            className="rounded-lg border border-slate/20 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+          >
+            Retry
+          </button>
+        </div>
       ) : rows.length === 0 ? (
         <TableEmpty label="No applications match this status." />
       ) : (

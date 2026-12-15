@@ -12,6 +12,7 @@ import {
   Building2,
 } from "lucide-react";
 import { Job } from "@/components/candidate/jobs/JobCard";
+import { ButtonLoader } from "@/components/ui/ButtonLoader";
 
 interface SavedJobCardProps {
   job: Job & {
@@ -19,7 +20,7 @@ interface SavedJobCardProps {
     deadline?: string;
     isClosed?: boolean;
   };
-  onRemove?: (jobId: string) => void;
+  onRemove?: (jobId: string) => void | Promise<void>;
   onApply?: (jobId: string) => void;
   onViewDetails?: (jobId: string) => void;
 }
@@ -31,14 +32,21 @@ export default function SavedJobCard({
   onViewDetails,
 }: SavedJobCardProps) {
   const [showRemoveConfirm, setShowRemoveConfirm] = useState(false);
+  const [isRemoving, setIsRemoving] = useState(false);
 
   const handleRemoveClick = () => {
     setShowRemoveConfirm(true);
   };
 
-  const handleConfirmRemove = () => {
-    onRemove?.(job.id);
-    setShowRemoveConfirm(false);
+  const handleConfirmRemove = async () => {
+    if (isRemoving) return;
+    setIsRemoving(true);
+    try {
+      await onRemove?.(job.id);
+      setShowRemoveConfirm(false);
+    } finally {
+      setIsRemoving(false);
+    }
   };
 
   const getDaysUntilDeadline = (deadline?: string) => {
@@ -120,7 +128,8 @@ export default function SavedJobCard({
         </div>
         <motion.button
           onClick={handleRemoveClick}
-          className="flex-shrink-0 text-primary hover:text-danger"
+          disabled={isRemoving}
+          className="flex-shrink-0 text-primary hover:text-danger disabled:cursor-not-allowed disabled:opacity-60"
           whileTap={{ scale: 0.9 }}
           title="Remove from saved"
         >
@@ -227,15 +236,21 @@ export default function SavedJobCard({
               <div className="flex gap-2">
                 <button
                   onClick={() => setShowRemoveConfirm(false)}
-                  className="flex-1 rounded-lg border border-slate/20 px-4 py-2 text-sm font-semibold text-midnight hover:bg-surface transition"
+                  disabled={isRemoving}
+                  className="flex-1 rounded-lg border border-slate/20 px-4 py-2 text-sm font-semibold text-midnight hover:bg-surface transition disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   Cancel
                 </button>
                 <button
                   onClick={handleConfirmRemove}
-                  className="flex-1 rounded-lg bg-danger px-4 py-2 text-sm font-semibold text-white hover:bg-danger/90 transition"
+                  disabled={isRemoving}
+                  className="flex flex-1 items-center justify-center rounded-lg bg-danger px-4 py-2 text-sm font-semibold text-white hover:bg-danger/90 transition disabled:cursor-not-allowed disabled:opacity-60"
                 >
-                  Remove
+                  {isRemoving ? (
+                    <ButtonLoader label="Removing..." />
+                  ) : (
+                    "Remove"
+                  )}
                 </button>
               </div>
             </div>

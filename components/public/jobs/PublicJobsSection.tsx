@@ -4,6 +4,8 @@ import Link from "next/link";
 import BackButton from "@/components/public/BackButton";
 import { useEffect, useState } from "react";
 import { MapPin, DollarSign, CalendarDays, Search } from "lucide-react";
+import { LoadingOverlay } from "@/components/ui/LoadingOverlay";
+import { Skeleton } from "@/components/ui/Skeleton";
 import { getPublicJobs } from "@/repositories/job.repository";
 import {
   PublicJob,
@@ -30,6 +32,42 @@ const sortOptions: Array<NonNullable<PublicJobsQuery["sort"]>> = [
   "salary-low",
 ];
 
+function JobsGridSkeleton() {
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      aria-live="polite"
+      className="grid gap-4 md:grid-cols-2 lg:grid-cols-3"
+    >
+      <span className="sr-only">Loading jobs...</span>
+      {Array.from({ length: 6 }).map((_, index) => (
+        <div
+          key={index}
+          aria-hidden="true"
+          className="rounded-xl border border-slate/10 bg-white p-5"
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex-1 space-y-2">
+              <Skeleton className="h-4 w-2/3" />
+              <Skeleton className="h-3 w-1/3" />
+            </div>
+            <Skeleton className="h-6 w-16 rounded-full" />
+          </div>
+          <div className="mt-4 space-y-2">
+            <Skeleton className="h-3 w-full" />
+            <Skeleton className="h-3 w-4/5" />
+          </div>
+          <div className="mt-5 space-y-2 border-t border-slate/10 pt-3">
+            <Skeleton className="h-3 w-1/2" />
+            <Skeleton className="h-3 w-2/3" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function PublicJobsSection() {
   const [search, setSearch] = useState("");
   const [location, setLocation] = useState("");
@@ -45,6 +83,7 @@ export default function PublicJobsSection() {
   const [pagination, setPagination] = useState(initialPagination);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
     let active = true;
@@ -88,7 +127,7 @@ export default function PublicJobsSection() {
     return () => {
       active = false;
     };
-  }, [employmentType, experienceLevel, limit, page, search, sort, location]);
+  }, [employmentType, experienceLevel, limit, page, reloadKey, search, sort, location]);
 
   function handleFilterChange(updater: () => void, shouldResetPage = true) {
     updater();
@@ -119,99 +158,99 @@ export default function PublicJobsSection() {
         </div>
 
         {/* Filters Section */}
-        <div className="rounded-xl border border-slate/20 bg-white p-4 shadow-sm">
-          <div className="grid gap-3 lg:grid-cols-[1.6fr_1fr_1fr_auto]">
-            <label className="block">
-              <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate">
-                Search Jobs
-              </span>
-              <input
-                type="search"
-                value={search}
-                onChange={(event) =>
-                  handleFilterChange(() => setSearch(event.target.value))
-                }
-                placeholder="Job title, keywords, or skills"
-                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-midnight outline-none transition placeholder:text-slate/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
-              />
-            </label>
+        <div className="grid gap-3 lg:grid-cols-[1.6fr_1fr_1fr_auto]">
+          <label className="block">
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate">
+              Search Jobs
+            </span>
+            <input
+              type="search"
+              value={search}
+              onChange={(event) =>
+                handleFilterChange(() => setSearch(event.target.value))
+              }
+              placeholder="Job title, keywords, or skills"
+              className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-midnight outline-none transition placeholder:text-slate/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
+            />
+          </label>
 
-            <label className="block">
-              <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate">
-                Location
-              </span>
-              <input
-                type="text"
-                value={location}
-                onChange={(event) =>
-                  handleFilterChange(() => setLocation(event.target.value))
-                }
-                placeholder="City, country, or remote"
-                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-midnight outline-none transition placeholder:text-slate/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
-              />
-            </label>
+          <label className="block">
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate">
+              Location
+            </span>
+            <input
+              type="text"
+              value={location}
+              onChange={(event) =>
+                handleFilterChange(() => setLocation(event.target.value))
+              }
+              placeholder="City, country, or remote"
+              className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-midnight outline-none transition placeholder:text-slate/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
+            />
+          </label>
 
-            <label className="block">
-              <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate">
-                Sort By
-              </span>
-              <select
-                value={sort}
-                onChange={(event) =>
-                  handleFilterChange(() =>
-                    setSort(
-                      event.target.value as NonNullable<
-                        PublicJobsQuery["sort"]
-                      >,
-                    ),
-                  )
-                }
-                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-midnight outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-              >
-                {sortOptions.map((option) => (
-                  <option key={option} value={option}>
-                    {option.replace("-", " ")}
-                  </option>
-                ))}
-              </select>
-            </label>
+          <label className="block">
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate">
+              Sort By
+            </span>
+            <select
+              value={sort}
+              onChange={(event) =>
+                handleFilterChange(() =>
+                  setSort(
+                    event.target.value as NonNullable<
+                      PublicJobsQuery["sort"]
+                    >,
+                  ),
+                )
+              }
+              className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-midnight outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            >
+              {sortOptions.map((option) => (
+                <option key={option} value={option}>
+                  {option.replace("-", " ")}
+                </option>
+              ))}
+            </select>
+          </label>
 
-            <label className="block">
-              <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate">
-                Per Page
-              </span>
-              <select
-                value={limit}
-                onChange={(event) =>
-                  handleFilterChange(() => setLimit(Number(event.target.value)))
-                }
-                className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-midnight outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
-              >
-                {[12, 24, 36, 50].map((option) => (
-                  <option key={option} value={option}>
-                    {option}
-                  </option>
-                ))}
-              </select>
-            </label>
-          </div>
+          <label className="block">
+            <span className="mb-2 block text-xs font-semibold uppercase tracking-[0.18em] text-slate">
+              Per Page
+            </span>
+            <select
+              value={limit}
+              onChange={(event) =>
+                handleFilterChange(() => setLimit(Number(event.target.value)))
+              }
+              className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-sm text-midnight outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+            >
+              {[12, 24, 36, 50].map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
 
         {error ? (
-          <div className="rounded-xl border border-danger/20 bg-danger/5 px-4 py-3 text-sm text-danger">
-            <strong>Error:</strong> {error}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-danger/20 bg-danger/5 px-4 py-3 text-sm text-danger">
+            <span>
+              <strong>Error:</strong> {error}
+            </span>
+            <button
+              type="button"
+              onClick={() => setReloadKey((current) => current + 1)}
+              className="rounded-lg border border-danger/30 px-3 py-1.5 text-xs font-medium text-danger transition hover:bg-danger/10"
+            >
+              Try again
+            </button>
           </div>
         ) : null}
 
-        {loading ? (
-          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {Array.from({ length: 6 }).map((_, index) => (
-              <div
-                key={index}
-                className="h-50 animate-pulse rounded-xl border border-slate-200 bg-white p-4"
-              />
-            ))}
-          </div>
+        {loading && items.length === 0 ? (
+          <JobsGridSkeleton />
         ) : items.length === 0 ? (
           <div className="rounded-xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
             <h2 className="text-lg font-semibold text-midnight">
@@ -222,7 +261,7 @@ export default function PublicJobsSection() {
             </p>
           </div>
         ) : (
-          <>
+          <LoadingOverlay loading={loading} label="Refreshing jobs...">
             <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
               {items.map((job) => (
                 <Link
@@ -275,7 +314,7 @@ export default function PublicJobsSection() {
               ))}
             </div>
 
-            <div className="mt-6 flex flex-col gap-4 rounded-xl border border-slate/20 bg-white px-4 py-4 shadow-sm sm:flex-row sm:items-center sm:justify-between">
+            <div className="mt-6 flex flex-col gap-4 border-t border-slate/10 pt-4 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs font-medium text-slate">
                 Showing{" "}
                 <span className="text-midnight font-semibold">
@@ -291,7 +330,7 @@ export default function PublicJobsSection() {
               <div className="flex items-center gap-2">
                 <button
                   type="button"
-                  disabled={!pagination.hasPreviousPage}
+                  disabled={loading || !pagination.hasPreviousPage}
                   onClick={() =>
                     setPage((currentPage) => Math.max(currentPage - 1, 1))
                   }
@@ -311,7 +350,7 @@ export default function PublicJobsSection() {
                 </span>
                 <button
                   type="button"
-                  disabled={!pagination.hasNextPage}
+                  disabled={loading || !pagination.hasNextPage}
                   onClick={() => setPage((currentPage) => currentPage + 1)}
                   className="inline-flex items-center justify-center rounded-lg border border-slate-200 px-3 py-2 text-xs font-medium text-midnight transition hover:border-primary hover:bg-primary/5 hover:text-primary disabled:cursor-not-allowed disabled:opacity-40"
                 >
@@ -319,7 +358,7 @@ export default function PublicJobsSection() {
                 </button>
               </div>
             </div>
-          </>
+          </LoadingOverlay>
         )}
       </div>
     </main>

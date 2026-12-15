@@ -26,7 +26,7 @@ export default function DangerCard({
   return (
     <motion.div
       layout
-      className={`rounded-2xl border px-6 py-5 shadow-sm shadow-danger/10 ${colors}`}
+      className={`rounded-xl border px-6 py-5 ${colors}`}
     >
       <div className="space-y-4">
         <div>
